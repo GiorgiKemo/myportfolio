@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
   const urls: { loc: string; lastmod: string; priority: number }[] = [
     { loc: '/', lastmod: today, priority: 1.0 },
     { loc: '/work/', lastmod: today, priority: 0.8 },
-    ...projects.map((p) => ({ loc: `/work/${p.slug}/`, lastmod: today, priority: 0.7 })),
+    ...projects.filter((p) => !p.redirectToLive).map((p) => ({ loc: `/work/${p.slug}/`, lastmod: today, priority: 0.7 })),
     { loc: hub.href, lastmod: hub.updated, priority: hub.priority },
     ...guides.map((g) => ({ loc: g.href, lastmod: g.updated, priority: g.priority })),
     { loc: '/offers/conversion-snapshot.html', lastmod: today, priority: 0.5 },

@@ -13,6 +13,9 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   if (!isLang(lang) || lang === defaultLang) return res;
   if (!(res.headers.get('content-type') ?? 'text/html').includes('text/html')) return res;
   const html = await res.text();
+  if (html.includes('http-equiv="refresh"')) {
+    return new Response(html, { status: res.status, headers: res.headers });
+  }
   const out = translateHtml(html, lang, dictionary(lang), patterns, (seg) => {
     const id = `${lang}:${seg.key}`;
     if (process.env.I18N_REPORT && !reported.has(id)) {

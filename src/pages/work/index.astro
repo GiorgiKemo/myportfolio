@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, kindOf } from '../../data/projects';
+import { projects, kindOf, projectHref } from '../../data/projects';
 import { site } from '../../data/site';
 import DeviceStage from '../../components/DeviceStage.astro';
 
@@ -13,7 +13,11 @@ const jsonLd = [
     '@type': 'CollectionPage',
     name: 'Work by Giorgi Kemoklidze',
     url: `${site.url}/work/`,
-    hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.title, url: `${site.url}/work/${p.slug}/` })),
+    hasPart: projects.map((p) => ({
+      '@type': 'CreativeWork',
+      name: p.title,
+      url: p.redirectToLive && p.liveLink ? p.liveLink : `${site.url}/work/${p.slug}/`,
+    })),
   },
 ];
 ---
@@ -35,9 +39,10 @@ const jsonLd = [
 
     <ul class="wrap wk-grid" data-grid>
       {projects.map((p, i) => {
+        const ext = Boolean(p.redirectToLive && p.liveLink);
         return (
           <li class="wk-item reveal" data-kind={kindOf(p)} style={`transition-delay:${(i % 2) * 0.08}s`}>
-            <a href={`/work/${p.slug}/`} data-cursor="View">
+            <a href={projectHref(p)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined} data-astro-prefetch={ext ? 'false' : undefined} data-cursor="View">
               <div class="wk-media">
                 <DeviceStage project={p} sizes="(max-width: 760px) 76vw, 38vw" eager={i < 4} />
               </div>

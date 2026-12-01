@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { projects, previewSources, kindOf, type Project } from '../../../data/projects';
+import Redirect from '../../../layouts/Redirect.astro';
+import { projects, previewSources, kindOf, projectHref, type Project } from '../../../data/projects';
 import { site } from '../../../data/site';
 
 export function getStaticPaths() {
@@ -14,8 +15,17 @@ interface Props { project: Project; index: number; next: Project }
 const { project: p, index, next } = Astro.props;
 const img = previewSources(p);
 const nextImg = previewSources(next);
+const nextExt = Boolean(next.redirectToLive && next.liveLink);
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const pad = (n: number) => String(n).padStart(2, '0');
+
+const pathSeg = Astro.url.pathname.split('/')[1];
+const isRedirect = Boolean(p.redirectToLive && p.liveLink);
+const redirectTarget = isRedirect
+  ? pathSeg === 'ka' || pathSeg === 'ru'
+    ? `${p.liveLink!.replace(/\/$/, '')}/`
+    : `${p.liveLink!.replace(/\/$/, '')}/en`
+  : '';
 
 const jsonLd = [
   {
@@ -41,6 +51,9 @@ const jsonLd = [
 ];
 ---
 
+{isRedirect ? (
+  <Redirect to={redirectTarget} />
+) : (
 <Base
   title={`${p.title} · Case study by Giorgi Kemoklidze`}
   description={p.description}
@@ -107,7 +120,7 @@ const jsonLd = [
       <ul>{p.tags.map((t) => <li>{t}</li>)}</ul>
     </section>
 
-    <a class="cs-next" href={`/work/${next.slug}/`} data-cursor="Next">
+    <a class="cs-next" href={projectHref(next)} target={nextExt ? '_blank' : undefined} rel={nextExt ? 'noopener noreferrer' : undefined} data-astro-prefetch={nextExt ? 'false' : undefined} data-cursor="Next">
       <div class="wrap cs-next-inner">
         <span class="mono">Next project</span>
         <span class="cs-next-title">{next.title}</span>
@@ -116,6 +129,7 @@ const jsonLd = [
     </a>
   </main>
 </Base>
+)}
 
 <script>
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

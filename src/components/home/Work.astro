@@ -1,5 +1,5 @@
 ---
-import { projects, previewSources, kindOf } from '../../data/projects';
+import { projects, previewSources, kindOf, projectHref } from '../../data/projects';
 import DeviceStage from '../DeviceStage.astro';
 
 const featured = projects.slice(0, 9);
@@ -19,9 +19,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="rail" data-rail>
     <ol class="rail-track" data-rail-track>
       {featured.map((p, i) => {
+        const ext = Boolean(p.redirectToLive && p.liveLink);
         return (
           <li class="card">
-            <a href={`/work/${p.slug}/`} class="card-link" data-cursor="View">
+            <a href={projectHref(p)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined} data-astro-prefetch={ext ? 'false' : undefined} class="card-link" data-cursor="View">
               <div class="card-media">
                 <DeviceStage project={p} sizes="(max-width: 760px) 74vw, 46vw" eager={i < 2} />
               </div>
@@ -56,9 +57,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <ul class="index-list">
       {rest.map((p, i) => {
         const img = previewSources(p);
+        const ext = Boolean(p.redirectToLive && p.liveLink);
         return (
           <li>
-            <a class="row" href={`/work/${p.slug}/`} data-preview={img.src} data-preview-style={img.style}>
+            <a class="row" href={projectHref(p)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined} data-astro-prefetch={ext ? 'false' : undefined} data-preview={img.src} data-preview-style={img.style}>
               <span class="row-n mono">{pad(i + 1)}</span>
               <span class="row-title">{p.title}</span>
               <span class="row-kind">{kindOf(p)}</span>
