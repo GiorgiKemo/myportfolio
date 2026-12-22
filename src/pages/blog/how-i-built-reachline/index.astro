@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { site } from '../../../data/site';
+import { reachline } from '../../../data/reachline';
+
+const path = '/blog/how-i-built-reachline/';
+const title = 'How I built Reachline, a US phone number app for iPhone';
+const description = 'What it took to ship an iPhone calling app: Expo, Telnyx and Cloudflare Workers, calls that ring when the app is closed, and the bugs that cost me the most time.';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, url: `${site.url}${path}`, mainEntityOfPage: `${site.url}${path}`,
+  image: `${site.url}/og/reachline.png`, datePublished: '2026-12-22', dateModified: '2026-12-22', inLanguage: 'en',
+  author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+  about: { '@type': 'MobileApplication', '@id': `${site.url}/reachline/#app`, name: 'Reachline', url: `${site.url}/reachline/` },
+}];
+---
+
+<Base title={`${title} | Giorgi Codes`} description={description} path={path} ogType="article" ogImage="/og/reachline.png" ogImageAlt="Reachline. A second US phone number on your iPhone." jsonLd={jsonLd} englishOnly>
+  <main id="main" class="wrap-narrow post">
+    <h1>{title}</h1>
+    <p class="by">By {site.name}. <time datetime="2026-12-22">22 December 2026</time>. 4 min read.</p>
+
+    <p>Reachline went live on the App Store on 21 December 2026. It puts a second US phone number on your iPhone. You can call the US and Canada, people can call you back, and texts sent to your number show up in the app. It costs ${reachline.price} a month.</p>
+    <p>I make both the app and the server behind it. This is how they work and what went wrong on the way.</p>
+
+    <h2>Why one person needs a smaller phone app</h2>
+    <p>Most business phone apps are priced for teams. Quo, which used to be OpenPhone, starts at $19 a month per person, or $15 if you pay for the year. That’s fair for a company that shares numbers and texts customers all day. It’s a lot if you only want one US number to call from.</p>
+    <p>So Reachline does less. One person, one number, calls and incoming texts. I wrote a <a href="/reachline/blog/cheaper-quo-alternative/">full comparison with Quo</a> that also covers when you should stay with them.</p>
+
+    <h2>What it’s made of</h2>
+    <ul>
+      <li><strong>The app</strong> is React Native with Expo.</li>
+      <li><strong>Calls and numbers</strong> come from Telnyx. The app connects over WebRTC, so a call only needs Wi-Fi or mobile data.</li>
+      <li><strong>The server</strong> runs on Cloudflare Workers, with D1 as the database and R2 for files.</li>
+      <li><strong>Payment</strong> is an App Store subscription. The server checks it with Apple before it orders anything.</li>
+    </ul>
+
+    <h2>From payment to a working number</h2>
+    <p>My first version asked people to bring their own Twilio or Telnyx account and paste in the keys. It worked, but it asked far too much of someone who just wants to make a call. I removed it.</p>
+    <p>Now you type an area code and subscribe. The server asks Telnyx for a free number in that area. If there isn’t one, it looks nearby, then anywhere in the US. It orders the number and connects it to your account, usually in seconds. If you cancel, the number is held for 30 days in case you come back.</p>
+
+    <h2>Ringing when the app is closed</h2>
+    <p>A phone app that only rings while it’s open isn’t much use. On iPhone the answer is a special kind of push message for calls, plus CallKit, which shows Apple’s own call screen. The push wakes the app, the app tells iOS that a call is coming, and the phone rings like it would for any other call.</p>
+
+    <h2>The bugs that took longest</h2>
+    <h3>Calls with no sound</h3>
+    <p>Outgoing calls connected, but nobody could hear anything. I had two calling libraries in the app, one for Twilio and one for Telnyx, and both wanted control of the iPhone’s audio. Turning Twilio’s audio off during Telnyx calls fixed it.</p>
+    <h3>A server that stopped halfway</h3>
+    <p>After I moved to my own Cloudflare account, some pages failed with error 1102. The free plan gives each request 10 milliseconds of processor time, and some of mine needed more. The $5 plan solved it.</p>
+    <h3>A settings page that wouldn’t scroll</h3>
+    <p>I had added a tap area over the whole screen so a tap would close the keyboard. It also swallowed every swipe. The fix was to delete it.</p>
+
+    <h2>What’s missing</h2>
+    <p>You can’t send texts from your number yet. US carriers want every sender registered first, and that’s the next big step. There’s no Android app and no team inbox either. If you need those today, Reachline isn’t the right app for you.</p>
+
+    <p class="end"><a class="btn btn-signal" href="/reachline/">See Reachline</a> <a class="btn btn-ghost" href={reachline.appStoreUrl}>Open the App Store</a></p>
+  </main>
+</Base>
+
+<style>
+  .post { padding: 150px 0 110px; }
+  .post h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -0.05em; }
+  .by { color: var(--muted); margin: 24px 0 44px; font-size: 15px; }
+  .post h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 56px 0 16px; line-height: 1.12; }
+  .post h3 { font-size: 20px; margin: 30px 0 8px; line-height: 1.2; }
+  .post > p, .post li { color: var(--text-2); font-size: 18px; line-height: 1.7; }
+  .post > p.by { color: var(--muted); font-size: 15px; }
+  .post > p + p { margin-top: 18px; }
+  .post ul { padding-left: 22px; margin: 0; }
+  .post li { margin: 8px 0; }
+  .post li strong { color: var(--text); }
+  .post p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+  .post .end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 52px; }
+</style>

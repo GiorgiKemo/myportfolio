@@ -1,0 +1,17 @@
+---
+import Reachline from '../../../layouts/Reachline.astro';
+import { site } from '../../../data/site';
+import { articles } from '../../../data/reachline';
+
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Blog', name: 'Reachline guides', url: `${site.url}/reachline/blog/`,
+  blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a.title, url: `${site.url}${a.href}`, datePublished: a.published, dateModified: a.updated })),
+}];
+---
+
+<Reachline title="Guides to US Numbers and Calling | Reachline" description="Plain guides about calling the US from abroad, second phone numbers on iPhone and what the apps really cost." path="/reachline/blog/" jsonLd={jsonLd}>
+  <main id="main" class="wrap">
+    <div class="page-head"><h1>Guides</h1><p>Calling the US, second numbers, and what it all costs.</p></div>
+    <ul class="posts" style="padding-bottom: 80px">{articles.map((a) => <li><a href={a.href}><h2>{a.title}</h2><p>{a.description}</p></a></li>)}</ul>
+  </main>
+</Reachline>

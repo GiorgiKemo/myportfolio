@@ -1,0 +1,86 @@
+---
+// Layout for the public Reachline pages. They have their own brand, so they don't use the portfolio chrome.
+// English only: no /ka/ or /ru/ twins exist, so no hreflang links are printed.
+import '@fontsource-variable/manrope';
+import '../styles/reachline.css';
+import { site } from '../data/site';
+import { reachline } from '../data/reachline';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: unknown[];
+}
+const { title, description, path, ogType = 'website', jsonLd = [] } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const ogImage = `${site.url}/og/reachline.png`;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="apple-itunes-app" content={`app-id=${reachline.appStoreId}`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/reachline/icon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#0e4a3b" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Reachline" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Reachline. A second US phone number on your iPhone." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
+    <script is:inline define:vars={{ gaId: site.gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', gaId);
+      // Counts taps on the App Store buttons, so each page's share of installs can be compared.
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest && e.target.closest('[data-store]');
+        if (link) gtag('event', 'reachline_app_store_click', { placement: link.dataset.store });
+      });
+    </script>
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/reachline/">Reachline<i>.</i></a>
+        <nav aria-label="Reachline">
+          <a href="/reachline/blog/">Guides</a>
+          <a href={reachline.supportUrl}>Support</a>
+          <a class="get" href={reachline.appStoreUrl} data-store="header">Get the app</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="foot">
+      <div class="wrap">
+        <p class="brand">Reachline<i>.</i></p>
+        <nav aria-label="Footer">
+          <a href="/reachline/blog/">Guides</a>
+          <a href={reachline.supportUrl}>Support</a>
+          <a href={reachline.privacyUrl}>Privacy</a>
+          <a href={reachline.termsUrl}>Terms</a>
+          <a href={reachline.linkedinUrl}>LinkedIn</a>
+          <a href="/blog/how-i-built-reachline/">How it was built</a>
+        </nav>
+        <p class="fine">Made by <a href="/">Giorgi Kemoklidze</a> in Tbilisi, Georgia. Reachline can’t call 911 or other emergency numbers. Quo, OpenPhone, Hushed, Burner, Google Voice, Skype and iPhone belong to their owners, and Reachline is not connected to them. © {year} Reachline.</p>
+      </div>
+    </footer>
+  </body>
+</html>

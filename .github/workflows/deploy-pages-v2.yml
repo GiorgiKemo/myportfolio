@@ -28,7 +28,7 @@ jobs:
           # Astro exposes PUBLIC_* variables to the browser; the secrets keep their old names.
           PUBLIC_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           PUBLIC_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
-          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+          PUBLIC_EMAILJS_PUBLIC_8a9853785529c692693dcf97b1c6328b: ${{ secrets.VITE_EMAILJS_PUBLIC_8a9853785529c692693dcf97b1c6328b }}
         run: npm test && npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -47,3 +47,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell Bing and other IndexNow search engines about the Reachline pages
+        # Bing's index is one of the sources AI assistants search. A failure here never blocks the site.
+        continue-on-error: true
+        run: |
+          curl -sS --fail-with-body --max-time 30 -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{
+              "host": "giorgi.codes",
+              "key": "8a9853785529c692693dcf97b1c6328b",
+              "urlList": [
+                "https://giorgi.codes/reachline/",
+                "https://giorgi.codes/reachline/blog/",
+                "https://giorgi.codes/reachline/blog/cheaper-quo-alternative/",
+                "https://giorgi.codes/reachline/blog/call-us-from-abroad/",
+                "https://giorgi.codes/reachline/blog/second-phone-number-iphone-cost/",
+                "https://giorgi.codes/blog/how-i-built-reachline/",
+                "https://giorgi.codes/work/reachline-app/"
+              ]
+            }'

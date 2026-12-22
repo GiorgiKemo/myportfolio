@@ -1,0 +1,54 @@
+---
+import Article from '../../../../layouts/ReachlineArticle.astro';
+import { reachline } from '../../../../data/reachline';
+---
+
+<Article slug="cheaper-quo-alternative">
+  <div class="answer"><h2>Short answer</h2>
+    <p>If you work alone, have an iPhone and mostly make and answer calls, Reachline costs ${reachline.price} a month. Quo starts at $19 a month, or $15 a month if you pay for the year. If you need to send texts, share a number with a team or use Android, stay with Quo.</p>
+  </div>
+
+  <p>Quo is the new name of OpenPhone. It’s a business phone system built for teams, and it does a lot. That’s also why one person can end up paying for things they never open.</p>
+  <p>I make Reachline, so read this knowing I have a side. I’ve listed what Reachline can’t do as clearly as what it costs.</p>
+
+  <h2>Quo and Reachline side by side</h2>
+  <div class="tbl" tabindex="0" role="region" aria-label="Quo and Reachline compared"><table class="narrow">
+    <thead><tr><th scope="col">What you get</th><th scope="col">Reachline Monthly</th><th scope="col">Quo Starter</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Price paid monthly</th><td>${reachline.price}</td><td>$19 per user</td></tr>
+      <tr><th scope="row">Price paid yearly</th><td>No yearly plan</td><td>$180 per user, which is $15 a month</td></tr>
+      <tr><th scope="row">US number</th><td>One included</td><td>One per user, $5 a month for each extra</td></tr>
+      <tr><th scope="row">US and Canada calls</th><td>Up to {reachline.minutes} minutes a month, in and out together</td><td>Included</td></tr>
+      <tr><th scope="row">Receive texts</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Send texts</th><td>Not yet</td><td>Yes, after US carrier registration on local numbers</td></tr>
+      <tr><th scope="row">Team features</th><td>None</td><td>Shared numbers and voicemail transcripts</td></tr>
+      <tr><th scope="row">Works on</th><td>iPhone</td><td>iPhone, Android and computers</td></tr>
+      <tr><th scope="row">Free trial</th><td>No</td><td>7 days</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Quo prices are from <a href="https://www.quo.com/pricing">Quo’s pricing page</a>, checked on {reachline.pricesChecked}. Reachline’s price is the US App Store price. It can differ in your country.</p>
+
+  <h2>What you save in a year</h2>
+  <p>Twelve months of Reachline is $59.88. Quo Starter is $228 when you pay each month and $180 when you pay for the year up front. So one person saves $168.12 or $120.12, depending on how they would have paid Quo.</p>
+  <p>Quo’s business texting can add to that. Quo lists <a href="https://www.quo.com/blog/quo-pricing/">a one time $19.50 carrier fee and $1.50 to $3 a month</a> to register a local number for texting in the US.</p>
+
+  <h2>Pick Reachline when</h2>
+  <ul>
+    <li>You are one person with one iPhone.</li>
+    <li>You call US or Canadian numbers and want people to be able to call you back.</li>
+    <li>You are outside the US and want a US number.</li>
+    <li>You only need to receive texts.</li>
+  </ul>
+
+  <h2>Stay with Quo when</h2>
+  <ul>
+    <li>You text customers. Reachline can’t send texts yet.</li>
+    <li>Two or more people answer the same number.</li>
+    <li>You need call recording, a CRM connection or a computer app.</li>
+    <li>You talk for more than {reachline.minutes} minutes a month.</li>
+  </ul>
+
+  <h2>Before you switch</h2>
+  <p>Reachline gives you a new number. You can’t bring your Quo number into it today. If customers already know that number, keep Quo running until you’ve told them, or stay where you are. Losing a number people use costs more than a few months of any app.</p>
+  <p>If you’re starting fresh, there’s nothing to move. You can also read <a href="/reachline/blog/second-phone-number-iphone-cost/">what other second number apps cost</a> before you choose.</p>
+</Article>

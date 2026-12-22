@@ -4,13 +4,14 @@ import { languages, langs, isLang, defaultLang, localizePath, basePath } from '.
 
 interface Props {
   cta?: { href: string; label: string; attrs?: Record<string, string> };
+  englishOnly?: boolean;
 }
-const { cta } = Astro.props;
+const { cta, englishOnly = false } = Astro.props;
 
 const seg = Astro.url.pathname.split('/')[1];
 const lang = isLang(seg) ? seg : defaultLang;
 const here = basePath(Astro.url.pathname);
-const switcher = langs.map((l) => ({ code: l, ...languages[l], href: localizePath(here, l), current: l === lang }));
+const switcher = langs.map((l) => ({ code: l, ...languages[l], href: localizePath(englishOnly && l !== lang ? '/' : here, l), current: l === lang }));
 
 const nav = [
   { href: '/#work', label: 'Work', n: '01' },

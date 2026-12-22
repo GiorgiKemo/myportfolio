@@ -1,0 +1,46 @@
+---
+import Article from '../../../../layouts/ReachlineArticle.astro';
+import { reachline } from '../../../../data/reachline';
+---
+
+<Article slug="call-us-from-abroad">
+  <div class="answer"><h2>Short answer</h2>
+    <p>Dial +1, then the area code and the seven digit number. The cheapest way is over the internet. If the other person has the same app, call them there for free. If you need to reach a normal US phone number, use an app that calls real numbers. Reachline does that for ${reachline.price} a month and gives you a US number they can call back.</p>
+  </div>
+
+  <h2>How to dial a US number from another country</h2>
+  <p>US numbers have ten digits, and the first three are the area code. From abroad, put the country code in front:</p>
+  <p><strong>+1 415 555 0134</strong></p>
+  <p>On an iPhone, hold the 0 key to type the plus sign. Canada uses the same +1, so it works the same way.</p>
+
+  <h2>Four ways to make the call</h2>
+  <h3>1. A free app to app call</h3>
+  <p>FaceTime, WhatsApp and Telegram cost nothing beyond your internet. The other person needs the same app and has to be expecting you. A bank, a clinic or a landlord’s office usually won’t be on it.</p>
+  <h3>2. Your own mobile plan</h3>
+  <p>This reaches any US number with no setup. The price depends on your carrier, and it can be high, so look up the rate for calls to the US before you dial. You’ll also show up as a foreign number, which many people don’t answer.</p>
+  <h3>3. Google Voice</h3>
+  <p>Personal Google Voice is free, and it’s a good choice if you can get it. Google’s <a href="https://support.google.com/voice/answer/115061?hl=en">setup page</a> describes choosing a number for people who are in the US. If you’re setting up from another country, check that you can get a number before you plan around it.</p>
+  <h3>4. An app with a US number</h3>
+  <p>These apps call real phone numbers over Wi-Fi or mobile data, and the person sees a US number. You need this kind if you want people in the US to call you back. Some of them only work inside North America. Burner, for example, <a href="https://apps.apple.com/us/app/burner-second-phone-number/id505800761">says it’s for the US and Canada</a> and uses your carrier’s minutes, so read the listing first.</p>
+
+  <h2>How it works with Reachline</h2>
+  <ol>
+    <li><a href={reachline.appStoreUrl} data-store="call-us-from-abroad-steps">Download Reachline</a> on an iPhone with iOS {reachline.minIos} or later.</li>
+    <li>Make an account with your email or Sign in with Apple.</li>
+    <li>Type the US area code you want, then subscribe to Reachline Monthly.</li>
+    <li>Your US number appears in the app. Type a US or Canadian number and call.</li>
+  </ol>
+  <p>You get up to {reachline.minutes} minutes a month, with incoming and outgoing calls counted together. If you use them all, calling stops until the 1st of the next month and you aren’t charged extra.</p>
+
+  <h2>What to know before you pay</h2>
+  <ul>
+    <li><strong>Your country.</strong> Reachline isn’t offered in Belarus, China, France, Oman, Qatar, Russia or the United Arab Emirates. Some countries have their own rules on internet calling, so check yours.</li>
+    <li><strong>Texts.</strong> Your number receives texts but can’t send them yet.</li>
+    <li><strong>Sign in codes.</strong> Some banks and websites refuse numbers from internet calling apps, so don’t count on any app like this for security codes.</li>
+    <li><strong>Emergencies.</strong> Reachline can’t call 911 or any emergency number.</li>
+    <li><strong>Internet.</strong> Calls need a steady connection. On weak hotel Wi-Fi, mobile data is often better.</li>
+  </ul>
+
+  <h2>If you used Skype for this</h2>
+  <p>Microsoft <a href="https://www.fox5atlanta.com/news/skype-shutdown-2025-call-alternatives">closed Skype on 5 May 2025</a>. If you used it to call US phone numbers, you need an app of the fourth kind above. Look for three things: it calls real phone numbers, it works in your country, and it shows the full monthly price before you subscribe.</p>
+</Article>

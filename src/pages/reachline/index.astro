@@ -1,0 +1,87 @@
+---
+import Reachline from '../../layouts/Reachline.astro';
+import { site } from '../../data/site';
+import { reachline, articles, faqs } from '../../data/reachline';
+
+const url = `${site.url}/reachline/`;
+const description = 'Reachline gives your iPhone a second US phone number. Call the US and Canada, answer calls and receive texts for $4.99 a month. Works from abroad over Wi-Fi.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${url}#app`, name: 'Reachline', url, description,
+    operatingSystem: `iOS ${reachline.minIos} or later`, applicationCategory: 'CommunicationApplication',
+    installUrl: reachline.appStoreUrl, sameAs: [reachline.appStoreUrl, reachline.linkedinUrl], image: `${site.url}/og/reachline.png`,
+    featureList: ['Your own US phone number', 'Calls to the US and Canada', 'Incoming calls', 'Incoming texts', 'Contacts and recent calls'],
+    offers: [
+      { '@type': 'Offer', name: 'Download', price: '0', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Reachline Monthly', price: reachline.price, priceCurrency: 'USD', url: reachline.appStoreUrl,
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: reachline.price, priceCurrency: 'USD', billingDuration: 'P1M' } },
+    ],
+    author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Reachline title="Reachline: Second US Phone Number for iPhone, $4.99 a Month" description={description} path="/reachline/" jsonLd={jsonLd}>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>A second US phone number on your iPhone</h1>
+          <p class="lede">Call anyone in the US and Canada, answer when they call back, and get texts on your own US number. It works wherever you have Wi-Fi or mobile data.</p>
+          <a class="btn" href={reachline.appStoreUrl} data-store="hero">Get Reachline on the App Store</a>
+          <small>Free to download. ${reachline.price} a month for your number and calls.</small>
+        </div>
+        <div class="line-card">
+          <p>Example number</p>
+          <p class="num">(415) 555 0134</p>
+          <ul>
+            <li><span>Calls to US and Canada</span><b>Included</b></li>
+            <li><span>Incoming calls</span><b>Included</b></li>
+            <li><span>Incoming texts</span><b>Included</b></li>
+            <li><span>Minutes each month</span><b>Up to {reachline.minutes}</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap">
+      <h2>Set up in three steps</h2>
+      <ol class="three">
+        <li><h3>Make an account</h3><p>Use your email address or Sign in with Apple. There are no business forms to fill in.</p></li>
+        <li><h3>Choose an area code</h3><p>Type the area code you want and subscribe. If nothing is free there, you get a number nearby or elsewhere in the US.</p></li>
+        <li><h3>Start calling</h3><p>Your number shows up in the app, usually within seconds. People you call see that number, and they can call it back.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec wrap">
+      <h2>Check that it fits before you pay</h2>
+      <div class="fit">
+        <div><h3>Good for</h3><ul>
+          <li>Calling US and Canadian numbers from another country</li>
+          <li>Keeping your personal number off listings, forms and client calls</li>
+          <li>One person who wants a US number and not a full office phone system</li>
+        </ul></div>
+        <div><h3>Not the right app if you need</h3><ul>
+          <li>To send texts today. Your number can only receive them for now</li>
+          <li>A shared team inbox, call recording or an Android app</li>
+          <li>Calls to countries other than the US and Canada</li>
+          <li>911 or any other emergency number</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="sec wrap">
+      <h2>Questions people ask</h2>
+      <div class="faq">{faqs.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </section>
+
+    <section class="sec wrap">
+      <h2>Guides</h2>
+      <ul class="posts">{articles.map((a) => <li><a href={a.href}><h3>{a.title}</h3><p>{a.description}</p></a></li>)}</ul>
+    </section>
+  </main>
+</Reachline>

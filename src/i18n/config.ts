@@ -22,6 +22,8 @@ export function localizePath(path: string, lang: Lang): string {
   if (lang === defaultLang) return path;
   if (!path.startsWith('/') || path.startsWith('//')) return path;
   if (/^\/(ka|ru)(\/|$|\?|#)/.test(path)) return path;
+  // English-only pages have no twin.
+  if (/^\/(reachline|blog)\//.test(path)) return path;
   // Static assets keep their single location.
   if (/^\/(affiliate\/assets|project-previews|stills|og|_astro|build)\//.test(path)) return path;
   if (/\.(png|jpe?g|webp|avif|svg|ico|js|css|xml|txt|pdf|woff2?)(\?|#|$)/.test(path)) return path;

@@ -1,0 +1,44 @@
+---
+import Article from '../../../../layouts/ReachlineArticle.astro';
+import { reachline } from '../../../../data/reachline';
+---
+
+<Article slug="second-phone-number-iphone-cost">
+  <div class="answer"><h2>Short answer</h2>
+    <p>For one person, expect to pay about $5 to $10 a month. Google Voice is free if you can get it. Reachline is ${reachline.price} and is made for calling. Hushed and Burner are the better choice if you need to send texts. Quo costs $15 to $19 and makes sense for a team.</p>
+  </div>
+
+  <p>I make Reachline, so it’s in this list. The other prices come from each company’s own page or its App Store listing, checked on {reachline.pricesChecked}.</p>
+
+  <h2>Prices for one US number</h2>
+  <div class="tbl" tabindex="0" role="region" aria-label="Second phone number app prices"><table>
+    <thead><tr><th scope="col">App</th><th scope="col">Price for one line</th><th scope="col">Send texts</th><th scope="col">Know this first</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Google Voice</th><td>Free for personal use</td><td>Yes</td><td>Set up for people who are in the US</td></tr>
+      <tr><th scope="row"><a href={reachline.href}>Reachline</a></th><td>${reachline.price} a month</td><td>Not yet, receive only</td><td>iPhone only, up to {reachline.minutes} minutes a month</td></tr>
+      <tr><th scope="row"><a href="https://apps.apple.com/us/app/hushed-us-second-phone-number/id600520752">Hushed</a></th><td>$6.99 a month for the 1 line plan</td><td>Yes</td><td>Also has US, Canadian and UK numbers</td></tr>
+      <tr><th scope="row"><a href="https://apps.apple.com/us/app/burner-second-phone-number/id505800761">Burner</a></th><td>$9.99 a month for Standard 1 Line</td><td>Yes</td><td>Uses your carrier’s minutes, for the US and Canada</td></tr>
+      <tr><th scope="row"><a href="https://www.quo.com/pricing">Quo</a></th><td>$19 a month, or $15 paid yearly</td><td>Yes</td><td>Built for teams, was called OpenPhone</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Hushed and Burner list more than one monthly price on the App Store, some of them lower, and may show you a different offer in the app. Prices change, so look at the final screen before you confirm.</p>
+
+  <h2>Three things that change the real price</h2>
+  <h3>Weekly plans</h3>
+  <p>Some number apps charge by the week. A plan at $7.99 a week is more than $34 a month. Always read the period next to the price.</p>
+  <h3>Credits and minutes</h3>
+  <p>Some apps sell the number and then sell calls as credits. Others include calls up to a limit. Reachline stops at {reachline.minutes} minutes a month and never bills you for more. That’s about 33 minutes a day.</p>
+  <h3>Losing the number</h3>
+  <p>When you stop paying, the number goes back. Ask how long the app keeps it. Reachline holds yours for 30 days, so you can come back and keep the same number.</p>
+
+  <h2>Which one to pick</h2>
+  <ul>
+    <li><strong>You’re in the US and want to pay nothing:</strong> try Google Voice first.</li>
+    <li><strong>You mainly call, or you’re abroad:</strong> <a href={reachline.href}>Reachline</a>. Here’s how <a href="/reachline/blog/call-us-from-abroad/">calling the US from abroad</a> works.</li>
+    <li><strong>You text more than you call:</strong> Hushed or Burner.</li>
+    <li><strong>You share a number with coworkers:</strong> Quo. If you’re on your own, read our <a href="/reachline/blog/cheaper-quo-alternative/">Quo comparison</a>.</li>
+  </ul>
+
+  <h2>Can’t I use a second SIM?</h2>
+  <p>You can. Recent iPhones hold two lines, and an eSIM from a US carrier gives you a real mobile number that sends texts and calls 911 inside the US. It costs more than a number app in most cases, and using it abroad can bring roaming charges. If you live in the US and want a full second line, it’s a fair choice.</p>
+</Article>
