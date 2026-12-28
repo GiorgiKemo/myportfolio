@@ -252,10 +252,33 @@ if (form) {
   document.querySelectorAll<HTMLElement>('[data-offer]').forEach((a) => a.addEventListener('click', () => {
     const offer = a.dataset.offer!;
     // The visible (possibly translated) offer name goes into the message; analytics keep the English id.
-    const shown = a.closest('.offer')?.querySelector('h3')?.textContent?.trim() || offer;
-    ({ subject: subject.value, message: message.value } = inquiry(shown));
+    const card = a.closest('.offer');
+    const shown = card?.querySelector('h3')?.textContent?.trim() || offer;
+    const price = card?.querySelector('.offer-price')?.textContent?.trim();
+    const isNotSure = offer === 'Not sure yet';
+    ({ subject: subject.value, message: message.value } = inquiry(shown, isNotSure ? undefined : price, isNotSure));
     window.gtag?.('event', 'service_offer_click', { offer, placement: 'services_section' });
   }));
+
+  // Service package category filter tabs
+  const svcFilters = document.querySelector<HTMLElement>('[data-svc-filters]');
+  const svcGrid = document.querySelector<HTMLElement>('[data-svc-grid]');
+  if (svcFilters && svcGrid) {
+    const cards = [...svcGrid.querySelectorAll<HTMLElement>('.offer[data-group]')];
+    svcFilters.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-svc-filter]');
+      if (!b) return;
+      const g = b.dataset.svcFilter ?? 'all';
+      svcFilters.querySelectorAll('button[data-svc-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const apply = () => {
+        svcGrid.classList.toggle('is-filtered', g !== 'all');
+        cards.forEach((c) => { c.hidden = g !== 'all' && c.dataset.group !== g; });
+      };
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      if (doc.startViewTransition && !reduced) doc.startViewTransition(apply);
+      else apply();
+    });
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
