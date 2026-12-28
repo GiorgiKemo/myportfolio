@@ -1,27 +1,27 @@
 export const experience = [
   {
-    role: 'Founder, full-stack web and mobile developer',
+    role: 'Founder, web and mobile app developer',
     company: 'Self-employed',
     dates: 'Jan 2024 to present',
-    summary: 'My own products, ResumeATS, Shemikete and Reachline, on web and mobile, plus websites and apps for clients.',
+    summary: 'My own products — ResumeATS, Shemikete, and Reachline — on the web and on phones, plus websites and apps for clients.',
   },
   {
-    role: 'Full-stack and 3D web developer',
+    role: 'Web and 3D developer',
     company: 'AIXCO Global',
     dates: 'Apr 2026 to present',
-    summary: 'The AIXCO Global website and the AiXESS broker platform, with a 3D residence explorer, multilingual offers and analytics.',
+    summary: 'The AIXCO Global website and the AiXESS broker platform, with an interactive 3D building viewer, multiple languages, and visitor tracking.',
   },
   {
-    role: 'Full-stack developer',
+    role: 'Web developer',
     company: 'CDL Jobs Center',
     dates: 'Jan 2026 to present',
-    summary: 'A US trucking recruitment marketplace with AI job matching, Stripe subscriptions, company dashboards and admin tools.',
+    summary: 'A US truck-driver job site with AI job matching, Stripe subscriptions, company dashboards, and admin tools.',
   },
   {
-    role: 'Full-stack developer',
+    role: 'Web developer',
     company: 'Solence Energy',
     dates: 'May 2026 to Sep 2026',
-    summary: 'A corporate platform, a secure partner portal with folder permissions and an Electron desktop uploader.',
+    summary: 'A company website, a private partner file portal with folder permissions, and a desktop file-upload app.',
   },
 ] as const;
 
