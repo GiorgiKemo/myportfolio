@@ -71,7 +71,7 @@ export const faqs: Faq[] = [
   { q: 'What is Reachline?', a: 'Reachline is an iPhone app that gives you your own US phone number. You use it to call numbers in the US and Canada, answer calls and receive texts, next to the number you already have.' },
   { q: 'How much does it cost?', a: 'The app is free to download. The number and calls come with Reachline Monthly, which is $4.99 a month in the US App Store. Apple shows the price for your country before you buy.' },
   { q: 'Is there a limit on calls?', a: 'Yes. You get up to 1,000 minutes a month, counting incoming and outgoing calls together. If you reach the limit, calling stops until the 1st of the next month. You are never charged extra.' },
-  { q: 'Can I send texts?', a: 'Not yet. Your number receives texts today. Sending texts from it is planned for after carrier registration.' },
+  { q: 'Can I send texts?', a: 'Not yet. Your number receives texts today. Sending texts is planned once phone-company approval is finished.' },
   { q: 'Can I use it outside the US?', a: 'Yes, over Wi-Fi or mobile data, in the countries where the App Store offers it. It is not offered in Belarus, China, France, Oman, Qatar, Russia or the United Arab Emirates.' },
   { q: 'Which countries can I call?', a: 'The United States and Canada. Other countries, premium numbers and short codes are not supported.' },
   { q: 'Can I pick my area code?', a: 'You can ask for one. If a number is free there, you get it. If not, you get a number nearby or somewhere else in the US.' },
