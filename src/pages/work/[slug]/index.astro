@@ -60,7 +60,7 @@ const jsonLd = [
   <Redirect to={redirectTarget} />
 ) : (
 <Base
-  title={`${p.title} · Case study by Giorgi Kemoklidze`}
+  title={`${p.title} · Project by Giorgi Kemoklidze`}
   description={description}
   path={`/work/${p.slug}/`}
   ogImage={p.previewImage}
@@ -100,7 +100,7 @@ const jsonLd = [
           <div><dt class="mono">Type</dt><dd>{p.video?.projectType ?? kindOf(p)}</dd></div>
           <div><dt class="mono">Role</dt><dd>Design &amp; development</dd></div>
           {p.liveLink && <div><dt class="mono">Live</dt><dd><a class="link-underline" href={liveHref} target="_blank" rel="noopener noreferrer">{host(p.liveLink)} ↗</a></dd></div>}
-          <div><dt class="mono">Source</dt><dd>{p.githubLink ? <a class="link-underline" href={p.githubLink} target="_blank" rel="noopener noreferrer">GitHub ↗</a> : 'Private repository'}</dd></div>
+          <div><dt class="mono">Source</dt><dd>{p.githubLink ? <a class="link-underline" href={p.githubLink} target="_blank" rel="noopener noreferrer">Public on GitHub ↗</a> : 'Private code'}</dd></div>
         </dl>
       </div>
       <div class="cs-actions">
@@ -154,7 +154,7 @@ const jsonLd = [
     )}
 
     <section class="wrap cs-stack" aria-labelledby="stack-h">
-      <h2 id="stack-h" class="kicker">Built with</h2>
+      <h2 id="stack-h" class="kicker">Made with</h2>
       <ul>{p.tags.map((t) => <li>{t}</li>)}</ul>
     </section>
 
