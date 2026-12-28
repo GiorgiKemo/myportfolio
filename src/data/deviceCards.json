@@ -2,14 +2,14 @@
   "airdrops-geo": {
     "desktop": {
       "full": true,
-      "ratio": 1.3472
+      "ratio": 1.2139
     },
-    "tint": "#f6f8fb",
+    "tint": "#f7f9fb",
     "mobile": {
       "full": true,
-      "ratio": 5.959
+      "ratio": 6.241
     },
-    "statusBg": "#fefeff",
+    "statusBg": "#feffff",
     "statusInk": "#000"
   },
   "aixco-energy": {
@@ -49,6 +49,19 @@
       "ratio": 15.3846
     },
     "statusBg": "#022252",
+    "statusInk": "#fff"
+  },
+  "all-handyman-services": {
+    "desktop": {
+      "full": true,
+      "ratio": 3.75
+    },
+    "tint": "#3a453a",
+    "mobile": {
+      "full": true,
+      "ratio": 15.3846
+    },
+    "statusBg": "#0f2116",
     "statusInk": "#fff"
   },
   "ats-friendly-resume-builder": {
@@ -142,6 +155,19 @@
     "statusBg": "#ffffff",
     "statusInk": "#000"
   },
+  "kuprava-creative": {
+    "desktop": {
+      "full": true,
+      "ratio": 3.75
+    },
+    "tint": "#0d0707",
+    "mobile": {
+      "full": true,
+      "ratio": 15.3846
+    },
+    "statusBg": "#000000",
+    "statusInk": "#fff"
+  },
   "lashes-by-monika": {
     "desktop": {
       "full": true,
@@ -220,31 +246,84 @@
     "statusBg": "#f5f7f8",
     "statusInk": "#000"
   },
-  "resumeats-app": {
+  "pdf-insight": {
     "desktop": {
       "full": true,
-      "ratio": 3.75
+      "ratio": 1.2264
     },
-    "tint": "#dde2e8",
+    "tint": "#eff3e6",
     "mobile": {
-      "full": false,
-      "ratio": 2.2679
+      "full": true,
+      "ratio": 8.5
     },
-    "statusBg": "#f6fcfc",
+    "statusBg": "#f1f3ec",
     "statusInk": "#000"
   },
+  "reachline-app": {
+    "app": {
+      "screens": [
+        {
+          "alt": "keypad"
+        },
+        {
+          "alt": "inbox"
+        },
+        {
+          "alt": "recent calls"
+        }
+      ],
+      "side": [
+        1,
+        2
+      ]
+    },
+    "tint": "#17664b"
+  },
+  "resumeats-app": {
+    "app": {
+      "screens": [
+        {
+          "alt": "your resumes"
+        },
+        {
+          "alt": "resume designs"
+        },
+        {
+          "alt": "resume checklist"
+        },
+        {
+          "alt": "AI suggestions"
+        },
+        {
+          "alt": "PDF preview"
+        }
+      ],
+      "side": [
+        1,
+        2
+      ]
+    },
+    "tint": "#2b5fd9"
+  },
   "shemikete-app": {
-    "desktop": {
-      "full": true,
-      "ratio": 3.75
+    "app": {
+      "screens": [
+        {
+          "alt": "3D damage picker"
+        },
+        {
+          "alt": "my repairs"
+        },
+        {
+          "alt": "AI estimate"
+        }
+      ],
+      "side": [
+        1,
+        2
+      ]
     },
-    "tint": "#fafafa",
-    "mobile": {
-      "full": false,
-      "ratio": 2.241
-    },
-    "statusBg": "#1f2025",
-    "statusInk": "#fff"
+    "tint": "#6b3a30"
   },
   "shemikete-auto-repair": {
     "desktop": {

@@ -9,9 +9,10 @@
 // version exists (the card then simply doesn't scroll that screen).
 //
 // For each screen it writes to public/project-previews/cards/:
-//   <slug>-d-poster-720.webp, -1440.webp   first 1440x900 "screen" of the page (shown at rest)
+//   <slug>-d-poster-720.webp, -1440.webp, -2160.webp   first 1440x900 "screen" of the page
+//                                          (cards at rest, and the case-study laptop)
 //   <slug>-d-full.webp                     the tall page, loaded on hover and scrolled through
-//   <slug>-m-poster.webp, <slug>-m-full.webp  the same for the phone (390x844 screen)
+//   <slug>-m-poster.webp, -m-poster-780.webp, -m-full.webp  the same for the phone (390x844 screen)
 // and records sizes + a tint colour per slug in src/data/deviceCards.json.
 // Raw PNGs are not committed (they are large); keep them in the project files.
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -26,8 +27,8 @@ await mkdir(out, { recursive: true });
 
 // Desktop screen = 1440x900 CSS px (16:10). Phone screen = 390x844 CSS px.
 const SPEC = {
-  desktop: { cssW: 1440, screenRatio: 900 / 1440, maxCssH: 5400, fullW: 1280, posterWs: [720, 1440], q: 74 },
-  mobile: { cssW: 390, screenRatio: 844 / 390, maxCssH: 6000, fullW: 420, posterWs: [420], q: 78 },
+  desktop: { cssW: 1440, screenRatio: 900 / 1440, maxCssH: 5400, fullW: 1280, posterWs: [720, 1440, 2160], q: 74 },
+  mobile: { cssW: 390, screenRatio: 844 / 390, maxCssH: 6000, fullW: 420, posterWs: [420, 780], q: 78 },
 };
 
 const files = (await readdir(raw)).filter((f) => f.endsWith('.png'));
@@ -53,7 +54,7 @@ for (const slug of slugs) {
     // Poster: exactly one screen. Pad pages shorter than a screen with their bottom colour.
     const posterH = Math.min(screenH, height);
     for (const w of s.posterWs) {
-      const name = s.posterWs.length > 1 ? `${slug}-${tag}-poster-${w}.webp` : `${slug}-${tag}-poster.webp`;
+      const name = w === 420 ? `${slug}-${tag}-poster.webp` : `${slug}-${tag}-poster-${w}.webp`;
       await sharp(join(raw, file))
         .extract({ left: 0, top: 0, width, height: posterH })
         .resize({ width: w, height: Math.round(w * s.screenRatio), fit: 'cover', position: 'top' })

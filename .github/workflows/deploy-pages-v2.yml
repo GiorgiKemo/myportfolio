@@ -28,7 +28,7 @@ jobs:
           # Astro exposes PUBLIC_* variables to the browser; the secrets keep their old names.
           PUBLIC_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           PUBLIC_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
-          PUBLIC_EMAILJS_PUBLIC_8a9853785529c692693dcf97b1c6328b: ${{ secrets.VITE_EMAILJS_PUBLIC_8a9853785529c692693dcf97b1c6328b }}
+          PUBLIC_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
         run: npm test && npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -90,4 +90,6 @@ const steps = [
 
   @media (max-width: 980px) { .offers { grid-template-columns: 1fr; } .process { grid-template-columns: 1fr 1fr; row-gap: 24px; } .svc-head { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .process { grid-template-columns: 1fr; } }
+  /* The last Georgian word is wider than a phone at the full heading size. */
+  @media (max-width: 480px) { :global(html[lang='ka']) #svc-title { font-size: 8.6vw; } }
 </style>
