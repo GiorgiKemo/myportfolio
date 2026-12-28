@@ -17,7 +17,7 @@ const { project: p, sizes, eager = false } = Astro.props;
 type Screen = { full: boolean; ratio: number };
 type App = { screens: { alt: string }[]; side: [number, number] };
 type Entry = { desktop?: Screen; mobile?: Screen; app?: App; tint?: string; statusBg?: string; statusInk?: string };
-const c = (cards as Record<string, Entry>)[p.slug];
+const c = (cards as unknown as Record<string, Entry>)[p.slug];
 const dir = '/project-previews/cards';
 const img = previewSources(p);
 const host = p.liveLink ? new URL(p.liveLink).host.replace(/^www\./, '') : p.title.toLowerCase().replace(/\s+/g, '') + '.app';

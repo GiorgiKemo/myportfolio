@@ -7,8 +7,8 @@
 //   01-keypad.png, 02-active-call.png, 03-conversation.png ...
 // The name becomes the image's alt text ("Reachline Mobile App: active call").
 //
-// Writes public/project-previews/cards/<slug>-a1.webp, -a2.webp ... (420x909, the 390x844 screen
-// at about 1x) and adds { app: { screens, side }, tint } for <slug> to src/data/deviceCards.json.
+// Writes public/project-previews/cards/<slug>-a1.webp, -a2.webp ... (600x1298, the 390x844 screen
+// at about 1.5x) and adds { app: { screens, side }, tint } for <slug> to src/data/deviceCards.json.
 // --side picks the screens (1-based) shown on the left and right phones; default 2,3.
 // Needs sharp: npm i --no-save sharp
 import sharp from 'sharp';
@@ -28,7 +28,7 @@ await mkdir(out, { recursive: true });
 const files = (await readdir(raw)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).sort();
 if (files.length < 3) throw new Error('need at least 3 screenshots');
 
-const W = 420;
+const W = 600;
 const H = Math.round((W * 844) / 390);
 const screens = [];
 for (const [i, file] of files.entries()) {

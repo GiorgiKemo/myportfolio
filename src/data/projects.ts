@@ -1,4 +1,5 @@
 import { projects as raw } from './portfolioData.js';
+import cards from './deviceCards.json';
 
 export type Project = (typeof raw)[number] & {
   githubLink?: string;
@@ -38,8 +39,33 @@ export const kindOf = (p: Project) => {
   const t = p.tags.join(' ').toLowerCase();
   if (p.platform === 'mobile') return 'Mobile app';
   if (/3d/.test(t)) return '3D experience';
-  if (/stripe|matching|crm|dashboard|supabase/.test(t) && /react|next/.test(t)) return 'Web app';
+  if (/stripe|matching|crm|dashboard|supabase|cloudflare workers/.test(t) && /react|next/.test(t)) return 'Web app';
   if (/mcp|python/.test(t)) return 'Open source';
   if (/bot|automation/.test(t)) return 'Automation';
   return 'Website';
+};
+
+/**
+ * First screen of the live site on a laptop (1440x900) and a phone (390x844), for the case-study
+ * mock-ups. Written by scripts/build-device-cards.mjs, together with the card previews.
+ */
+export const deviceSources = (p: Project) => {
+  const base = `/project-previews/cards/${p.slug}`;
+  const meta = (cards as Record<string, { mobile?: unknown; statusBg?: string; statusInk?: string }>)[p.slug];
+  return {
+    desktop: {
+      srcset: `${base}-d-poster-720.webp 720w, ${base}-d-poster-1440.webp 1440w, ${base}-d-poster-2160.webp 2160w`,
+      src: `${base}-d-poster-1440.webp`,
+      width: 1440,
+      height: 900,
+    },
+    mobile: meta?.mobile ? {
+      srcset: `${base}-m-poster.webp 420w, ${base}-m-poster-780.webp 780w`,
+      src: `${base}-m-poster-780.webp`,
+      width: 780,
+      height: 1688,
+      statusBg: meta.statusBg,
+      statusInk: meta.statusInk,
+    } : undefined,
+  };
 };
