@@ -1,7 +1,7 @@
 {
   "slug": "webflow-vs-custom-react-checklist",
-  "title": "Webflow vs custom React checklist | Giorgi Codes",
-  "description": "A practical Webflow vs custom React checklist covering ownership, editing, hosting, SEO, accessibility, integrations, and client boundaries.",
+  "title": "Webflow vs custom-built website checklist | Giorgi Codes",
+  "description": "A simple checklist comparing Webflow with a custom-coded React website: who edits it, hosting, Google search, moving away, and total cost.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/webflow-vs-custom-react-checklist.html",
   "path": "/affiliate/webflow-vs-custom-react-checklist.html",
@@ -49,8 +49,8 @@
   "topic": "t-web",
   "category": "Websites & hosting",
   "chip": "⚖️ Website stack decision",
-  "h1": "Webflow or custom React? Check the exit path first.",
-  "lede": "The fastest first draft is not always the easiest system to own. Use these questions to compare a visual site platform with a custom React build before the domain, content, forms, and handoff become expensive to move.",
+  "h1": "Webflow or a custom website? Check how easy it is to leave first.",
+  "lede": "A visual website builder can be faster on day one, while a custom site gives you full freedom and ownership. Use these questions to pick the better fit.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "⚖️",
@@ -69,7 +69,7 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\"><strong>Disclosure:</strong> this page contains no paid Webflow links. I build custom React sites for clients, so weigh my perspective accordingly.</p>\n    <section class=\"checks\" aria-label=\"Webflow versus custom React checklist\">\n      <article class=\"check\"><h2>Name the actual job</h2><p>Choose between a marketing site, portfolio, documentation hub, store, or application shell. Webflow can shorten visual publishing; custom React can justify itself when product behavior is the main problem.</p></article>\n      <article class=\"check\"><h2>Write down what you must own</h2><p>Confirm control of the domain, content, analytics, forms, images, redirects, user accounts, and billing. Make the owner of every account explicit before launch.</p></article>\n      <article class=\"check\"><h2>Test the exit path</h2><p>Ask what can be exported, what must be rebuilt, what happens to CMS content, and whether a cancellation leaves you with a usable site or only a design reference.</p></article>\n      <article class=\"check\"><h2>Compare the editing workflow</h2><p>Who will change headlines, collections, navigation, and SEO fields after launch? Test the real editor with the person who will maintain the site, not only the person who built it.</p></article>\n      <article class=\"check\"><h2>Price the full year</h2><p>Include the required site or workspace plan, domain, seats, forms, bandwidth, localization, analytics, add-ons, renewals, and the cost of developer time when the visual tool reaches its boundary.</p></article>\n      <article class=\"check\"><h2>Prove the conversion path</h2><p>Submit forms from a phone, check notifications and spam handling, verify redirects and analytics, and test the thank-you state before calling the site ready.</p></article>\n      <article class=\"check\"><h2>Check quality beyond the canvas</h2><p>Review keyboard navigation, labels, contrast, headings, canonical URLs, structured data, performance, image behavior, and third-party scripts. A polished canvas is not the same as a finished website.</p></article>\n      <article class=\"check\"><h2>Separate public referrals from client work</h2><p>Webflow says its affiliate program is for promoting to a digital audience and does not pay one-to-one client referrals. Freelancers and agencies should review the separate Partner Program instead, and never use a referral link for your own purchase.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Next step:</strong> list the three pages you will edit most often and who edits them. If non-developers publish weekly, try <a href=\"https://webflow.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Webflow</a> first; if you need custom logic or integrations, <a href=\"mailto:contact@giorgi.codes\">talk to me about a React build</a>.</aside>",
+  "body": "<p class=\"note\"><strong>Note:</strong> there are no paid Webflow links on this page. I build custom React websites for clients, so keep my perspective in mind.</p>\n    <section class=\"checks\" aria-label=\"Webflow versus custom React checklist\">\n      <article class=\"check\"><h2>Match the tool to the job</h2><p>Webflow works well for company sites and blogs your team updates often. A custom website makes more sense when you need unique features, logins, booking flows, or custom software.</p></article>\n      <article class=\"check\"><h2>List what you must own</h2><p>Make sure your web address, text, photos, forms, visitor tracking, and billing are all in your own accounts from day one.</p></article>\n      <article class=\"check\"><h2>Check how you would leave later</h2><p>Ask what files you can download and what would need to be rebuilt if you ever stop paying for Webflow.</p></article>\n      <article class=\"check\"><h2>Test who will edit text</h2><p>Let the real person on your team try updating a headline or photo before committing — not just the designer who built it.</p></article>\n      <article class=\"check\"><h2>Compare the full yearly cost</h2><p>Add the Webflow plan, domain, extra team logins, languages, add-ons, and developer time when you hit the tool's limits.</p></article>\n      <article class=\"check\"><h2>Test forms on a real phone</h2><p>Send a test message, verify it arrives, check spam protection, and read the confirmation screen.</p></article>\n      <article class=\"check\"><h2>Check speed and readability</h2><p>Check contrast, mobile screens, loading speed, page titles, and how links look when shared. A nice editor preview is not the same as a finished site.</p></article>\n      <article class=\"check\"><h2>Know when to pick which</h2><p>Choose Webflow if non-technical staff edit pages every week with standard layouts. Choose a custom site when speed, custom features, or owning the code matter most.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Next step:</strong> list the three pages you will edit most often and who edits them. If your team updates them weekly, try <a href=\"https://webflow.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Webflow</a> first; if you need custom features or connections, <a href=\"mailto:contact@giorgi.codes\">ask me about a custom build</a>.</aside>",
   "related": [
     {
       "href": "verpex-hosting-review.html",
@@ -93,7 +93,7 @@
   "offer": {
     "tag": "Work with me",
     "name": "Need a hand with your site?",
-    "text": "I'm a full-stack developer: builds, fixes, migrations, AI assistants and SEO.",
+    "text": "I build and fix websites, apps, online stores, and AI helpers.",
     "link": {
       "href": "mailto:contact@giorgi.codes",
       "label": "Email Giorgi ↗",
@@ -119,8 +119,8 @@
     ],
     "color": "web",
     "icon": "⚖️",
-    "cardTitle": "Webflow vs a custom React site",
-    "cardText": "Editing, hosting, SEO and who owns what.",
+    "cardTitle": "Webflow vs a custom-built website",
+    "cardText": "Editing, hosting, Google search, and who owns what.",
     "label": "Websites",
     "isNew": false
   }

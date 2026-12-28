@@ -1,7 +1,7 @@
 {
   "slug": "assistant-fit-calculator",
-  "title": "AI website assistant fit calculator | Giorgi Codes",
-  "description": "Estimate which AI website assistant plan boundary might fit your website question volume and number of domains.",
+  "title": "AI website chat fit calculator | Giorgi Codes",
+  "description": "Estimate which SiteMind plan might fit your monthly visitor questions and number of websites.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/assistant-fit-calculator.html",
   "path": "/affiliate/assistant-fit-calculator.html",
@@ -47,8 +47,8 @@
   "topic": "t-ai",
   "category": "AI assistants",
   "chip": "📐 Free tool / website operations",
-  "h1": "What kind of AI assistant fit does your site need?",
-  "lede": "Use your approximate monthly question volume and number of domains to get a starting point before you compare plans.",
+  "h1": "Which AI chat plan size fits your site?",
+  "lede": "Enter roughly how many questions visitors ask each month and how many websites you run to get a quick starting point.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "📐",
@@ -67,7 +67,7 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\">This is a directional calculator, not a quote or a recommendation. It uses published SiteMind plan boundaries; a real conversation can consume several answered questions.</p>\n    <section class=\"calculator\" aria-labelledby=\"calculator-title\">\n      <form class=\"form-card\" id=\"fit-form\"><h2 id=\"calculator-title\">Your starting point</h2><div class=\"field\"><label for=\"questions\">Answered questions per month</label><input id=\"questions\" name=\"questions\" type=\"number\" min=\"0\" max=\"100000\" step=\"50\" value=\"500\" required><small>Count answers, not visitors. Use support history if you have it.</small></div><div class=\"field\"><label for=\"domains\">Websites or domains</label><input id=\"domains\" name=\"domains\" type=\"number\" min=\"1\" max=\"100\" step=\"1\" value=\"1\" required><small>Include separate sites or subdomains you want one workspace to cover.</small></div><div class=\"field\"><label for=\"capabilities\">Do you need analytics, webhooks, or AI actions?</label><select id=\"capabilities\" name=\"capabilities\"><option value=\"no\">No — answers and source citations are the priority</option><option value=\"yes\">Yes — I need operational actions or reporting</option></select></div><button class=\"button\" type=\"submit\">Calculate my fit <span aria-hidden=\"true\">↗</span></button></form>\n      <div class=\"result-card\" id=\"result\" aria-live=\"polite\"><span class=\"result-badge\">Your rough fit</span><h2 id=\"result-title\">Starter boundary</h2><p id=\"result-copy\">Enter your details to see the closest published capacity boundary.</p><a class=\"button\" id=\"result-cta\" href=\"https://sitemind.tech/r/GM3DEKT6?src=fit_calculator\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" data-affiliate-program=\"sitemind\">Test SiteMind free <span aria-hidden=\"true\">↗</span></a><p class=\"disclosure\">This referral link may earn me a commission if you subscribe, at no extra cost to you. Verify current pricing and fit on the <a href=\"https://sitemind.tech/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">official pricing page</a>.</p></div>\n    </section>\n    <section class=\"details\" aria-label=\"How to interpret the result\"><article><h2>Starter</h2><p>One domain and up to 1,000 published monthly credits. A sensible pilot when your question volume is modest.</p></article><article><h2>Growth</h2><p>Up to five domains and 5,000 published monthly credits, plus analytics, webhooks, and actions.</p></article><article><h2>Pro</h2><p>Up to ten domains and 20,000 published monthly credits for higher-volume support.</p></article></section>\n    <p class=\"sources\">Boundaries checked against <a href=\"https://sitemind.tech/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">SiteMind pricing</a> and <a href=\"https://sitemind.tech/features\" target=\"_blank\" rel=\"noopener noreferrer\">SiteMind features</a>. Provider terms can change.</p>",
+  "body": "<p class=\"note\">This is a quick estimate, not a quote or promise. It uses SiteMind's published plan limits — remember one chat can include several questions and answers.</p>\n    <section class=\"calculator\" aria-labelledby=\"calculator-title\">\n      <form class=\"form-card\" id=\"fit-form\"><h2 id=\"calculator-title\">Your starting point</h2><div class=\"field\"><label for=\"questions\">Answered questions per month</label><input id=\"questions\" name=\"questions\" type=\"number\" min=\"0\" max=\"100000\" step=\"50\" value=\"500\" required><small>Count answers, not total visitors. Check your recent emails if you are unsure.</small></div><div class=\"field\"><label for=\"domains\">Websites</label><input id=\"domains\" name=\"domains\" type=\"number\" min=\"1\" max=\"100\" step=\"1\" value=\"1\" required><small>Count separate sites you want one account to cover.</small></div><div class=\"field\"><label for=\"capabilities\">Do you need visitor stats, app connections, or extra AI actions?</label><select id=\"capabilities\" name=\"capabilities\"><option value=\"no\">No — just answering questions with source links</option><option value=\"yes\">Yes — I need stats or automatic connections</option></select></div><button class=\"button\" type=\"submit\">Check my best fit <span aria-hidden=\"true\">↗</span></button></form>\n      <div class=\"result-card\" id=\"result\" aria-live=\"polite\"><span class=\"result-badge\">Your rough fit</span><h2 id=\"result-title\">Starter plan</h2><p id=\"result-copy\">Enter your numbers to see the closest plan size.</p><a class=\"button\" id=\"result-cta\" href=\"https://sitemind.tech/r/GM3DEKT6?src=fit_calculator\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" data-affiliate-program=\"sitemind\">Test SiteMind free <span aria-hidden=\"true\">↗</span></a><p class=\"disclosure\">This partner link may earn me a commission if you sign up, at no extra cost to you. Check current prices on the <a href=\"https://sitemind.tech/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">official pricing page</a>.</p></div>\n    </section>\n    <section class=\"details\" aria-label=\"How to read your result\"><article><h2>Starter</h2><p>1 website and up to 1,000 monthly credits. A good way to test when question count is modest.</p></article><article><h2>Growth</h2><p>Up to 5 websites and 5,000 monthly credits, plus stats and connecting other apps.</p></article><article><h2>Pro</h2><p>Up to 10 websites and 20,000 monthly credits for busy sites.</p></article></section>\n    <p class=\"sources\">Limits checked on <a href=\"https://sitemind.tech/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">SiteMind pricing</a> and <a href=\"https://sitemind.tech/features\" target=\"_blank\" rel=\"noopener noreferrer\">SiteMind features</a>. Terms can change.</p>",
   "related": [
     {
       "href": "sitemind-cost-calculator.html",
@@ -91,7 +91,7 @@
   "offer": {
     "tag": "Partner pick",
     "name": "SiteMind",
-    "text": "An AI assistant that answers visitors from your own pages, with citations and lead capture.",
+    "text": "An AI chat helper that answers visitors from your own pages, shows its sources, and saves inquiries.",
     "link": {
       "href": "https://sitemind.tech/r/GM3DEKT6?src=side_assistant-fit-calculator",
       "label": "Try free for 3 days ↗",
@@ -102,7 +102,7 @@
         "data-affiliate-placement": "sidebar"
       }
     },
-    "small": "Affiliate link · from $25/mo"
+    "small": "Partner link · from $25/mo"
   },
   "sticky": {
     "text": "SiteMind · 3-day free trial",
@@ -128,7 +128,7 @@
     }
   },
   "scripts": [
-    "\n    (() => {\n      const form = document.querySelector('#fit-form');\n      const title = document.querySelector('#result-title');\n      const copy = document.querySelector('#result-copy');\n      form.addEventListener('submit', (event) => {\n        event.preventDefault();\n        const questions = Number(document.querySelector('#questions').value) || 0;\n        const domains = Number(document.querySelector('#domains').value) || 1;\n        const capabilities = document.querySelector('#capabilities').value === 'yes';\n        const resultParams = { questions_per_month: questions, domains, needs_actions: capabilities };\n        if (questions > 20000 || domains > 10) {\n          title.textContent = 'Custom or enterprise boundary';\n          copy.textContent = 'Your inputs are above the published Pro boundary. Compare enterprise options or ask the provider to confirm a custom capacity and workflow.';\n          window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'custom_or_enterprise' });\n          return;\n        }\n        if (questions > 5000 || domains > 5 || capabilities) {\n          title.textContent = 'Growth or Pro boundary';\n          copy.textContent = 'The published Growth boundary is a better starting point when you need multiple domains, operational actions, analytics, or more than 5,000 monthly credits. Move to Pro if your volume or domain count is higher.';\n          window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'growth_or_pro' });\n          return;\n        }\n        if (questions > 1000 || domains > 1) {\n          title.textContent = 'Growth boundary';\n          copy.textContent = 'The published Growth boundary is the closer fit for more than one domain or more than 1,000 monthly credits. Use the trial to test your real questions before paying.';\n          window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'growth' });\n          return;\n        }\n        title.textContent = 'Starter boundary';\n        copy.textContent = 'The published Starter boundary is the closest fit for one domain and up to 1,000 monthly credits. Treat it as a pilot and test known and unknown questions before committing.';\n        window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'starter' });\n      });\n    })();\n  "
+    "\n    (() => {\n      const form = document.querySelector('#fit-form');\n      const title = document.querySelector('#result-title');\n      const copy = document.querySelector('#result-copy');\n      form.addEventListener('submit', (event) => {\n        event.preventDefault();\n        const questions = Number(document.querySelector('#questions').value) || 0;\n        const domains = Number(document.querySelector('#domains').value) || 1;\n        const capabilities = document.querySelector('#capabilities').value === 'yes';\n        const resultParams = { questions_per_month: questions, domains, needs_actions: capabilities };\n        if (questions > 20000 || domains > 10) {\n          title.textContent = 'Custom plan needed';\n          copy.textContent = 'Your numbers are above the Pro plan. Ask SiteMind for a custom plan that fits your size.';\n          window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'custom_or_enterprise' });\n          return;\n        }\n        if (questions > 5000 || domains > 5 || capabilities) {\n          title.textContent = 'Growth or Pro plan';\n          copy.textContent = 'Growth fits best when you have more than one website, want stats or app connections, or expect more than 5,000 monthly credits. Pick Pro if your site is even busier.';\n          window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'growth_or_pro' });\n          return;\n        }\n        if (questions > 1000 || domains > 1) {\n          title.textContent = 'Growth plan';\n          copy.textContent = 'Growth is the closer fit for more than one website or more than 1,000 monthly credits. Test your real questions in the free trial first.';\n          window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'growth' });\n          return;\n        }\n        title.textContent = 'Starter plan';\n        copy.textContent = 'Starter is the closest fit for one website and up to 1,000 monthly credits. Test it on your real questions before paying.';\n        window.trackAffiliateEvent?.('affiliate_fit_calculator_complete', { ...resultParams, fit_boundary: 'starter' });\n      });\n    })();\n  "
   ],
   "hub": {
     "order": 6,
@@ -137,8 +137,8 @@
     ],
     "color": "ai",
     "icon": "📐",
-    "cardTitle": "Estimate your AI website assistant fit",
-    "cardText": "Match your question volume and domains to a plan boundary.",
+    "cardTitle": "Estimate which AI website chat plan you need",
+    "cardText": "Match your monthly questions and website count to a plan.",
     "label": "AI · Calculator",
     "isNew": false
   }

@@ -50,7 +50,7 @@
   "category": "Websites & hosting",
   "chip": "🛒 WordPress launch guide",
   "h1": "Separate the store launch from the tool shopping.",
-  "lede": "A WordPress or WooCommerce project is a living system: content, hosting, checkout, updates, customer support, and recovery all matter. Use this checklist before committing to a stack.",
+  "lede": "A WordPress site or WooCommerce online store needs ongoing care: hosting, checkout, updates, backups, and support all matter. Run through these five checks before launching.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "🛒",
@@ -69,7 +69,7 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\"><strong>Disclosure:</strong> this is an independent checklist. No paid affiliate link is active on this page. Product commissions and terms can change; confirm them on the official provider pages.</p>\n    <section class=\"checks\" aria-label=\"WordPress and WooCommerce launch checklist\">\n      <article class=\"check\"><h2>Define the job before choosing a product</h2><p>Clarify whether the project is a publication, service site, membership, catalog, or store. The right stack follows the operating model.</p></article>\n      <article class=\"check\"><h2>Separate content from commerce</h2><p>List pages, products, payments, taxes, shipping, email, analytics, and support. Do not call a visual prototype a ready-to-sell store.</p></article>\n      <article class=\"check\"><h2>Plan the maintenance budget</h2><p>Include hosting, domains, paid extensions, backups, security, transaction fees, support time, and the cost of testing updates.</p></article>\n      <article class=\"check\"><h2>Prove the checkout path</h2><p>Run a test order in the real environment, verify confirmation emails and fulfillment, and document what happens when payment fails or an order is refunded.</p></article>\n      <article class=\"check\"><h2>Keep ownership portable</h2><p>Use an account and domain you control, export customer and content data where permitted, and document admin access before launch.</p></article>\n    </section>",
+  "body": "<p class=\"note\"><strong>Note:</strong> this is an independent checklist. No paid partner link is active on this page. Always check current prices and rules on each provider's site.</p>\n    <section class=\"checks\" aria-label=\"WordPress and WooCommerce launch checklist\">\n      <article class=\"check\"><h2>Decide what you are really building</h2><p>Be clear whether it is a blog, business site, member area, catalog, or full online shop. That decides which tools you need.</p></article>\n      <article class=\"check\"><h2>List store essentials, not just pages</h2><p>Write down products, card payments, taxes, shipping, order emails, and customer support. A nice-looking preview is not a ready shop.</p></article>\n      <article class=\"check\"><h2>Budget ongoing costs</h2><p>Count hosting, your web address, paid add-ons, backups, security, card fees, and time spent testing updates.</p></article>\n      <article class=\"check\"><h2>Place a real test order</h2><p>Run a test purchase, check confirmation emails, and make sure you know how refunds and failed payments work before telling customers you are open.</p></article>\n      <article class=\"check\"><h2>Own your store accounts</h2><p>Keep your domain, hosting, and backups in your own name so you are never locked out.</p></article>\n    </section>",
   "related": [
     {
       "href": "verpex-hosting-review.html",
@@ -93,7 +93,7 @@
   "offer": {
     "tag": "Work with me",
     "name": "Need a hand with your site?",
-    "text": "I'm a full-stack developer: builds, fixes, migrations, AI assistants and SEO.",
+    "text": "I build and fix websites, apps, online stores, and AI helpers.",
     "link": {
       "href": "mailto:contact@giorgi.codes",
       "label": "Email Giorgi ↗",

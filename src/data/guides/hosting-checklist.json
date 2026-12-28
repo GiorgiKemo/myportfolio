@@ -1,13 +1,13 @@
 {
   "slug": "hosting-checklist",
-  "title": "Hosting comparison checklist | Giorgi Codes",
-  "description": "A practical hosting comparison checklist covering deployment, backups, support, export, and renewal cost.",
+  "title": "Web hosting comparison checklist | Giorgi Codes",
+  "description": "A simple hosting checklist covering setup, backups, support, moving your site later, and the real price after year one.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/hosting-checklist.html",
   "path": "/affiliate/hosting-checklist.html",
   "ogType": "article",
-  "ogTitle": "Hosting comparison checklist | Giorgi Codes",
-  "ogDescription": "Compare the operating cost and exit path of a hosting plan before you move a site.",
+  "ogTitle": "Web hosting comparison checklist | Giorgi Codes",
+  "ogDescription": "Compare the real yearly cost and how easy it is to leave before you move your site.",
   "ogImage": "https://giorgi.codes/affiliate/assets/chapter-hosting.png",
   "jsonLd": [
     {
@@ -19,7 +19,7 @@
         "@type": "Person",
         "name": "Giorgi Kemoklidze"
       },
-      "description": "A practical checklist for comparing hosting operations and exit costs."
+      "description": "A simple checklist for comparing web hosting costs, backups, and moving later."
     },
     {
       "@context": "https://schema.org",
@@ -40,7 +40,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Compare hosting without missing renewal costs",
+          "name": "Compare web hosting without missing year-two prices",
           "item": "https://giorgi.codes/affiliate/hosting-checklist.html"
         }
       ]
@@ -48,13 +48,13 @@
   ],
   "topic": "t-web",
   "category": "Websites & hosting",
-  "chip": "🧾 Hosting decision guide",
-  "h1": "Compare hosting by the work you will actually operate.",
-  "lede": "The cheapest first-year price can hide the decisions that matter later: recovery, support, renewal, and how easily you can leave. Use this checklist before moving a personal site or small business project.",
+  "chip": "🧾 Web hosting guide",
+  "h1": "Compare hosting by what happens after year one.",
+  "lede": "A cheap first-year price can hide the things that matter later: backups, support, renewal price, and how easily you can move your site elsewhere. Use this checklist before picking a host.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "🧾",
-  "heroTitle": "Compare hosting without missing renewal costs",
+  "heroTitle": "Compare web hosting without missing year-two prices",
   "heroRows": [
     {
       "label": "Format",
@@ -69,7 +69,7 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\"><strong>Disclosure:</strong> this is an independent checklist. This page includes a Verpex referral link. I may earn a commission if you subscribe through it, at no extra cost. Confirm current pricing, renewal terms, limits, and cancellation rules on the provider’s official site.</p>\n    <section class=\"checklist\" aria-label=\"Hosting comparison checklist\">\n      <article class=\"item\"><h2>Map the deployment path</h2><p>Write down how code, database changes, environment variables, domains, and rollback are handled. A plan that is easy to deploy but hard to recover can be expensive.</p></article>\n      <article class=\"item\"><h2>Price the second year</h2><p>Record introductory pricing, renewal pricing, add-ons, domain fees, backups, email, and support. Compare the total for the exact stack you will run.</p></article>\n      <article class=\"item\"><h2>Test the exit path</h2><p>Check whether you can export files and data in a usable format, change DNS without a support ticket, and keep your domain independent of the host.</p></article>\n      <article class=\"item\"><h2>Verify recovery and support</h2><p>Look for backup frequency, restore scope, support hours, escalation, and a documented incident path. Treat “backup” and “tested restore” as different claims.</p></article>\n      <article class=\"item\"><h2>Match the plan to real demand</h2><p>Estimate traffic, storage, background jobs, team access, and compliance needs. Avoid paying for scale you cannot yet measure, but leave room for a safe upgrade.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Want to compare a live hosting option?</strong> Verpex is one provider to investigate when deployment, support, renewal cost, and exit planning fit your project. <a href=\"https://clients.verpex.com/aff/?a_aid=refid&a_aid=sqvj76rcsgbbg\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" data-affiliate-program=\"verpex\" data-affiliate-placement=\"hosting_verpex_cta\">Review Verpex through my referral link</a> at no extra cost. <span class=\"disclosure\">Disclosure: I may earn a commission if you subscribe through this link. Verify current pricing, renewal terms, limits, and cancellation rules on Verpex's official site before subscribing.</span></aside>",
+  "body": "<p class=\"note\"><strong>Note:</strong> This is an independent checklist. It includes a partner (affiliate) link to Verpex. If you buy through it, I may earn a commission at no extra cost to you. Always double-check current prices, renewal terms, limits, and cancellation rules on the provider’s site.</p>\n    <section class=\"checklist\" aria-label=\"Hosting comparison checklist\">\n      <article class=\"item\"><h2>Check how updates go live</h2><p>Write down how site changes, database updates, your web address (domain), and undoing a bad update are handled. A cheap host that is hard to fix when something breaks can cost more later.</p></article>\n      <article class=\"item\"><h2>Check the second-year price</h2><p>Write down the first-year promo price, the normal renewal price, add-ons, domain fees, backups, email, and support. Compare the real total for everything you need.</p></article>\n      <article class=\"item\"><h2>Make sure you can leave easily</h2><p>Check that you can download your files and data, change your web address settings without waiting on support, and keep your domain registered in your own name separate from the host.</p></article>\n      <article class=\"item\"><h2>Check backups and real support</h2><p>Look at how often backups run, what they cover, when support replies, and whether someone can help fast if your site goes down. Ask if restoring a backup actually works.</p></article>\n      <article class=\"item\"><h2>Pick the size you actually need</h2><p>Estimate your visitors, storage, email accounts, and who needs access. Avoid paying for giant plans you do not need yet, as long as upgrading later is simple.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Want to check a live hosting option?</strong> Verpex is one provider worth checking if backups, support, fair renewal prices, and easy moving matter to you. <a href=\"https://clients.verpex.com/aff/?a_aid=refid&a_aid=sqvj76rcsgbbg\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" data-affiliate-program=\"verpex\" data-affiliate-placement=\"hosting_verpex_cta\">Check Verpex through my partner link</a> at no extra cost. <span class=\"disclosure\">Note: I may earn a commission if you sign up through this link. Confirm current prices, renewal rules, limits, and cancellation terms on Verpex's official site before paying.</span></aside>",
   "related": [
     {
       "href": "verpex-hosting-review.html",
@@ -93,7 +93,7 @@
   "offer": {
     "tag": "Partner pick",
     "name": "Verpex hosting",
-    "text": "cPanel hosting with daily backups, free SSL and free site migrations.",
+    "text": "Easy-to-manage hosting with daily backups, free security padlock (SSL), and free site moves.",
     "link": {
       "href": "https://clients.verpex.com/aff/?a_aid=refid&a_aid=sqvj76rcsgbbg",
       "label": "See Verpex plans ↗",
@@ -104,7 +104,7 @@
         "data-affiliate-placement": "sidebar"
       }
     },
-    "small": "Affiliate link · renews from $6/mo"
+    "small": "Partner link · renews from $6/mo"
   },
   "sticky": {
     "text": "Verpex · from $6/mo renewal",
@@ -137,8 +137,8 @@
     ],
     "color": "web",
     "icon": "🧾",
-    "cardTitle": "Compare hosting without missing renewal costs",
-    "cardText": "Deployment, backups, support, export and the second-year price.",
+    "cardTitle": "Compare web hosting without missing year-two prices",
+    "cardText": "Setup, backups, support, moving later, and the second-year price.",
     "label": "Hosting",
     "isNew": false
   }

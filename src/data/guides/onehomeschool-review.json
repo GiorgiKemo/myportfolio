@@ -1,7 +1,7 @@
 {
   "slug": "onehomeschool-review",
   "title": "OneHomeschool Review: Homeschool Planner for Your Own Curriculum (Plans & Prices) | Giorgi Codes",
-  "description": "What OneHomeschool does, what each plan costs by number of children, and how to check your curriculum is supported. A homeschool planner with daily lesson guides, attendance and transcripts. Includes a plan picker.",
+  "description": "What OneHomeschool does, what each plan costs by number of kids, and how to check if your books are supported. Daily lesson plans, attendance and report records, plus a plan picker.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/onehomeschool-review.html",
   "path": "/affiliate/onehomeschool-review.html",
@@ -185,7 +185,7 @@
         "data-affiliate-placement": "sidebar"
       }
     },
-    "small": "Affiliate link · code GIORGI2608 = 5% off"
+    "small": "Partner link · code GIORGI2608 = 5% off"
   },
   "sticky": {
     "text": "14-day free trial · no card",
@@ -220,8 +220,8 @@
     ],
     "color": "family",
     "icon": "📚",
-    "cardTitle": "OneHomeschool: a homeschool planner that works with your curriculum",
-    "cardText": "What it does, plan prices by number of kids, and how to check your curriculum is supported.",
+    "cardTitle": "OneHomeschool: a planner for the books you already own",
+    "cardText": "What it does, plan prices by number of kids, and how to check if your books are supported.",
     "label": "Homeschool",
     "isNew": true
   }

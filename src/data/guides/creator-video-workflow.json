@@ -1,7 +1,7 @@
 {
   "slug": "creator-video-workflow",
-  "title": "Creator video workflow checklist | Giorgi Codes",
-  "description": "A repeatable short-form video workflow for recording, captioning, reviewing, exporting, and publishing useful content.",
+  "title": "Short-video routine checklist | Giorgi Codes",
+  "description": "A simple routine for recording, adding captions, checking, saving, and posting short videos every week.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/creator-video-workflow.html",
   "path": "/affiliate/creator-video-workflow.html",
@@ -49,8 +49,8 @@
   "topic": "t-creative",
   "category": "Creators",
   "chip": "🎬 Creator workflow guide",
-  "h1": "Make the publishing loop repeatable before you add more tools.",
-  "lede": "A reliable video workflow is less about a flashy editor and more about reducing the small delays between an idea, an accessible export, and a useful post.",
+  "h1": "Keep your video routine simple before buying more tools.",
+  "lede": "A steady video routine is less about fancy editing apps and more about removing the small delays between an idea, readable captions, and hitting post.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "🎬",
@@ -69,12 +69,12 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\"><strong>Disclosure:</strong> this is an independent workflow guide. No paid affiliate link is active on this page. Confirm current product features, limits, export rules, and commercial-use terms before subscribing.</p>\n    <section class=\"steps\" aria-label=\"Creator video workflow\">\n      <article class=\"step\"><h2>Start with one audience problem</h2><p>Write one sentence describing who needs the video and what they should be able to do afterward. This keeps the edit focused.</p></article>\n      <article class=\"step\"><h2>Capture for the final format</h2><p>Choose a vertical, square, or horizontal frame before recording. Leave safe space for captions and platform UI instead of cropping important details later.</p></article>\n      <article class=\"step\"><h2>Edit for comprehension</h2><p>Remove dead air, add readable captions, keep on-screen text brief, and use clear section changes. Accessibility is part of the deliverable, not a final decoration.</p></article>\n      <article class=\"step\"><h2>Review rights and claims</h2><p>Confirm that music, footage, fonts, logos, and screenshots can be used commercially. Check every product claim against its current official documentation.</p></article>\n      <article class=\"step\"><h2>Export once, reuse deliberately</h2><p>Keep a clean master, export the platform version, and record the title, description, disclosure, and destination link in a small content log.</p></article>\n    </section>",
+  "body": "<p class=\"note\"><strong>Note:</strong> this is an independent guide. No paid partner link is active on this page. Check each app's current features, limits, and rules for business use before paying.</p>\n    <section class=\"steps\" aria-label=\"Creator video routine\">\n      <article class=\"step\"><h2>Start with one real problem</h2><p>Write one sentence saying who the video helps and what they should learn. That keeps your edit short and clear.</p></article>\n      <article class=\"step\"><h2>Film for the shape you will post</h2><p>Pick vertical, square, or wide before recording. Leave room so captions and app buttons never cover your face or key text.</p></article>\n      <article class=\"step\"><h2>Edit so it is easy to watch</h2><p>Cut long pauses, add clear captions, keep on-screen text short, and break ideas into simple steps.</p></article>\n      <article class=\"step\"><h2>Check music and photo rights</h2><p>Make sure you are allowed to use every song, clip, font, logo, and screenshot for business or paid posts.</p></article>\n      <article class=\"step\"><h2>Save one clean copy</h2><p>Keep the original video file, export your post version, and jot down the title, description, and link in a simple list.</p></article>\n    </section>",
   "related": [
     {
       "href": "mubert-music-licensing-checklist.html",
       "icon": "🎵",
-      "title": "Music rights for monetized video",
+      "title": "Music rights for videos",
       "category": "Creators"
     },
     {
@@ -93,7 +93,7 @@
   "offer": {
     "tag": "Work with me",
     "name": "Need a hand with your site?",
-    "text": "I'm a full-stack developer: builds, fixes, migrations, AI assistants and SEO.",
+    "text": "I build and fix websites, apps, online stores, and AI helpers.",
     "link": {
       "href": "mailto:contact@giorgi.codes",
       "label": "Email Giorgi ↗",
@@ -119,8 +119,8 @@
     ],
     "color": "creative",
     "icon": "🎬",
-    "cardTitle": "Build a repeatable short-form video workflow",
-    "cardText": "Record, caption, review, export and publish.",
+    "cardTitle": "Build a repeatable short-video routine",
+    "cardText": "Record, caption, check, save, and post.",
     "label": "Creator",
     "isNew": false
   }

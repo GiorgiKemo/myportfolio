@@ -1,7 +1,7 @@
 {
   "slug": "resumeble-vs-resumeats-checklist",
-  "title": "Focused resume help vs broader resume writing | Giorgi Codes",
-  "description": "A practical comparison of a focused one-job resume concierge and broader professional resume-writing support.",
+  "title": "One-job resume cleanup vs full resume writing | Giorgi Codes",
+  "description": "A plain comparison of a focused $99 one-job resume cleanup and broader professional resume-writing help.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/resumeble-vs-resumeats-checklist.html",
   "path": "/affiliate/resumeble-vs-resumeats-checklist.html",
@@ -49,8 +49,8 @@
   "topic": "t-career",
   "category": "Job seekers",
   "chip": "🎯 Career services buying guide",
-  "h1": "Choose the scope before you choose the resume service.",
-  "lede": "A single target application and a full career repositioning are different jobs. Compare the scope, handoff, privacy, and revision process before paying for either.",
+  "h1": "Pick the size of resume help you actually need.",
+  "lede": "Applying to one job and changing your whole career are different tasks. Compare what you get, how edits work, and privacy before paying.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "🎯",
@@ -69,7 +69,7 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\"><strong>Disclosure:</strong> this comparison includes a direct ResumeATS service link. A potential partner relationship with Resumeble is being evaluated, but no paid affiliate link is active on this page. Service terms, prices, guarantees, turnaround, and availability can change; confirm the provider's current terms before purchasing.</p>\n    <section class=\"grid\" aria-label=\"Resume service paths\">\n      <article class=\"card\"><h2>Focused one-job concierge</h2><p>Useful when you already know the target role and need a bounded review, tailoring pass, and practical ATS-readable files for one application.</p></article>\n      <article class=\"card\"><h2>Broader professional support</h2><p>Useful when you need a new career narrative, a full resume, cover letter, LinkedIn profile, coaching, or support across several job-search materials.</p></article>\n    </section>\n    <section class=\"checks\" aria-label=\"Comparison checklist\">\n      <article class=\"check\"><h2>Start with the deliverable</h2><p>Confirm whether the package includes an editable document, PDF, target-job tailoring, cover letter, LinkedIn work, interview support, or only feedback. A polished preview is not the same as a reusable application file.</p></article>\n      <article class=\"check\"><h2>Match the price to the job</h2><p>Do not buy a broad package when one application needs a focused cleanup. Conversely, do not expect a one-off edit to solve a career transition, weak evidence, or an unclear role direction.</p></article>\n      <article class=\"check\"><h2>Ask how facts are verified</h2><p>Dates, titles, metrics, tools, and responsibilities should come from you. Strong positioning improves emphasis and clarity; it does not invent achievements, credentials, or employment history.</p></article>\n      <article class=\"check\"><h2>Check revisions and handoff</h2><p>Before paying, ask how many revisions are included, who owns the files, whether the source stays editable, how feedback is exchanged, and what happens if the first draft misses the target.</p></article>\n      <article class=\"check\"><h2>Protect sensitive career data</h2><p>Review upload, retention, deletion, payment, refund, and third-party access terms. Share only what the service needs and keep a private copy of every final document.</p></article>\n      <article class=\"check\"><h2>Treat outcome claims carefully</h2><p>Interview or salary statistics may be based on a provider's own sample and method. They are not a promise about your application, employer, market, or timeline.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Need one focused application?</strong> <a href=\"https://www.resumeats.cv/contact?offer=concierge\" target=\"_blank\" rel=\"noopener noreferrer\">Request the ResumeATS $99 concierge slot</a> for a bounded review, or read the <a href=\"https://www.resumeble.com/\" target=\"_blank\" rel=\"noopener noreferrer\">official Resumeble service overview</a> if you need broader professional support. Confirm scope and current terms before paying.</aside>",
+  "body": "<p class=\"note\"><strong>Note:</strong> this comparison includes a link to ResumeATS, which I built and run. No paid partner link is active on this page. Always confirm current prices, turnaround time, and terms before buying.</p>\n    <section class=\"grid\" aria-label=\"Resume service paths\">\n      <article class=\"card\"><h2>One-job cleanup</h2><p>Good when you already have a job posting in mind and want a neat, easy-to-scan resume tailored for that one role.</p></article>\n      <article class=\"card\"><h2>Full professional writing</h2><p>Good when you need a whole new career story, cover letter, LinkedIn profile, and coaching across many applications.</p></article>\n    </section>\n    <section class=\"checks\" aria-label=\"Comparison checklist\">\n      <article class=\"check\"><h2>Check what files you receive</h2><p>Confirm whether you get an editable Word file, a PDF, a cover letter, LinkedIn edits, or just written feedback.</p></article>\n      <article class=\"check\"><h2>Don't overbuy (or underbuy)</h2><p>Skip a big package if you just need one resume cleaned up. On the other hand, a quick edit won't solve a full career switch.</p></article>\n      <article class=\"check\"><h2>Keep every fact honest</h2><p>Dates, titles, and numbers should always be yours. Good writing makes your experience clearer without inventing fake achievements.</p></article>\n      <article class=\"check\"><h2>Check how edits work</h2><p>Ask how many rounds of changes are included, who owns the final files, and how you send feedback.</p></article>\n      <article class=\"check\"><h2>Protect your personal data</h2><p>Check who sees your resume, how to delete it, and refund rules before paying. Keep a copy of every final file yourself.</p></article>\n      <article class=\"check\"><h2>Be careful with interview promises</h2><p>No service can guarantee you will get hired or offered a higher salary — treat big percentage claims cautiously.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Need help with one job?</strong> <a href=\"https://www.resumeats.cv/contact?offer=concierge\" target=\"_blank\" rel=\"noopener noreferrer\">Request the $99 ResumeATS cleanup</a>, or visit <a href=\"https://www.resumeble.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Resumeble's official site</a> if you want full professional writing support.</aside>",
   "related": [
     {
       "href": "resumeats-concierge-checklist.html",
@@ -93,7 +93,7 @@
   "offer": {
     "tag": "Work with me",
     "name": "Need a hand with your site?",
-    "text": "I'm a full-stack developer: builds, fixes, migrations, AI assistants and SEO.",
+    "text": "I build and fix websites, apps, online stores, and AI helpers.",
     "link": {
       "href": "mailto:contact@giorgi.codes",
       "label": "Email Giorgi ↗",
@@ -119,8 +119,8 @@
     ],
     "color": "career",
     "icon": "🎯",
-    "cardTitle": "Focused resume help vs broader support",
-    "cardText": "One-job concierge compared with full professional writing.",
+    "cardTitle": "One-job resume cleanup vs full resume writing",
+    "cardText": "One-job cleanup compared with full professional writing.",
     "label": "Career",
     "isNew": false
   }
