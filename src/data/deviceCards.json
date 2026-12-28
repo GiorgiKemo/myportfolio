@@ -2,12 +2,12 @@
   "airdrops-geo": {
     "desktop": {
       "full": true,
-      "ratio": 1.2139
+      "ratio": 1.3472
     },
-    "tint": "#f7f9fb",
+    "tint": "#f4f7f8",
     "mobile": {
       "full": true,
-      "ratio": 6.241
+      "ratio": 6.5256
     },
     "statusBg": "#feffff",
     "statusInk": "#000"
