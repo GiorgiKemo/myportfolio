@@ -99,10 +99,13 @@ const lines = headlines[lang];
   .hl { display: block; white-space: nowrap; }
   .hl-2 { padding-left: 0.9em; }
   .hl-3 { padding-left: 0.3em; }
-  .hw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.02em 0.08em 0.1em 0; margin-right: 0.12em; }
+  .hw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.02em 0.12em 0.1em 0.08em; margin: 0 0.08em 0 -0.08em; }
   .hw-in { display: inline-block; transform: translateY(110%); will-change: transform; }
   .hw-in :global(em) { font-size: 1.1em; line-height: 0.8; letter-spacing: -0.03em; padding-right: 0.06em; }
-  .hl-3 .hw:nth-child(2) .hw-in { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hl-3 .hw:nth-child(2) .hw-in {
+    background: var(--spectrum-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-inline: 0.08em; margin-inline: -0.08em;
+  }
   :global(.no-js) .hw-in, :global(.is-loaded) .hw-in { transform: none; }
   :global(.is-loaded) .hw-in { transition: transform 1.3s var(--ease); }
   :global(.is-loaded) .hl-1 .hw:nth-child(2) .hw-in { transition-delay: 0.06s; }
