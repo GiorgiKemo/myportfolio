@@ -61,7 +61,7 @@ jobs:
               const res = await fetch(`https://${host}/sitemap.xml`, { signal: AbortSignal.timeout(15000) });
               if (res.ok) { xml = await res.text(); break; }
             }
-            const urls = [...new Set([...xml.matchAll(/<loc>(https:\/\/giorgi\.codes\/[^<]+)<\/loc>/g)].map((m) => m[1]))];
+            const urls = [...new Set([...xml.matchAll(/<loc>(https:\/\/giorgi\.codes\/[^<]*)<\/loc>/g)].map((m) => m[1]))];
             if (!urls.length) throw new Error("No sitemap URLs found");
             const payload = { host, key, urlList: urls };
             const post = await fetch("https://api.indexnow.org/indexnow", {
