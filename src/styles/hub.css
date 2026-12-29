@@ -117,7 +117,7 @@
   background: color-mix(in oklab, var(--accent) 8%, transparent); font-size: 12.5px; vertical-align: middle; transition: background-color 0.3s;
 }
 .fg-code b { font-weight: 600; color: var(--text); letter-spacing: 0.06em; }
-.fg-code span { padding: 2px 7px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.fg-code span { padding: 2px 7px; border-radius: 5px; background: var(--accent); color: var(--on-signal); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
 .fg-code:hover { background: color-mix(in oklab, var(--accent) 16%, transparent); }
 .fg-pick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .fg-pick-actions .btn { flex: 1 1 auto; }
