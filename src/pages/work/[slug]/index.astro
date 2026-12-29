@@ -23,6 +23,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const app = (cards as Record<string, { app?: { screens: { alt: string }[] } }>)[p.slug]?.app;
 
 const pathSeg = Astro.url.pathname.split('/')[1];
+const description = p.video?.description ?? p.description;
+const liveHref = pathSeg === 'work' && p.liveLinkEn ? p.liveLinkEn : p.liveLink;
 const isRedirect = Boolean(p.redirectToLive && p.liveLink);
 const redirectTarget = isRedirect
   ? pathSeg === 'ka' || pathSeg === 'ru'
@@ -35,7 +37,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: p.title,
-    description: p.description,
+    description,
     url: `${site.url}/work/${p.slug}/`,
     image: `${site.url}${p.previewImage}`,
     keywords: p.tags.join(', '),
@@ -59,34 +61,55 @@ const jsonLd = [
 ) : (
 <Base
   title={`${p.title} · Case study by Giorgi Kemoklidze`}
-  description={p.description}
+  description={description}
   path={`/work/${p.slug}/`}
   ogImage={p.previewImage}
   ogImageAlt={`${p.title} preview`}
   ogType="article"
   jsonLd={jsonLd}
 >
-  <main id="main" class="cs">
+  <main id="main" class:list={['cs', { 'cs-video': p.video }]}>
     <header class="wrap cs-head">
       <nav class="cs-crumbs mono" aria-label="Breadcrumb">
         <a href="/" class="link-underline">Home</a><span aria-hidden="true">/</span><a href="/work/" class="link-underline">Work</a><span aria-hidden="true">/</span><span>{pad(index + 1)}</span>
       </nav>
       <h1 class="cs-title">{p.title}</h1>
+      {p.video && (
+        <div class="cs-film">
+          <video
+            src={p.video.src}
+            poster={p.video.poster}
+            width="1080" height="1920"
+            controls playsinline preload="none"
+            aria-label={p.title}
+            aria-describedby="project-description"
+          >
+            <a href={p.video.src}>{p.title}</a>
+          </video>
+          <button type="button" hidden aria-label="Play video">
+            <span class="btn btn-signal mono" aria-hidden="true">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M1 1 13 8 1 15Z"/></svg>
+              {p.video.duration}
+            </span>
+          </button>
+        </div>
+      )}
       <div class="cs-meta">
-        <p class="cs-desc">{p.description}</p>
+        <p class="cs-desc" id="project-description">{description}</p>
         <dl class="cs-facts">
-          <div><dt class="mono">Type</dt><dd>{kindOf(p)}</dd></div>
+          <div><dt class="mono">Type</dt><dd>{p.video?.projectType ?? kindOf(p)}</dd></div>
           <div><dt class="mono">Role</dt><dd>Design &amp; development</dd></div>
-          {p.liveLink && <div><dt class="mono">Live</dt><dd><a class="link-underline" href={p.liveLink} target="_blank" rel="noopener noreferrer">{host(p.liveLink)} ↗</a></dd></div>}
+          {p.liveLink && <div><dt class="mono">Live</dt><dd><a class="link-underline" href={liveHref} target="_blank" rel="noopener noreferrer">{host(p.liveLink)} ↗</a></dd></div>}
           <div><dt class="mono">Source</dt><dd>{p.githubLink ? <a class="link-underline" href={p.githubLink} target="_blank" rel="noopener noreferrer">GitHub ↗</a> : 'Private repository'}</dd></div>
         </dl>
       </div>
       <div class="cs-actions">
         {p.liveLink && (
-          <a class="btn btn-signal" href={p.liveLink} target="_blank" rel="noopener noreferrer" data-magnetic>
+          <a class="btn btn-signal" href={liveHref} target="_blank" rel="noopener noreferrer" data-magnetic>
             {p.liveLinkLabel ?? 'Visit live site'} <span class="arrow" aria-hidden="true">↗</span>
           </a>
         )}
+        {p.video && <a class="btn btn-ghost" href="/#contact">Start a project</a>}
         {p.githubLink && <a class="btn btn-ghost" href={p.githubLink} target="_blank" rel="noopener noreferrer">View code</a>}
       </div>
     </header>
@@ -147,6 +170,22 @@ const jsonLd = [
 )}
 
 <script>
+  const film = document.querySelector<HTMLVideoElement>('.cs-film video');
+  const play = document.querySelector<HTMLButtonElement>('.cs-film button');
+  if (film && play) {
+    // The native controls also work when JavaScript is unavailable.
+    film.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      film.controls = true;
+      const box = film.getBoundingClientRect();
+      if (box.top < 96 || box.bottom > innerHeight) film.scrollIntoView({ block: 'center' });
+      film.focus({ preventScroll: true });
+      film.play().catch(() => { /* The native controls remain available for a retry. */ });
+    });
+  }
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const frame = document.querySelector<HTMLElement>('[data-tilt]');
   if (frame && !reduced && matchMedia('(hover: hover)').matches) {
@@ -171,6 +210,45 @@ const jsonLd = [
   .cs-facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .cs-facts dd { margin: 0; }
   .cs-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+
+  .cs-video {
+    padding-top: 112px;
+    /* Leave room for the fixed header, including on phones in landscape. */
+    --film-fit: max(120px, (100svh - 104px) * 9 / 16);
+  }
+  .cs-video .cs-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(40vw, 44svh, 450px, var(--film-fit));
+    column-gap: clamp(36px, 7vw, 108px);
+    align-content: center;
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .cs-video .cs-crumbs { align-self: end; }
+  .cs-video .cs-title { font-size: clamp(70px, 7.6vw, 112px); margin: 24px 0 32px; }
+  .cs-video .cs-meta { grid-template-columns: 1fr; gap: 32px; }
+  .cs-video .cs-actions { align-self: start; margin-top: 32px; }
+  .cs-film {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / 5;
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #210810;
+    border-radius: var(--radius);
+    box-shadow: var(--glow);
+  }
+  .cs-film video { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+  .cs-film button { position: absolute; inset: 0; border-radius: inherit; background: none; padding: 0; border: 0; }
+  .cs-film .btn { position: absolute; left: 50%; top: 91%; translate: -50% -50%; pointer-events: none; }
+  .cs-film button:hover .btn { background: var(--text); color: var(--bg); }
+  @media (max-width: 860px) {
+    .cs.cs-video { padding-top: 96px; }
+    .cs-video .cs-head { display: block; }
+    .cs-video .cs-title { font-size: clamp(32px, 10vw, 78px); margin: 20px 0 26px; }
+    .cs-film { width: min(100%, 45svh, 420px, var(--film-fit)); margin: 0 auto 32px; }
+    .cs-video .cs-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  }
 
   .cs-shot { margin: clamp(56px, 8vw, 96px) auto 0; }
 
