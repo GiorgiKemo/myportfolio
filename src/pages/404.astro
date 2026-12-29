@@ -46,10 +46,10 @@ import { site } from '../data/site';
   .nf-title { margin-top: 28px; font-size: clamp(28px, 4vw, 56px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; }
   .nf-title .serif { color: var(--muted); }
   .nf-copy { margin-top: 16px; max-width: 52ch; color: var(--text-2); }
-  .nf-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--line); }
+  .nf-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 40px); margin-top: 48px; border-top: 1px solid var(--line); }
   .nf-links a { position: relative; display: flex; align-items: baseline; gap: 14px; padding: 22px 36px 22px 0; border-bottom: 1px solid var(--line); font-size: clamp(20px, 2.2vw, 28px); font-weight: 560; letter-spacing: -0.03em; transition: color 0.3s, padding 0.5s var(--ease); }
   .nf-links a .mono { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
-  .nf-links a i { position: absolute; right: 16px; font-style: normal; transition: transform 0.5s var(--ease); }
+  .nf-links a i { position: absolute; right: 4px; font-style: normal; transition: transform 0.5s var(--ease); }
   .nf-links a:hover { color: var(--signal-ink); padding-left: 10px; }
   .nf-links a:hover i { transform: translate(3px, -3px); }
   @media (max-width: 720px) { .nf-links { grid-template-columns: 1fr; } }

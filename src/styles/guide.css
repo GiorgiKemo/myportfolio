@@ -90,10 +90,10 @@
 .g-spec-name { font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .g-spec-time b { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
 .g-spec-go { background: var(--g-acc); color: var(--on-signal); transition: background-color 0.3s; }
-.g-spec-go .mono { color: inherit; opacity: 0.75; }
+.g-spec-go .mono { color: inherit; opacity: 0.85; }
 .g-spec-go b { font-size: 24px; transition: transform 0.5s var(--ease); }
 .g-spec-go:hover b { transform: translateY(4px); }
-.t-creative .g-spec-go, .t-family .g-spec-go { color: #fff; }
+.t-creative .g-spec-go, .t-family .g-spec-go { color: var(--on-signal); }
 .t-web .g-spec-go, .t-career .g-spec-go, .t-biz .g-spec-go { color: #04141a; }
 
 /* ---------- layout ---------- */
@@ -276,7 +276,7 @@
   flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
   background: var(--g-acc); color: var(--on-signal); text-decoration: none; font-weight: 600;
 }
-.t-creative .g-body .cta-top > a, .t-family .g-body .cta-top > a { color: #fff; }
+.t-creative .g-body .cta-top > a, .t-family .g-body .cta-top > a { color: var(--on-signal); }
 
 /* ---------- checklists: .checks / .checklist / section.steps ---------- */
 .g-body :is(.checks, .checklist, section.steps) { counter-reset: chk; display: grid; gap: 12px; margin: 36px 0; }
@@ -307,7 +307,7 @@
 .tick:hover svg { stroke: var(--text); }
 .tick[aria-pressed='true'] { background: var(--g-acc); border-color: var(--g-acc); }
 .tick[aria-pressed='true'] svg { stroke: var(--on-signal); animation: tick-draw 0.45s var(--ease) both; }
-.t-creative .tick[aria-pressed='true'] svg, .t-family .tick[aria-pressed='true'] svg { stroke: #fff; }
+.t-creative .tick[aria-pressed='true'] svg, .t-family .tick[aria-pressed='true'] svg { stroke: var(--on-signal); }
 @keyframes tick-draw { from { stroke-dashoffset: 24; } }
 
 /* numbered how-to list */
@@ -469,7 +469,7 @@
   transition: transform 0.4s var(--ease), filter 0.3s;
 }
 .g-body .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
-.t-creative .g-body .button, .t-family .g-body .button { color: #fff; }
+.t-creative .g-body .button, .t-family .g-body .button { color: var(--on-signal); }
 .g-body .form-card .button { width: 100%; margin-top: 6px; }
 .g-body .result-card .button { margin-top: 10px; }
 
@@ -496,7 +496,7 @@
   content: 'Your pick'; position: absolute; left: 22px; bottom: -11px; padding: 2px 10px; border-radius: 999px;
   background: var(--g-acc); color: var(--on-signal); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
 }
-.t-creative .g-body .plan-card.is-pick::after, .t-family .g-body .plan-card.is-pick::after { color: #fff; }
+.t-creative .g-body .plan-card.is-pick::after, .t-family .g-body .plan-card.is-pick::after { color: var(--on-signal); }
 
 /* ---------- features ---------- */
 .g-body .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 24px 0 32px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
@@ -513,7 +513,7 @@
 .g-body :is(.yes, .no) h3::before { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 .g-body .yes h3::before { content: '✓'; background: var(--g-acc); color: var(--on-signal); }
 .g-body .no h3::before { content: '✕'; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line-2); }
-.t-creative .g-body .yes h3::before, .t-family .g-body .yes h3::before { color: #fff; }
+.t-creative .g-body .yes h3::before, .t-family .g-body .yes h3::before { color: var(--on-signal); }
 .g-body .yes { border-color: color-mix(in oklab, var(--g-acc) 35%, var(--line)); }
 .g-body :is(.yes, .no) ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.55; }
 .g-body :is(.yes, .no) li { position: relative; padding-left: 20px; }
