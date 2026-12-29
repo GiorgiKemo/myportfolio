@@ -18,10 +18,10 @@ const mats = [
 <section id="lab" class="lab is-building" aria-labelledby="lab-title" data-lab>
   <div class="wrap lab-grid">
     <div class="lab-copy">
-      <p class="kicker">The lab · live WebGL</p>
-      <h2 id="lab-title">Real-time 3D,<br /><span class="serif">right in the page.</span></h2>
+      <p class="kicker">3D demo · try it live</p>
+      <h2 id="lab-title">Interactive 3D,<br /><span class="serif">right on the page.</span></h2>
       <p class="lab-text">
-        Explore Meridian, the residence from our CleanWeb agency site, then switch to a material study. Drag to orbit and find a new perspective.
+        Drag to spin Meridian, a sample building from our CleanWeb site, or switch to a shape and try different finishes like glass or chrome.
       </p>
 
       <div class="lab-controls">
@@ -32,13 +32,13 @@ const mats = [
           </div>
         </div>
         <div class="lab-ctl" data-lab-material hidden>
-          <span class="lab-lbl mono" id="lab-mat">Material</span>
+          <span class="lab-lbl mono" id="lab-mat">Finish</span>
           <div class="seg" role="group" aria-labelledby="lab-mat" data-lab-group="mat">
             {mats.map((m, i) => <button type="button" data-value={m.v} disabled aria-pressed={i === 0 ? 'true' : 'false'}>{m.l}</button>)}
           </div>
         </div>
         <div class="lab-ctl" data-lab-camera>
-          <span class="lab-lbl mono" id="lab-camera">Perspective</span>
+          <span class="lab-lbl mono" id="lab-camera">Camera</span>
           <div class="seg" role="group" aria-labelledby="lab-camera">
             <button type="button" data-camera="left" disabled aria-label="Rotate building left">↶</button>
             <button type="button" data-camera="right" disabled aria-label="Rotate building right">↷</button>

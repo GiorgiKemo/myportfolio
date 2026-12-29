@@ -23,14 +23,14 @@ const jsonLd = [
 ---
 
 <Base
-  title="Work · Every project by Giorgi Kemoklidze"
-  description={`${projects.length} websites, web apps, mobile apps, AI tools and 3D experiences designed and built by full-stack developer Giorgi Kemoklidze.`}
+  title="All Projects · Giorgi Kemoklidze"
+  description={`${projects.length} websites, online tools, mobile apps, AI helpers, and 3D projects designed and built by Giorgi Kemoklidze.`}
   path="/work/"
   jsonLd={jsonLd}
 >
   <main id="main" class="wk">
     <header class="wrap wk-head">
-      <p class="kicker">Project index · {pad(projects.length)}</p>
+      <p class="kicker">All projects · {pad(projects.length)}</p>
       <h1>All the <span class="serif">work.</span></h1>
       <div class="wk-filters" role="group" aria-label="Filter by type" data-filters>
         {kinds.map((k, i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}

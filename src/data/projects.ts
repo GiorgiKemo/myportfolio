@@ -38,9 +38,9 @@ export const primaryTag = (p: Project) => p.tags[0];
 export const kindOf = (p: Project) => {
   const t = p.tags.join(' ').toLowerCase();
   if (p.platform === 'mobile') return 'Mobile app';
-  if (/3d/.test(t)) return '3D experience';
+  if (/3d/.test(t)) return '3D website';
   if (/stripe|matching|crm|dashboard|supabase|cloudflare workers/.test(t) && /react|next/.test(t)) return 'Web app';
-  if (/mcp|python/.test(t)) return 'Open source';
+  if (/mcp|python/.test(t)) return 'Free tool';
   if (/bot|automation/.test(t)) return 'Automation';
   return 'Website';
 };

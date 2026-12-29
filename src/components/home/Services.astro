@@ -1,20 +1,20 @@
 ---
-import { services } from '../../data/site';
+import { services, serviceGroups } from '../../data/site';
 
 const steps = [
-  { t: 'Discover', d: 'We pin down the one outcome that matters, the audience and the constraints.' },
-  { t: 'Design', d: 'Flows, layout and motion prototyped early, so decisions are made on something real.' },
-  { t: 'Build', d: 'Typed, tested and deployed continuously. You see progress on a live preview.' },
-  { t: 'Launch & grow', d: 'Analytics, SEO and a clean handoff, then iteration based on real data.' },
+  { t: 'Tell me your goal', d: 'Send a short message in plain words. We agree on what you need, the price, and the timeline before anything starts.' },
+  { t: 'Preview the plan', d: 'I share a simple layout or early version so you can see and click it before the full build.' },
+  { t: 'Build & check in', d: 'I build it step by step and send a private link so you can watch progress on your own phone or computer.' },
+  { t: 'Launch & hand over', d: 'I test everything, put it live on your domain, set up basic tracking, and hand over all accounts clearly.' },
 ];
 ---
 
 <section id="services" class="svc" aria-labelledby="svc-title">
   <div class="wrap">
     <div class="svc-head">
-      <p class="kicker">Work together</p>
-      <h2 id="svc-title">A clear starting point for<br /><span class="serif">the next improvement.</span></h2>
-      <p class="svc-intro">Choose a defined scope first. Every offer is confirmed against the actual problem before work begins.</p>
+      <p class="kicker">Services &amp; pricing</p>
+      <h2 id="svc-title">Clear packages.<br /><span class="serif">No surprises.</span></h2>
+      <p class="svc-intro">Every package shows what is included, what is not, how long it takes, and what can change the price. Exact details are always confirmed before you pay.</p>
     </div>
 
     <ol class="process">
@@ -27,69 +27,213 @@ const steps = [
       ))}
     </ol>
 
-    <div class="offers">
+    <div class="svc-filters" role="group" aria-label="Filter services by type" data-svc-filters>
+      {serviceGroups.map((g, i) => (
+        <button type="button" data-svc-filter={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.label}</button>
+      ))}
+      <a class="svc-jump link-underline" href="#not-sure">Not sure? ↓</a>
+    </div>
+
+    <div class="offers" data-svc-grid>
       {services.map((o, i) => (
-        <article class="offer reveal" data-spotlight style={`transition-delay:${i * 0.08}s`}>
+        <article class="offer reveal" data-spotlight data-group={o.group} style={`transition-delay:${(i % 3) * 0.06}s`}>
           <div class="offer-top">
-            <span class="mono offer-n">0{i + 1}</span>
+            <span class="mono offer-n">{String(i + 1).padStart(2, '0')} · {o.groupLabel}</span>
             <span class="offer-price">{o.price}</span>
           </div>
+          <p class="offer-price-note mono">{o.priceNote}</p>
+
           <h3>{o.name}</h3>
-          <p>{o.description}</p>
-          <ul>
+          <p class="offer-for"><strong>Best for:</strong> {o.bestFor}</p>
+          <p class="offer-desc">{o.description}</p>
+
+          <p class="offer-sub mono">What is included</p>
+          <ul class="offer-list">
             {o.deliverables.map((d) => <li>{d}</li>)}
           </ul>
+
+          <dl class="offer-meta">
+            <div>
+              <dt class="mono">Timeline</dt>
+              <dd>{o.timeline}</dd>
+            </div>
+            <div>
+              <dt class="mono">Changes</dt>
+              <dd>{o.revisions}</dd>
+            </div>
+          </dl>
+
+          <details class="offer-details">
+            <summary>
+              <span>Full details: not included, what I need &amp; next steps</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="offer-more">
+              <div>
+                <p class="offer-sub mono">Not included</p>
+                <ul class="offer-list offer-list-no">
+                  {o.notIncluded.map((d) => <li>{d}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="offer-sub mono">What raises the price</p>
+                <p class="offer-fine">{o.priceDrivers}</p>
+              </div>
+              <div>
+                <p class="offer-sub mono">What I need from you</p>
+                <ul class="offer-list offer-list-dot">
+                  {o.clientNeeds.map((d) => <li>{d}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="offer-sub mono">What happens next</p>
+                <ol class="offer-steps">
+                  {o.nextSteps.map((d) => <li>{d}</li>)}
+                </ol>
+              </div>
+            </div>
+          </details>
+
           <div class="offer-actions">
-            <a href="#contact" class="btn btn-sm" data-offer={o.name}>Discuss this <span class="arrow" aria-hidden="true">↗</span></a>
-            {'scopeHref' in o && o.scopeHref && <a class="offer-scope link-underline" href={o.scopeHref}>View the scope</a>}
+            <a href="#contact" class="btn btn-sm" data-offer={o.id}>Choose this package <span class="arrow" aria-hidden="true">↗</span></a>
+            {o.scopeHref && <a class="offer-scope link-underline" href={o.scopeHref}>Full page details</a>}
           </div>
         </article>
       ))}
     </div>
+
+    <article id="not-sure" class="offer offer-help reveal" data-spotlight>
+      <div class="offer-help-copy">
+        <span class="mono offer-n">Not sure which one fits?</span>
+        <h3>I'm not sure what I need</h3>
+        <p class="offer-desc">That is completely normal. Tell me what your business does and what is frustrating you right now. I will reply with the simplest starting option — even if that means telling you a cheaper ready-made tool is enough.</p>
+      </div>
+      <div class="offer-help-side">
+        <span class="offer-price">Free reply</span>
+        <span class="offer-price-note mono">No commitment · plain-English advice</span>
+        <a href="#contact" class="btn btn-signal" data-offer="Not sure yet">Ask for advice <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <p class="svc-footnote mono">Prices are in US dollars. Third-party costs (domains, hosting, Apple/Google developer fees, AI usage, payment fees) are paid directly by you, so you always own every account.</p>
   </div>
 </section>
 
 <style>
   .svc { padding: clamp(100px, 12vw, 180px) 0 clamp(80px, 10vw, 140px); }
-  .svc-head { display: grid; grid-template-columns: 1fr auto; gap: 22px 40px; align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+  .svc-head { display: grid; grid-template-columns: 1fr auto; gap: 22px 40px; align-items: end; margin-bottom: clamp(48px, 6vw, 72px); }
   .svc-head .kicker { grid-column: 1 / -1; }
   .svc-head h2 { font-size: clamp(38px, 5.4vw, 88px); letter-spacing: -0.06em; line-height: 0.94; }
   .svc-head .serif { color: var(--muted); }
-  .svc-intro { max-width: 320px; color: var(--muted); font-size: 15px; }
+  .svc-intro { max-width: 360px; color: var(--muted); font-size: 15px; line-height: 1.55; }
 
-  .process { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-2); }
+  .process { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-2); }
   .process li { padding: 22px 22px 8px 0; position: relative; }
   .process li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
   .process .mono { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
-  .process h3 { font-size: 24px; letter-spacing: -0.04em; margin: 10px 0 8px; }
-  .process p { color: var(--muted); font-size: 14.5px; }
+  .process h3 { font-size: 23px; letter-spacing: -0.035em; margin: 10px 0 8px; }
+  .process p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
 
-  .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .svc-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .svc-filters button {
+    padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent;
+    font-size: 14px; color: var(--text-2); transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .svc-filters button:hover { color: var(--text); border-color: var(--text); }
+  .svc-filters button[aria-pressed='true'] { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .svc-jump { margin-left: auto; font-size: 14px; color: var(--signal-ink); padding: 6px 2px; }
+
+  .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .offer {
     --mx: 50%; --my: 50%;
-    position: relative; display: flex; flex-direction: column; gap: 14px;
-    padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
+    position: relative; display: flex; flex-direction: column; gap: 12px;
+    padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
     overflow: hidden; transition: border-color 0.4s, transform 0.6s var(--ease), opacity 0.9s var(--ease);
   }
+  .offer[hidden] { display: none; }
   .offer::before {
     content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
     background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in oklab, var(--signal) 13%, transparent), transparent 65%);
   }
   .offer:hover { border-color: var(--line-2); }
   .offer:hover::before { opacity: 1; }
-  .offer-top { display: flex; justify-content: space-between; align-items: baseline; }
-  .offer-n { font-size: 12px; color: var(--signal-ink); }
-  .offer-price { font-size: clamp(30px, 3vw, 44px); font-weight: 600; letter-spacing: -0.05em; }
-  .offer h3 { font-size: 26px; letter-spacing: -0.04em; margin-top: 18px; }
-  .offer p { color: var(--muted); font-size: 15px; }
-  .offer ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
-  .offer li { display: flex; gap: 10px; font-size: 15px; color: var(--text-2); }
-  .offer li::before { content: '✓'; color: var(--signal-ink); font-weight: 600; }
-  .offer-actions { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .offer-scope { font-size: 14px; color: var(--text-2); }
 
-  @media (max-width: 980px) { .offers { grid-template-columns: 1fr; } .process { grid-template-columns: 1fr 1fr; row-gap: 24px; } .svc-head { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) { .process { grid-template-columns: 1fr; } }
-  /* The last Georgian word is wider than a phone at the full heading size. */
-  @media (max-width: 480px) { :global(html[lang='ka']) #svc-title { font-size: 8.6vw; } }
+  .offer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .offer-n { font-size: 11px; color: var(--signal-ink); letter-spacing: 0.08em; text-transform: uppercase; }
+  .offer-price { font-size: clamp(24px, 2.3vw, 34px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; }
+  .offer-price-note { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-top: -6px; }
+  .offer h3 { font-size: clamp(22px, 1.9vw, 26px); letter-spacing: -0.035em; line-height: 1.12; margin-top: 8px; }
+  .offer-for { font-size: 14.5px; color: var(--text-2); line-height: 1.5; }
+  .offer-for strong { color: var(--text); font-weight: 600; }
+  .offer-desc { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+  .offer-sub { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .offer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .offer-list li { display: flex; gap: 9px; align-items: baseline; font-size: 14px; color: var(--text-2); line-height: 1.45; }
+  .offer-list li::before { content: '✓'; color: var(--signal-ink); font-weight: 600; flex-shrink: 0; }
+  .offer-list-no li::before { content: '–'; color: var(--muted); }
+  .offer-list-dot li::before { content: '•'; color: var(--signal-ink); }
+  .offer-fine { font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
+
+  .offer-meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin: 8px 0 0; padding: 12px 0; border-block: 1px solid var(--line);
+  }
+  .offer-meta dt { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .offer-meta dd { margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.35; }
+
+  .offer-details { border-radius: 12px; border: 1px solid var(--line); background: color-mix(in oklab, var(--bg) 55%, transparent); }
+  .offer-details summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 11px 14px; font-size: 13.5px; font-weight: 500; color: var(--text-2); line-height: 1.35;
+  }
+  .offer-details summary::-webkit-details-marker { display: none; }
+  .offer-details summary:hover { color: var(--text); }
+  .offer-details summary i { font-style: normal; font-size: 18px; line-height: 1; color: var(--signal-ink); flex-shrink: 0; transition: transform 0.25s var(--ease); }
+  .offer-details[open] summary i { transform: rotate(45deg); }
+  .offer-more { padding: 4px 14px 14px; display: grid; gap: 12px; border-top: 1px solid var(--line); }
+  .offer-steps { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; color: var(--text-2); line-height: 1.45; }
+
+  .offer-actions { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .offer-scope { font-size: 13.5px; color: var(--text-2); }
+
+  .offer-help {
+    margin-top: 20px; padding: clamp(26px, 3.5vw, 40px);
+    flex-direction: row; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;
+    border-color: color-mix(in oklab, var(--signal) 42%, var(--line));
+    background: linear-gradient(120deg, color-mix(in oklab, var(--signal) 7%, var(--surface)), var(--surface));
+  }
+  .offer-help-copy { max-width: 620px; display: grid; gap: 10px; }
+  .offer-help-copy h3 { margin-top: 0; font-size: clamp(24px, 2.4vw, 34px); }
+  .offer-help-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .offer-help-side .offer-price-note { margin-top: 0; }
+  .offer-help-side .btn { margin-top: 6px; }
+
+  .svc-footnote { margin-top: 22px; font-size: 12px; color: var(--muted); max-width: 820px; line-height: 1.6; }
+
+  @media (max-width: 1120px) {
+    .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* When all 9 packages are visible on a 2-column tablet grid, let the 9th span full width instead of sitting alone. */
+    .offers:not(.is-filtered) .offer:last-child:not([hidden]) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 980px) {
+    .process { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+    .svc-head { grid-template-columns: 1fr; }
+    .svc-jump { margin-left: 0; }
+  }
+  @media (max-width: 720px) {
+    .offers { grid-template-columns: minmax(0, 1fr); }
+    .offer-help { flex-direction: column; align-items: flex-start; }
+    .offer-help-side { align-items: flex-start; }
+  }
+  @media (max-width: 520px) {
+    .process { grid-template-columns: 1fr; }
+    .offer { padding: 22px 18px; }
+    .offer-meta { grid-template-columns: 1fr; gap: 8px; }
+  }
+  /* Georgian and Russian headings run wider on narrow phones. */
+  @media (max-width: 480px) {
+    :global(html[lang='ka']) #svc-title,
+    :global(html[lang='ru']) #svc-title { font-size: clamp(30px, 8.6vw, 42px); }
+  }
 </style>

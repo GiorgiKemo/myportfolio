@@ -1,7 +1,7 @@
 {
   "slug": "no-code-landing-page-checklist",
-  "title": "No-code landing page checklist | Giorgi Codes",
-  "description": "A practical checklist for choosing and launching a no-code landing page without missing the offer, proof, forms, analytics, or ownership details.",
+  "title": "Simple landing page checklist | Giorgi Codes",
+  "description": "A plain checklist for planning a one-page website without forgetting the offer, real proof, working forms, tracking, or account ownership.",
   "robots": "index, follow, max-image-preview:large",
   "canonical": "https://giorgi.codes/affiliate/no-code-landing-page-checklist.html",
   "path": "/affiliate/no-code-landing-page-checklist.html",
@@ -49,8 +49,8 @@
   "topic": "t-web",
   "category": "Websites & hosting",
   "chip": "🚀 Landing page guide",
-  "h1": "Plan the page before you choose the builder.",
-  "lede": "A no-code tool is useful when it shortens the path from a clear offer to a measured, maintainable page—not when it hides the decisions that make the page convert.",
+  "h1": "Plan the page before you pick a tool.",
+  "lede": "A drag-and-drop builder only saves time once you already know what you are offering, what proof you have, and what action visitors should take.",
   "updated": "September 2026",
   "readTime": "3 min read",
   "heroIcon": "🚀",
@@ -69,7 +69,7 @@
       "value": "3 minutes"
     }
   ],
-  "body": "<p class=\"note\"><strong>Disclosure:</strong> this is an independent planning guide. The SiteMind link below is a paid referral link; it costs you nothing extra. Confirm current features, plan limits, export rules, forms, analytics, and cancellation terms before subscribing.</p>\n    <section class=\"checks\" aria-label=\"No-code landing page checklist\">\n      <article class=\"check\"><h2>Write the one-sentence offer</h2><p>State who the page is for, what problem it solves, and what the next action is. If the offer needs a paragraph to explain, fix the offer before the layout.</p></article>\n      <article class=\"check\"><h2>Gather proof that can be checked</h2><p>Use specific outcomes, screenshots, examples, or customer language with permission. Do not replace evidence with inflated claims, fake urgency, or vague badges.</p></article>\n      <article class=\"check\"><h2>Prove the form and handoff</h2><p>Test validation, confirmation messages, notifications, spam protection, mobile completion, and the exact destination after submission.</p></article>\n      <article class=\"check\"><h2>Measure the real decision</h2><p>Define the meaningful event—qualified inquiry, booked call, signup, or purchase—before adding analytics. Record consent, attribution, and what counts as a conversion.</p></article>\n      <article class=\"check\"><h2>Keep ownership portable</h2><p>Confirm domain control, content export, account access, billing renewal, cancellation, and what happens to forms and analytics if you leave the builder.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Need support after launch?</strong> SiteMind is a separate website assistant, not a landing-page builder. If you want to test a grounded assistant on the site you publish, <a href=\"https://sitemind.tech/r/GM3DEKT6?src=no_code_landing\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" data-affiliate-program=\"sitemind\">try SiteMind with my referral link</a> at no extra cost, then check its source and escalation behavior.</aside>",
+  "body": "<p class=\"note\"><strong>Note:</strong> this is an independent planning guide. The SiteMind link below is a partner (affiliate) link at no extra cost to you. Check current features, prices, and cancelling rules before paying.</p>\n    <section class=\"checks\" aria-label=\"Simple landing page checklist\">\n      <article class=\"check\"><h2>Write your offer in one sentence</h2><p>Say who it is for, what problem you solve, and what the visitor should do next. If it takes a whole paragraph, simplify it first.</p></article>\n      <article class=\"check\"><h2>Gather real proof</h2><p>Use real photos, work examples, screenshots, or honest customer quotes (with permission). Skip fake countdowns or big promises you cannot back up.</p></article>\n      <article class=\"check\"><h2>Test the contact form completely</h2><p>Try it on your phone: check error messages, thank-you text, spam blocking, and make sure the email reaches your inbox.</p></article>\n      <article class=\"check\"><h2>Track the one action that matters</h2><p>Decide what counts as success — a call, message, booking, or sale — and set up simple tracking for that action.</p></article>\n      <article class=\"check\"><h2>Keep accounts in your own name</h2><p>Confirm that you own the web address, text, and inquiry list, and check what happens if you leave the builder later.</p></article>\n    </section>\n    <aside class=\"cta\"><strong>Need help answering visitor questions after launch?</strong> SiteMind is a website chat helper, not a page builder. To test answers pulled from your own pages, <a href=\"https://sitemind.tech/r/GM3DEKT6?src=no_code_landing\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" data-affiliate-program=\"sitemind\">try SiteMind with my partner link</a> at no extra cost.</aside>",
   "related": [
     {
       "href": "verpex-hosting-review.html",
@@ -93,7 +93,7 @@
   "offer": {
     "tag": "Partner pick",
     "name": "SiteMind",
-    "text": "An AI assistant that answers visitors from your own pages, with citations and lead capture.",
+    "text": "An AI chat helper that answers visitors from your own pages, shows its sources, and saves inquiries.",
     "link": {
       "href": "https://sitemind.tech/r/GM3DEKT6?src=side_no-code-landing-page-checklist",
       "label": "Try free for 3 days ↗",
@@ -104,7 +104,7 @@
         "data-affiliate-placement": "sidebar"
       }
     },
-    "small": "Affiliate link · from $25/mo"
+    "small": "Partner link · from $25/mo"
   },
   "sticky": {
     "text": "SiteMind · 3-day free trial",
@@ -137,8 +137,8 @@
     ],
     "color": "web",
     "icon": "🚀",
-    "cardTitle": "Plan a no-code landing page before you build",
-    "cardText": "Offer, proof, forms, analytics and ownership.",
+    "cardTitle": "Plan a simple one-page site before you build",
+    "cardText": "Your offer, proof, forms, tracking, and ownership.",
     "label": "Websites",
     "isNew": false
   }

@@ -72,8 +72,32 @@ export function markDone(label: string): string {
   return `Mark "${label}" as done`;
 }
 
-export function inquiry(offer: string): { subject: string; message: string } {
-  if (lang === 'ka') return { subject: `მოთხოვნა: ${offer}`, message: `მაინტერესებს „${offer}“. გთხოვთ, მომწეროთ შემდეგი ნაბიჯები.` };
-  if (lang === 'ru') return { subject: `Запрос: ${offer}`, message: `Меня интересует «${offer}». Подскажите, пожалуйста, следующие шаги.` };
-  return { subject: `Inquiry: ${offer}`, message: `I'm interested in the ${offer}. Please let me know the next steps.` };
+export function inquiry(offer: string, price?: string, isNotSure = false): { subject: string; message: string } {
+  if (isNotSure) {
+    if (lang === 'ka') return {
+      subject: 'დახმარება მჭირდება არჩევაში',
+      message: 'ჯერ არ ვიცი, რომელი პაკეტი მჭირდება. ჩემი ბიზნესი და მიზანი მოკლედ ასეთია: ',
+    };
+    if (lang === 'ru') return {
+      subject: 'Помогите выбрать пакет',
+      message: 'Я пока не знаю, какой пакет подойдёт. Вот коротко о моей задаче: ',
+    };
+    return {
+      subject: 'Help choosing a package',
+      message: "I'm not sure which package fits yet. Here is a quick description of what I want to do: ",
+    };
+  }
+  const tag = price ? ` (${price})` : '';
+  if (lang === 'ka') return {
+    subject: `შეკითხვა: ${offer}${tag}`,
+    message: `მაინტერესებს „${offer}“${tag}. გთხოვთ, მომწეროთ შემდეგი ნაბიჯები.`,
+  };
+  if (lang === 'ru') return {
+    subject: `Вопрос: ${offer}${tag}`,
+    message: `Меня интересует «${offer}»${tag}. Подскажите, пожалуйста, какие следующие шаги.`,
+  };
+  return {
+    subject: `Inquiry: ${offer}${tag}`,
+    message: `I'm interested in "${offer}"${tag}. Please let me know what happens next.`,
+  };
 }

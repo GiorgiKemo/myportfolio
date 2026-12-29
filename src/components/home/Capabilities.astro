@@ -2,39 +2,39 @@
 const caps = [
   {
     key: 'eng',
-    title: 'Full-stack engineering',
-    body: 'React, Next.js and Astro front-ends on Supabase and PostgreSQL, with auth, billing, edge functions and data models built to last.',
-    tags: ['TypeScript', 'Supabase', 'Stripe'],
+    title: 'Websites, apps & software',
+    body: 'Custom websites, online tools, and phone apps — complete with user accounts, saved data, and card payments built to last.',
+    tags: ['Websites', 'Mobile apps', 'Payments'],
   },
   {
     key: 'three',
-    title: '3D & real-time graphics',
-    body: 'WebGL scenes, custom GLSL shaders and interactive product explorers that run smoothly in the browser, including on phones.',
-    tags: ['three.js', 'GLSL', 'WebGL'],
+    title: 'Interactive 3D on the web',
+    body: 'Interactive 3D buildings, products, and scenes that visitors can spin and zoom right in the browser, including on phones.',
+    tags: ['3D viewers', 'Smooth on phones', 'Three.js'],
   },
   {
     key: 'design',
-    title: 'Interface design',
-    body: 'Type-led layouts, considered colour systems and motion that explains. Designed in Figma, finished in code.',
-    tags: ['Figma', 'Design systems', 'Motion'],
+    title: 'Clean, custom design',
+    body: 'Readable layouts, thoughtful colors, and smooth motion that helps explain your offer — designed carefully and built to match.',
+    tags: ['Custom look', 'Brand colors', 'Motion'],
   },
   {
     key: 'ux',
-    title: 'UX & conversion',
-    body: 'Journeys mapped around the one action that matters, with clear states, forms that forgive and funnels that measure.',
-    tags: ['Research', 'Funnels', 'A11y'],
+    title: 'Easy to use & get inquiries',
+    body: 'Clear paths from landing on your page to calling, booking, or buying, with simple forms that work well on every screen.',
+    tags: ['Clear steps', 'Simple forms', 'Easy for all'],
   },
   {
     key: 'seo',
-    title: 'SEO & performance',
-    body: 'Static-first rendering, structured data, Core Web Vitals and analytics set up from day one, so the site gets found and stays fast.',
-    tags: ['Core Web Vitals', 'Schema', 'GA4'],
+    title: 'Fast loading & Google search',
+    body: 'Pages built to load quickly, look right when shared, and show up clearly on Google — with simple tracking so you see what works.',
+    tags: ['Fast speed', 'Google search', 'Tracking'],
   },
   {
     key: 'ai',
-    title: 'AI & automation',
-    body: 'LLM features, matching and scoring, Telegram bots and MCP servers that take repetitive work off real teams.',
-    tags: ['LLMs', 'MCP', 'Bots'],
+    title: 'AI helpers & automation',
+    body: 'Website chat assistants, instant replies, Telegram alerts, and automatic connections that save your team repetitive work.',
+    tags: ['Chat helpers', 'Auto-replies', 'Telegram'],
   },
 ];
 ---
@@ -42,8 +42,8 @@ const caps = [
 <section id="capabilities" class="caps" aria-labelledby="caps-title">
   <div class="wrap">
     <div class="caps-head">
-      <p class="kicker">Capabilities</p>
-      <h2 id="caps-title">One developer.<br /><span class="serif">Every layer</span> of the product.</h2>
+      <p class="kicker">What I do</p>
+      <h2 id="caps-title">One developer.<br /><span class="serif">Every part</span> of the build.</h2>
     </div>
 
     <ul class="caps-grid">
@@ -71,7 +71,7 @@ const caps = [
             )}
             {c.key === 'seo' && (
               <div class="gauges">
-                {['Perf', 'A11y', 'Best', 'SEO'].map((g) => (
+                {['Speed', 'Easy', 'Safe', 'Search'].map((g) => (
                   <div class="gauge"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" /><circle class="g-fill" cx="20" cy="20" r="16" /></svg><small class="mono">{g}</small></div>
                 ))}
               </div>

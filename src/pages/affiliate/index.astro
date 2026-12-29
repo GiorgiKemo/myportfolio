@@ -19,15 +19,15 @@ const nodes = guides.map((g) => ({ t: g.title, h: g.href, c: g.topic, p: g.prior
 const partners = [
   {
     id: 'verpex', tone: 'web', no: '01', tag: 'Web hosting', icon: '🖥️', name: 'Verpex',
-    text: 'cPanel hosting with NVMe storage, daily backups, free SSL and free migrations. Good for WordPress and small-business sites.',
-    points: ['Daily off-site backups', '24/7 support, 30-day money-back', 'Free domain on yearly plans'],
-    price: 'Renews from $6/mo · check the intro price',
+    text: 'Easy-to-manage hosting with fast storage, daily backups, free security padlock (SSL), and free site moves. Great for WordPress and small-business sites.',
+    points: ['Daily backups saved separately', '24/7 support, 30-day money-back', 'Free web address (.com etc.) on yearly plans'],
+    price: 'Renews from $6/mo · check the first-year price',
     guide: { href: 'verpex-hosting-review.html', label: 'Read the review' },
     aff: { href: 'https://clients.verpex.com/aff/?a_aid=refid&a_aid=sqvj76rcsgbbg', label: 'Visit Verpex ↗', program: 'verpex' },
   },
   {
     id: 'onehomeschool', tone: 'family', no: '02', tag: 'Homeschool', icon: '📚', name: 'OneHomeschool',
-    text: "Daily lesson guides for the curriculum you already own, with every child's day on one screen.",
+    text: "Daily lesson plans for the books you already own, with every child's day on one screen.",
     points: ['Progress, attendance & transcripts', 'Kids check off their own work', '14-day free trial, no card'],
     price: 'From $99/year · code GIORGI2608 = 5% off',
     code: 'GIORGI2608',
@@ -35,9 +35,9 @@ const partners = [
     aff: { href: 'https://onehomeschool.com/?ref=GIORGI2608', label: 'Start free ↗', program: 'onehomeschool' },
   },
   {
-    id: 'sitemind', tone: 'ai', no: '03', tag: 'AI website assistant', icon: '🤖', name: 'SiteMind',
-    text: 'An AI chat assistant trained on your own pages that answers visitors with citations and captures leads.',
-    points: ['Cited answers from your content', 'Lead capture in the chat', 'WordPress plugin or one line of code'],
+    id: 'sitemind', tone: 'ai', no: '03', tag: 'AI website chat', icon: '🤖', name: 'SiteMind',
+    text: 'An AI chat helper trained on your own pages that answers visitors with source links and collects contact info.',
+    points: ['Answers only from your own pages', 'Saves visitor leads inside the chat', 'Easy to add to WordPress or any site'],
     price: 'From $25/mo · 3-day free trial',
     guide: { href: 'sitemind-cost-calculator.html', label: 'Calculate cost' },
     aff: { href: 'https://sitemind.tech/r/GM3DEKT6?src=hub_card', label: 'Try free ↗', program: 'sitemind' },
@@ -51,36 +51,36 @@ const goals = [
   { value: 'career', emo: '💼', label: 'My job search', sub: 'resume that gets read' },
 ];
 const needs = [
-  { value: 'host', emo: '🖥️', label: 'Hosting', sub: 'where it lives & what it costs' },
+  { value: 'host', emo: '🖥️', label: 'Hosting', sub: 'where it lives & real cost' },
   { value: 'chat', emo: '💬', label: 'Visitor questions', sub: 'too many repeat emails' },
-  { value: 'build', emo: '🧱', label: 'Building it', sub: 'builder vs custom code' },
-  { value: 'care', emo: '🛠️', label: 'Keeping it healthy', sub: 'fixes, speed, SEO' },
+  { value: 'build', emo: '🧱', label: 'Building it', sub: 'DIY builder vs custom site' },
+  { value: 'care', emo: '🛠️', label: 'Keeping it healthy', sub: 'fixes, speed, Google search' },
 ];
 const results = [
   { key: 'host', tone: 'web', title: 'Start with the hosting review 🖥️', text: 'Compare plans by how many sites you run and what renewal really costs over three years.',
     links: [['verpex-hosting-review.html', 'Verpex plan picker →'], ['hosting-checklist.html', 'Hosting checklist'], ['wordpress-woocommerce-checklist.html', 'WordPress launch']] },
-  { key: 'chat', tone: 'ai', title: 'An AI website assistant could help 🤖', text: 'Estimate conversations from your traffic, then see which plan fits and how many leads would cover the cost.',
+  { key: 'chat', tone: 'ai', title: 'An AI chat helper could save time 🤖', text: 'Estimate how many chats your visitors may start, then see which plan fits and how many inquiries pay for it.',
     links: [['sitemind-cost-calculator.html', 'SiteMind cost calculator →'], ['sitemind-review.html', 'Honest review'], ['ai-website-assistant-vs-live-chat-checklist.html', 'AI vs live chat']] },
   { key: 'build', tone: 'web', title: 'Decide how to build first 🧱', text: 'Who edits the site and how often matters more than the tool.',
-    links: [['webflow-vs-custom-react-checklist.html', 'Webflow vs custom React →'], ['ai-website-builder-for-small-business.html', 'AI website builders'], ['no-code-landing-page-checklist.html', 'No-code landing page']] },
-  { key: 'care', tone: 'biz', title: 'Keep the site healthy after launch 🛠️', text: 'A simple routine for fixes, speed, SEO and ownership.',
-    links: [['website-maintenance-support-small-business.html', 'Maintenance guide →'], ['hosting-checklist.html', 'Hosting checklist'], ['mailto:contact@giorgi.codes', 'Ask me directly']] },
-  { key: 'home', tone: 'family', title: 'Try the homeschool plan picker 📚', text: 'See which plan fits your number of kids, and check whether your curriculum is supported.',
+    links: [['webflow-vs-custom-react-checklist.html', 'Webflow vs custom site →'], ['ai-website-builder-for-small-business.html', 'AI website builders'], ['no-code-landing-page-checklist.html', 'Simple one-page site']] },
+  { key: 'care', tone: 'biz', title: 'Keep the site healthy after launch 🛠️', text: 'A simple routine for fixes, speed, Google search, and owning your accounts.',
+    links: [['website-maintenance-support-small-business.html', 'Site care guide →'], ['hosting-checklist.html', 'Hosting checklist'], ['mailto:contact@giorgi.codes', 'Ask me directly']] },
+  { key: 'home', tone: 'family', title: 'Try the homeschool plan picker 📚', text: 'See which plan fits your number of kids, and check if your books are supported.',
     links: [['onehomeschool-review.html', 'OneHomeschool guide →'], ['family-reading-resource-checklist.html', 'Family reading resources']] },
-  { key: 'creator', tone: 'creative', title: 'Build a repeatable workflow 🎬', text: 'From recording to captions to publishing, and the music-rights check most creators skip.',
-    links: [['creator-video-workflow.html', 'Video workflow →'], ['mubert-music-licensing-checklist.html', 'Music rights'], ['envato-elements-affiliate-guide.html', 'Creative assets']] },
+  { key: 'creator', tone: 'creative', title: 'Build a simple weekly routine 🎬', text: 'From recording to captions to posting, plus the music-rights check most creators skip.',
+    links: [['creator-video-workflow.html', 'Video routine →'], ['mubert-music-licensing-checklist.html', 'Music rights'], ['envato-elements-affiliate-guide.html', 'Creative assets']] },
   { key: 'career', tone: 'career', title: 'Get your resume read 💼', text: 'Choose between doing it yourself and getting targeted help.',
     links: [['resumeats-concierge-checklist.html', 'Resume help levels →'], ['resumeble-vs-resumeats-checklist.html', 'Focused vs broad help']] },
 ];
 
 const faqs = [
-  { q: 'How does The Field Guide make money?', a: 'Some links are affiliate links. If you buy through one, I may earn a commission at no extra cost to you. Every affiliate link is labelled next to where it appears.' },
+  { q: 'How does The Field Guide make money?', a: 'Some links are partner (affiliate) links. If you buy through one, I may earn a commission at no extra cost to you. Every partner link is clearly marked right next to it.' },
   { q: 'Do affiliate links change the price I pay?', a: "No. You pay the provider's normal price. Some partners, such as OneHomeschool, give a small discount when you use my code." },
-  { q: 'How do you choose which tools to cover?', a: 'I cover tools that matter to the websites and businesses I build for. Each guide lists who a tool fits, who it does not fit, and what to check on the official site before paying.' },
-  { q: 'Can you set one of these tools up for me?', a: "Yes. I'm a full-stack developer. Hosting migrations, AI assistant setup and website fixes are regular work for me. <a href=\"mailto:contact@giorgi.codes\">Email me</a> with what you need." },
+  { q: 'How do you choose which tools to cover?', a: 'I cover tools that come up for the websites and businesses I build. Each guide lists who a tool fits, who should skip it, and what to check on the official site before paying.' },
+  { q: 'Can you set one of these tools up for me?', a: "Yes. I build websites, apps, and AI helpers for a living. Moving hosts, setting up AI chat, and fixing sites are regular work for me. <a href=\"mailto:contact@giorgi.codes\">Email me</a> with what you need." },
 ];
 
-const marquee = ['Web hosting', 'AI website assistants', 'Homeschool planning', 'Creator workflows', 'Small business', 'Career', 'Renewal-aware pricing', 'Honest trade-offs'];
+const marquee = ['Web hosting', 'AI chat helpers', 'Homeschool planning', 'Creator routines', 'Small business', 'Career', 'Real prices after year 1', 'Honest pros & cons'];
 ---
 
 <Base
@@ -114,7 +114,7 @@ const marquee = ['Web hosting', 'AI website assistants', 'Homeschool planning', 
 
         <div class="fg-hero-grid">
           <div class="fg-hero-copy">
-            <p class="fg-lede">Independent guides and interactive calculators from a working full-stack developer. Hosting, AI assistants, homeschool planning and creator tools, with real prices and honest "who it's <em>not</em> for" notes.</p>
+            <p class="fg-lede">Honest guides and simple calculators from a web and app developer. Hosting, AI chat helpers, homeschool planning, and creator tools — with real prices and clear "who should skip it" notes.</p>
             <div class="fg-actions">
               <a class="btn btn-signal" href="#finder" data-magnetic>Find my tool in 30 seconds <span class="arrow" aria-hidden="true">↗</span></a>
               <a class="btn btn-ghost" href="#library">Browse {total} guides</a>
@@ -155,7 +155,7 @@ const marquee = ['Web hosting', 'AI website assistants', 'Homeschool planning', 
             <span class="kicker">Partner picks</span>
             <h2 id="picks-title">Three tools I'd <span class="serif">actually</span> recommend.</h2>
           </div>
-          <p>Each one has a full guide with an interactive calculator. Links marked "affiliate" may earn me a commission at no cost to you.</p>
+          <p>Each one has a full guide and a simple calculator. Marked partner links may earn me a small commission at no extra cost to you.</p>
         </header>
 
         <div class="fg-picks">
@@ -177,7 +177,7 @@ const marquee = ['Web hosting', 'AI website assistants', 'Homeschool planning', 
                 <a class="btn btn-sm fg-pick-read" href={`/affiliate/${p.guide.href}`}>{p.guide.label} <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost btn-sm" href={p.aff.href} target="_blank" rel="sponsored noopener" data-affiliate-program={p.aff.program} data-affiliate-placement="hub_card">{p.aff.label}</a>
               </div>
-              <span class="fg-fine mono">Affiliate link</span>
+              <span class="fg-fine mono">Partner link (affiliate)</span>
             </article>
           ))}
         </div>
@@ -325,15 +325,15 @@ const marquee = ['Web hosting', 'AI website assistants', 'Homeschool planning', 
         <figure class="fg-note reveal">
           <span class="kicker">A note from Giorgi</span>
           <blockquote>
-            <p>I build websites, AI tools and business dashboards for a living. These guides are the questions I ask before picking the tools behind them: <span class="serif">what does it do well, what will it cost over time, and how easy is it to leave?</span></p>
+            <p>I build websites, AI helpers, and business tools for a living. These guides answer the questions I check before picking any tool: <span class="serif">what does it do well, what will it cost after year one, and how easy is it to leave?</span></p>
           </blockquote>
           <figcaption>
             <span class="fg-avatar mono" aria-hidden="true">GK</span>
-            <span><b>Giorgi Kemoklidze</b><small>Full-stack developer · Tbilisi</small></span>
+            <span><b>Giorgi Kemoklidze</b><small>Web &amp; app developer · Tbilisi</small></span>
             <a class="btn btn-ghost btn-sm" href="/">See my work <span class="arrow" aria-hidden="true">→</span></a>
           </figcaption>
         </figure>
-        <p class="fg-disclose mono">Affiliate links are labelled. Buying through them costs you nothing extra.</p>
+        <p class="fg-disclose mono">Partner links are always marked. Buying through them never costs you extra.</p>
       </div>
     </section>
   </main>

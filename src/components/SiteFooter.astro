@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     {cta && (
     <div class="sf-top">
-      <p class="sf-big">Have an idea<br /><span class="serif">worth building?</span></p>
+      <p class="sf-big">Have an idea<br /><span class="serif">you want built?</span></p>
       <a class="sf-mail" href={`mailto:${site.email}?subject=Project%20inquiry`} data-cursor="Write">
         {site.email}<span aria-hidden="true">↗</span>
       </a>
@@ -21,19 +21,19 @@ const year = new Date().getFullYear();
         <h2 class="sf-h mono">Site</h2>
         <ul>
           <li><a class="link-underline" href="/#work">Selected work</a></li>
-          <li><a class="link-underline" href="/work/">Project index</a></li>
+          <li><a class="link-underline" href="/work/">All projects</a></li>
           <li><a class="link-underline" href="/reachline/">Reachline app</a></li>
-          <li><a class="link-underline" href="/#services">Services</a></li>
-          <li><a class="link-underline" href="/offers/conversion-snapshot.html">Conversion Snapshot</a></li>
+          <li><a class="link-underline" href="/#services">Services &amp; pricing</a></li>
+          <li><a class="link-underline" href="/offers/conversion-snapshot.html">Website Review ($149)</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="sf-h mono">Resources</h2>
+        <h2 class="sf-h mono">Guides</h2>
         <ul>
           <li><a class="link-underline" href={site.resourcesHref} data-hub-placement="footer">The Field Guide</a></li>
-          <li><a class="link-underline" href="/affiliate/verpex-hosting-review.html">Hosting review</a></li>
-          <li><a class="link-underline" href="/affiliate/sitemind-cost-calculator.html">AI assistant calculator</a></li>
-          <li><a class="link-underline" href="/affiliate/onehomeschool-review.html">Homeschool planner</a></li>
+          <li><a class="link-underline" href="/affiliate/verpex-hosting-review.html">Web hosting review</a></li>
+          <li><a class="link-underline" href="/affiliate/sitemind-cost-calculator.html">AI chat cost calculator</a></li>
+          <li><a class="link-underline" href="/affiliate/onehomeschool-review.html">Homeschool planner guide</a></li>
         </ul>
       </div>
       <div>
@@ -47,8 +47,8 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h2 class="sf-h mono">Studio</h2>
-        <p class="sf-p">{site.name}<br />Independent full-stack developer<br />{site.location}</p>
+        <h2 class="sf-h mono">About</h2>
+        <p class="sf-p">{site.name}<br />Independent web, app &amp; AI developer<br />{site.location}</p>
         <ul style="margin-top: 14px">
           <li><a class="link-underline" href="https://reachline-call-workspace.giorgikemo.chatgpt.site/sms">SMS signup</a></li>
           <li><a class="link-underline" href="https://reachline-call-workspace.giorgikemo.chatgpt.site/sms/privacy">SMS Privacy Policy</a></li>
@@ -63,7 +63,7 @@ const year = new Date().getFullYear();
 
     <div class="sf-bottom mono">
       <span>© {year} <span>{site.name}</span></span>
-      <span>Affiliate links on this site are always labelled.</span>
+      <span>Partner links that may pay a commission are always marked.</span>
       <a href="#main" class="link-underline">Back to top ↑</a>
     </div>
   </div>

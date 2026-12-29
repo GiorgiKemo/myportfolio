@@ -4,7 +4,7 @@ export const projects = [
     slug: 'ats-friendly-resume-builder',
     title: 'ResumeATS.cv',
     description:
-      'My own AI resume builder SaaS: five ATS-friendly designs, resume checks, AI tailoring where you approve every edit, secure accounts, Stripe billing, PDF and Word export, and a Flutter companion app.',
+      'My own online resume builder: five clean designs made to pass company scanning software, resume checks, AI tailoring where you approve every change, user accounts, card payments, PDF and Word downloads, and a matching phone app.',
     tags: ['React', 'Vite', 'Supabase', 'Stripe', 'Python', 'PDF Export', 'AI'],
     liveLink: 'https://www.resumeats.cv',
     previewImage: '/project-previews/resumeats-2026-11.jpg',
@@ -32,7 +32,7 @@ export const projects = [
     slug: 'lashes-by-monika',
     title: 'Lashes by Monika',
     description:
-      'Bilingual Georgian and English website for a Tbilisi lash-extension studio: an animated eye preloader, watercolor flowers that sway in WebGL, macro video, services and a live-synced price list, a lightbox gallery, light and dark themes, a studio map, and local SEO.',
+      'Georgian and English website for a Tbilisi lash studio: an animated opening screen, swaying watercolor flowers, close-up video, services with a live-updated price list, photo gallery, light and dark themes, a studio map, and setup for local Google search.',
     tags: ['JavaScript', 'WebGL', 'HTML & CSS', 'Bilingual', 'Local SEO'],
     liveLink: 'https://lashesbymonika.ge',
     liveLinkEn: 'https://lashesbymonika.ge/en',
@@ -68,7 +68,7 @@ export const projects = [
     slug: 'aixess-broker-mvp',
     title: 'AiXESS',
     description:
-      'Broker network platform for AIXCO built from a Figma design system: a full-bleed AIXESS / TO MARKET hero, a PlayCanvas 3D Residence Explorer for Project Reverance with live unit availability, day / afternoon / night themes that follow the visitor\'s clock, and five languages.',
+      'Real estate broker platform for AIXCO: a bold opening screen, an interactive 3D viewer for Project Reverance showing which apartments are free right now, morning / afternoon / night colors that follow the visitor\'s clock, and five languages.',
     tags: ['React', 'PlayCanvas 3D', 'Vite', 'i18n', 'Real Estate'],
     liveLink: 'https://aixess.global',
     liveLinkLabel: 'Open Project',
@@ -97,7 +97,7 @@ export const projects = [
     slug: 'shemikete-auto-repair',
     title: 'Shemikete',
     description:
-      'Pilot website for a Tbilisi auto-repair marketplace: drivers mark vehicle damage on an interactive 3D model, compare AI-assisted estimates and shop quotes, and follow a protected payment flow. Sample requests and quotes are demo data.',
+      'Pilot website for a Tbilisi car-repair marketplace: drivers tap vehicle damage on a 3D car model, compare AI estimates with repair shop quotes, and follow a protected payment step. Sample requests and quotes are demo data.',
     tags: ['Next.js', '3D Vehicle Model', 'AI Estimation', 'Marketplace', 'Bilingual'],
     liveLink: 'https://shemikete.ge',
     previewImage: '/project-previews/shemikete-2026-11.jpg',
@@ -115,7 +115,7 @@ export const projects = [
         width: 1600,
         height: 1000,
         alt: 'Shemikete quote comparison with sample data',
-        caption: 'Compare itemised quotes',
+        caption: 'Compare price quotes',
       },
     ],
     visibility: 'private',
@@ -125,7 +125,7 @@ export const projects = [
     slug: 'maiseli-winery',
     title: 'Maiseli Winery v2',
     description:
-      'Single-page winery experience for Maiseli, a Georgian family qvevri winery since 1908, with interactive wine collections, vineyard and harvest photography, family history, and cellar storytelling.',
+      'One-page website for Maiseli, a Georgian family wine cellar since 1908, with browsable wine collections, vineyard and harvest photos, family history, and stories from the traditional clay-jar cellar.',
     tags: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Lenis', 'Vercel'],
     githubLink: 'https://github.com/GiorgiKemo/maiseli-winery-v2',
     liveLink: 'https://maiseli-winery-v2.vercel.app',
@@ -137,7 +137,7 @@ export const projects = [
         width: 1600,
         height: 1200,
         alt: 'Maiseli wine collection with varietal filters and a Saperavi Qvevri bottle',
-        caption: 'The wine collection',
+        caption: 'Wine collection',
       },
       {
         src: '/project-previews/maiseli-v2-story.jpg',
@@ -196,7 +196,7 @@ export const projects = [
     slug: 'aixco-global-website',
     title: 'AIXCO Global',
     description:
-      'Redesign of www.aixco.global on a new brandbook design system: poster-scale condensed type, a campaign-style editorial hero, motion, a time-of-day theme switcher and full translations, rebuilt on Next.js over the existing Supabase lead and admin backend.',
+      'Redesign of www.aixco.global with a new brand look: giant headlines, smooth motion, a day-and-night theme switcher, and full translations — connected to the existing inquiry inbox and admin tools.',
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Motion', 'Vercel'],
     liveLink: 'https://www.aixco.global',
     previewImage: '/project-previews/aixco-2026-11.jpg',
@@ -224,7 +224,7 @@ export const projects = [
     slug: 'resumeats-app',
     title: 'ResumeATS Mobile App',
     description:
-      'Flutter companion to ResumeATS, live on the App Store: shared accounts, the full resume editor, five designs, a quality checklist, AI tailoring with line-by-line approval, PDF export and in-app purchases.',
+      'iPhone companion to ResumeATS, live on the App Store: shared login with the website, the full resume editor, five designs, a quality checklist, AI tailoring where you approve each line, PDF download, and in-app purchases.',
     tags: ['Flutter', 'Dart', 'Supabase', 'In-App Purchases', 'iOS'],
     liveLink: 'https://apps.apple.com/us/app/resumeats/id6836751232',
     liveLinkLabel: 'View on the App Store',
@@ -238,7 +238,7 @@ export const projects = [
     slug: 'shemikete-app',
     title: 'Shemikete Mobile App',
     description:
-      'React Native and Expo app for the Shemikete car-repair marketplace, in iPhone beta on TestFlight: a 3D damage picker, photos, VIN lookup, AI estimates, workshop quotes, repair tracking, chat and notifications.',
+      'iPhone app for the Shemikete car-repair marketplace, currently in beta testing on TestFlight: tap car damage on a 3D model, add photos, look up a car by VIN, get AI estimates, compare shop quotes, track repairs, chat, and receive updates.',
     tags: ['React Native', 'Expo', '3D', 'Supabase', 'iOS'],
     liveLink: 'https://shemikete.ge',
     liveLinkLabel: 'See the product',
@@ -252,7 +252,7 @@ export const projects = [
     slug: 'reachline-app',
     title: 'Reachline Mobile App',
     description:
-      'iPhone app that gives you a second US phone number, live on the App Store: calls to the US and Canada, incoming calls and texts, contacts and recent calls. Built with React Native, Expo and Telnyx.',
+      'iPhone app that gives you a second US phone number, live on the App Store: call the US and Canada, answer calls and receive texts, and keep your contacts and recent calls in one place. Works over Wi-Fi or mobile data.',
     tags: ['React Native', 'Expo', 'WebRTC', 'Telnyx', 'Cloudflare Workers'],
     liveLink: 'https://giorgi.codes/reachline/',
     liveLinkLabel: 'See the product',
@@ -266,7 +266,7 @@ export const projects = [
     slug: 'cdl-jobs-center',
     title: 'CDL Jobs Center',
     description:
-      'Production CDL hiring marketplace with driver profiles, carrier dashboards, role-based onboarding, AI fit scoring, applications, notifications, Stripe billing, admin tooling, SEO, and Supabase Edge Functions.',
+      'US truck-driver job marketplace with driver profiles, company dashboards, guided sign-up for each user type, AI job matching, applications, alerts, card subscriptions, admin tools, and Google search setup.',
     tags: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Stripe', 'AI Matching', 'Vercel'],
     liveLink: 'https://cdljobscenter.com',
     previewImage: '/project-previews/cdl-jobs-center-2026-12.jpg',
@@ -278,7 +278,7 @@ export const projects = [
     slug: 'kuprava-creative',
     title: 'Kuprava Creative',
     description:
-      'Portfolio for Tbilisi artist Miranda Kuprava: the home page is an animated galaxy where each planet opens a part of the studio, from sculpture and kinetic work to public art, in English, Georgian, French and Japanese.',
+      'Website for Tbilisi artist Miranda Kuprava: the home page is an animated galaxy where each planet opens a part of her work — from sculpture and moving art to public pieces — in English, Georgian, French, and Japanese.',
     tags: ['Three.js', '3D', 'JavaScript', 'Vite', 'Multilingual'],
     liveLink: 'https://kuprava-creative.vercel.app',
     previewImage: '/project-previews/kuprava-creative-2026-12.jpg',
@@ -290,7 +290,7 @@ export const projects = [
     slug: 'all-handyman-services',
     title: 'All Handyman Services',
     description:
-      'Website for a handyman and deck business in Overland Park, Kansas: services, deck projects, reviews and answers to common questions, with call and text buttons always within reach and local SEO built in.',
+      'Website for a handyman and deck builder in Overland Park, Kansas: services, finished deck photos, customer reviews, and answers to common questions, with call and text buttons always easy to tap and local Google search setup.',
     tags: ['Astro', 'HTML & CSS', 'Responsive Design', 'Local SEO'],
     liveLink: 'https://all-handyman-services.vercel.app',
     previewImage: '/project-previews/all-handyman-services-2026-12.jpg',
@@ -302,7 +302,7 @@ export const projects = [
     slug: 'pdf-insight',
     title: 'PDF Insight',
     description:
-      'AI tool that reads a PDF in the browser, scanned pages included, sums it up in a few sentences and turns it into structured JSON. Every amount and date is checked against the document. The interface is in Polish.',
+      'AI helper that reads a PDF right in your browser (including scanned pages), sums it up in a few sentences, and pulls out clean structured data. Every amount and date is checked against the original file. The screens are in Polish.',
     tags: ['React', 'TypeScript', 'Cloudflare Workers', 'AI', 'Zod'],
     githubLink: 'https://github.com/GiorgiKemo/pdf-insight',
     liveLink: 'https://giorgikemo.github.io/pdf-insight/',
@@ -315,7 +315,7 @@ export const projects = [
     slug: 'solence-energy',
     title: 'Solence Energy',
     description:
-      'Renewable energy website for Solence Energy with project storytelling, service pages, global operations content, lead generation, and a responsive solar-focused visual system.',
+      'Website for solar company Solence Energy with project stories, service pages, global operations info, inquiry forms, and a clean mobile-friendly design.',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Responsive Design', 'SEO & Analytics'],
     liveLink: 'https://solence-energy.com',
     previewImage: '/project-previews/solence-energy.png',
@@ -328,7 +328,7 @@ export const projects = [
     slug: 'georgia-driver-alert',
     title: 'RoadReady / Georgia Driver Alert',
     description:
-      'Driving exam slot monitor that tracks appointment availability and sends automated Telegram alerts so users can react as soon as new slots open.',
+      'Tool that watches Georgian driving-exam booking slots and sends automatic Telegram alerts the moment a new opening appears.',
     tags: ['JavaScript', 'TypeScript', 'Supabase', 'Telegram Bot', 'Docker', 'Automation'],
     liveLink: 'https://georgia-driver-alert.vercel.app',
     previewImage: '/project-previews/georgia-driver-alert.png',
@@ -340,7 +340,7 @@ export const projects = [
     slug: 'loop-meeting-room-booking',
     title: 'Loop — Meeting Room Booking',
     description:
-      'Interactive room-booking demo with room availability, daily reservations, and browser-saved bookings. Opens straight to the dashboard.',
+      'Simple meeting-room booking demo showing free rooms and daily reservations. Everything saves in your browser and opens straight to the calendar.',
     tags: ['React', 'TypeScript', 'Vercel'],
     githubLink: 'https://github.com/GiorgiKemo/techzy-frontend-assigment',
     liveLink: 'https://techzy-frontend-assigment.vercel.app',
@@ -354,7 +354,7 @@ export const projects = [
     slug: 'aixco-energy',
     title: 'AIXCO Energy',
     description:
-      'Energy-focused Next.js website using TypeScript, Tailwind CSS, Google AI integration, and a clean production deployment.',
+      'Clean energy website for AIXCO Energy with fast loading, mobile-friendly pages, and built-in Google AI features.',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Google AI', 'Vercel'],
     githubLink: 'https://github.com/GiorgiKemo/aixco-energy',
     liveLink: 'https://aixco-energy.vercel.app',
@@ -367,7 +367,7 @@ export const projects = [
     slug: 'mlc-crm',
     title: 'MLC CRM',
     description:
-      'Client CRM interface built with Next.js and Supabase for structured customer management, responsive dashboards, and business workflow tracking.',
+      'Customer tracker (CRM) for managing client details, follow-ups, and daily business tasks in one clean, mobile-friendly dashboard.',
     tags: ['Next.js', 'TypeScript', 'Supabase', 'CRM', 'Tailwind CSS'],
     liveLink: 'https://mlc-crm-eta.vercel.app',
     previewImage: '/project-previews/mlc-crm.png',
@@ -379,7 +379,7 @@ export const projects = [
     slug: 'avital-chicago',
     title: 'Avital Chicago',
     description:
-      'Luxury service website with a Next.js frontend, Supabase integration, refined animation, custom forms, responsive content sections, and polished visual presentation.',
+      'Luxury service website with smooth animations, custom inquiry forms, saved data behind the scenes, and clean mobile layouts.',
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Framer Motion', 'Tailwind CSS'],
     liveLink: 'https://avital-chicago.vercel.app',
     previewImage: '/project-previews/avital-chicago.png',
@@ -391,7 +391,7 @@ export const projects = [
     slug: 'georgian-painters',
     title: 'Georgian Painters',
     description:
-      'Art catalogue featuring Georgian painters, biography pages, selected works, and a browsable collection of paintings.',
+      'Online art gallery featuring Georgian painters, their life stories, selected paintings, and an easy collection to browse.',
     tags: ['Next.js', 'React', 'TypeScript', 'Vercel'],
     liveLink: 'https://georgian-painters.vercel.app',
     previewImage: '/project-previews/georgian-painters.png',
@@ -404,7 +404,7 @@ export const projects = [
     slug: 'cornerstone-roofing-co',
     title: 'Cornerstone Roofing Co.',
     description:
-      'Contractor website with a Next.js frontend, lead-generation forms, service pages, responsive layouts, and a clean local-business user journey.',
+      'Website for a roofing contractor with service pages, quote-request forms, clear steps for local homeowners, and mobile-friendly layouts.',
     tags: ['Next.js', 'TypeScript', 'React Hook Form', 'Tailwind CSS', 'Vercel'],
     liveLink: 'https://cornerstone-roofing-co.vercel.app',
     previewImage: '/project-previews/cornerstone-roofing-co.png',
@@ -416,7 +416,7 @@ export const projects = [
     slug: 'soft-spot-studio',
     title: 'Soft Spot Studio',
     description:
-      'Concept storefront for a personalized pet portrait throw, with an interactive product preview. Ordering and Shopify checkout are not connected.',
+      'Sample online store page for a custom pet-portrait blanket, with a live product preview. Real ordering and checkout are not turned on yet.',
     tags: ['JavaScript', 'Product Preview', 'Storefront Concept'],
     liveLink: 'https://pet-portrait-blanket.vercel.app',
     liveLinkLabel: 'View Concept',
@@ -430,7 +430,7 @@ export const projects = [
     slug: 'life-idea',
     title: 'Life Idea',
     description:
-      'Scroll-driven illustrated story tracing one life through its final chapter, then revealing a funeral and memorial-accessories storefront concept. The clearly labeled contact form is a demo and does not send messages.',
+      'Illustrated story that unfolds as you scroll down, leading into a concept online shop for memorial accessories. The contact form is clearly marked as a demo and does not send messages.',
     tags: ['React', 'JavaScript', 'Vite', 'CSS'],
     githubLink: 'https://github.com/GiorgiKemo/life-idea',
     liveLink: 'https://life-idea.vercel.app',
@@ -444,7 +444,7 @@ export const projects = [
     slug: 'finance-flow',
     title: 'FinanceFlow Dashboard',
     description:
-      'Responsive personal-finance dashboard demo with searchable transactions, editable sample data, role-based controls, and interactive charts. Data is stored in the browser.',
+      'Personal budget dashboard demo with searchable expenses, editable sample numbers, user permissions, and charts. Everything saves in your browser.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
     githubLink: 'https://github.com/GiorgiKemo/finance-flow',
     liveLink: 'https://giorgikemo.github.io/finance-flow/',
@@ -459,7 +459,7 @@ export const projects = [
     slug: 'mcp-seo-audit',
     title: 'MCP SEO Audit',
     description:
-      'Open-source MCP server for Google Search Console insights, indexing checks, Core Web Vitals, PageSpeed, Lighthouse, sitemap analysis, and technical SEO audits.',
+      'Free plugin that connects AI assistants to your Google Search stats, page-speed scores, and site health checks so you can spot search problems fast.',
     tags: ['Python', 'AI', 'SEO & Analytics', 'MCP Server'],
     githubLink: 'https://github.com/GiorgiKemo/mcp-seo-audit',
     liveLink: 'https://glama.ai/mcp/servers/GiorgiKemo/mcp-seo-audit',
@@ -474,7 +474,7 @@ export const projects = [
     slug: 'airdrops-geo',
     title: 'Airdrops Georgia',
     description:
-      'Crypto airdrop discovery platform for Georgian users with account-aware flows, data-backed listings, and a full-stack JavaScript application structure.',
+      'Website where users in Georgia can discover crypto reward offers (airdrops), with user accounts and regularly updated listings.',
     tags: ['JavaScript', 'React', 'Supabase', 'PostgreSQL', 'Web3'],
     githubLink: 'https://github.com/GiorgiKemo/airdrops-geo',
     liveLink: 'https://airdrops-geo.onrender.com',

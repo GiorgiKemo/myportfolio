@@ -1,51 +1,70 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { services } from '../../data/site';
 
-const deliverables = [
-  { title: 'Annotated findings', text: 'What a visitor sees, where the path loses momentum, and why the friction matters.' },
-  { title: 'Prioritized fix list', text: 'A short order of operations so the next change is clear and testable.' },
-  { title: 'Next-step recommendation', text: 'A practical recommendation for the next improvement, including when more work is not justified yet.' },
-];
-const mail = 'mailto:contact@giorgi.codes?subject=Conversion%20Snapshot%20inquiry';
+const pkg = services[0];
+const mail = 'mailto:contact@giorgi.codes?subject=Website%20Review%20%26%20Fix%20List%20inquiry';
 ---
 
 <Base
-  title="Conversion Snapshot — Giorgi Codes"
-  description="A focused $149 review of one public page or funnel, with annotated findings, a prioritized fix list, and a clear next step."
+  title="Website Review & Fix List ($149) — Giorgi Codes"
+  description="A clear $149 review of one page on your website. Get screenshot notes, a ranked list of fixes, and an honest next-step suggestion in 2–3 business days."
   path="/offers/conversion-snapshot.html"
-  ogTitle="Conversion Snapshot — Giorgi Codes"
-  ogDescription="A focused $149 review of one public page or funnel."
+  ogTitle="Website Review & Fix List ($149) — Giorgi Codes"
+  ogDescription="Find out what confuses visitors on one page of your website and what to fix first."
   ogType="website"
-  headerCta={{ href: mail, label: 'Ask about a snapshot' }}
+  headerCta={{ href: mail, label: 'Ask for a review' }}
 >
   <main id="main" class="cs">
     <section class="cs-hero wrap">
-      <span class="kicker">Conversion Snapshot</span>
-      <h1>Find the friction <span class="serif">before</span> you spend more on traffic.</h1>
+      <span class="kicker">{pkg.name}</span>
+      <h1>See what confuses visitors <span class="serif">before</span> you spend more on ads.</h1>
       <div class="cs-row">
-        <p class="cs-lede">A focused review of one public page or funnel. You get a short, practical answer about what is slowing action and which fixes deserve attention first.</p>
+        <p class="cs-lede">{pkg.description} Best for: {pkg.bestFor}</p>
         <div class="cs-price" aria-label="Price">
-          <b>$149</b>
-          <span class="mono">fixed scope · one public page or funnel</span>
+          <b>{pkg.price}</b>
+          <span class="mono">{pkg.priceNote} · {pkg.timeline}</span>
         </div>
       </div>
       <div class="cs-actions">
-        <a class="btn btn-signal" href={mail} data-magnetic>Ask about a snapshot <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="/">Back to the portfolio</a>
+        <a class="btn btn-signal" href={mail} data-magnetic>Ask for a review <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="/#services">See all packages</a>
       </div>
     </section>
 
     <section class="wrap cs-grid" aria-label="What you get">
-      {deliverables.map((d, i) => (
-        <article class="cs-card reveal" style={`transition-delay:${i * 80}ms`}>
+      {pkg.deliverables.map((d, i) => (
+        <article class="cs-card reveal" style={`transition-delay:${i * 70}ms`}>
           <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-          <h2>{d.title}</h2>
-          <p>{d.text}</p>
+          <p>{d}</p>
         </article>
       ))}
     </section>
 
-    <p class="wrap cs-note">The snapshot is a focused review, not a promise of conversion results or a substitute for product, legal, accessibility or security certification. The exact scope is confirmed against the page and problem before work begins.</p>
+    <section class="wrap cs-details" aria-label="Full package details">
+      <article class="cs-box reveal">
+        <h2 class="mono">What is not included</h2>
+        <ul>{pkg.notIncluded.map((item) => <li>{item}</li>)}</ul>
+      </article>
+      <article class="cs-box reveal">
+        <h2 class="mono">What I need from you</h2>
+        <ul>{pkg.clientNeeds.map((item) => <li>{item}</li>)}</ul>
+      </article>
+      <article class="cs-box reveal">
+        <h2 class="mono">What happens after you ask</h2>
+        <ol>{pkg.nextSteps.map((item) => <li>{item}</li>)}</ol>
+      </article>
+      <article class="cs-box reveal">
+        <h2 class="mono">Timing, changes &amp; price</h2>
+        <dl class="cs-meta">
+          <div><dt>How long it takes</dt><dd>{pkg.timeline}</dd></div>
+          <div><dt>Follow-up questions</dt><dd>{pkg.revisions}</dd></div>
+          <div><dt>What changes the price</dt><dd>{pkg.priceDrivers}</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <p class="wrap cs-note">This is a practical review, not a promise of more sales, calls, or Google rankings, and not a legal or security check. Before you pay, I always confirm that your page fits the $149 review.</p>
   </main>
 
   <script is:inline>
@@ -67,22 +86,31 @@ const mail = 'mailto:contact@giorgi.codes?subject=Conversion%20Snapshot%20inquir
     content: ''; position: absolute; right: -10%; top: 0; width: 70%; height: 100%; z-index: -1; pointer-events: none;
     background: radial-gradient(50% 50% at 60% 40%, color-mix(in oklab, var(--signal) 12%, transparent), transparent 70%);
   }
-  h1 { margin-top: 28px; max-width: 13ch; font-size: clamp(46px, 8.6vw, 140px); letter-spacing: -0.06em; line-height: 0.92; }
+  h1 { margin-top: 28px; max-width: 14ch; font-size: clamp(44px, 7.6vw, 124px); letter-spacing: -0.06em; line-height: 0.94; }
   h1 .serif { color: var(--signal-ink); }
   .cs-row { display: flex; justify-content: space-between; align-items: end; gap: 32px 64px; flex-wrap: wrap; margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--line); }
-  .cs-lede { max-width: 52ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--text-2); }
+  .cs-lede { max-width: 54ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--text-2); }
   .cs-price { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .cs-price b { font-size: clamp(64px, 9vw, 128px); font-weight: 600; letter-spacing: -0.07em; line-height: 0.85; }
+  .cs-price b { font-size: clamp(58px, 8vw, 118px); font-weight: 600; letter-spacing: -0.07em; line-height: 0.85; }
   .cs-price span { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .cs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-  .cs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(64px, 9vw, 120px); }
-  .cs-card { display: flex; flex-direction: column; gap: 12px; min-height: 260px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+
+  .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(56px, 8vw, 96px); }
+  .cs-card { display: flex; flex-direction: column; gap: 18px; min-height: 170px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
   .cs-card .mono { font-size: 12px; color: var(--signal-ink); }
-  .cs-card h2 { margin-top: auto; font-size: clamp(24px, 2.4vw, 32px); }
-  .cs-card p { color: var(--text-2); font-size: 15.5px; }
-  .cs-note { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 760px; margin-left: max(var(--gutter), calc((100% - var(--max)) / 2)); }
+  .cs-card p { margin-top: auto; color: var(--text); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.4; }
+
+  .cs-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .cs-box { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); display: grid; gap: 14px; align-content: start; }
+  .cs-box h2 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal-ink); font-weight: 500; }
+  .cs-box ul, .cs-box ol { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+  .cs-meta { margin: 0; display: grid; gap: 12px; }
+  .cs-meta dt { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .cs-meta dd { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+
+  .cs-note { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; max-width: 780px; margin-left: max(var(--gutter), calc((100% - var(--max)) / 2)); }
   @media (max-width: 820px) {
-    .cs-grid { grid-template-columns: minmax(0, 1fr); }
+    .cs-grid, .cs-details { grid-template-columns: minmax(0, 1fr); }
     .cs-card { min-height: 0; }
     .cs-price { align-items: flex-start; }
   }

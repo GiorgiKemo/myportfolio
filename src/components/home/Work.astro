@@ -11,9 +11,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="wrap work-head">
     <p class="kicker">Selected work · {pad(featured.length)}</p>
     <h2 id="work-title" class="work-title">
-      Things I've <span class="serif">shipped</span>
+      Things I've <span class="serif">built</span>
     </h2>
-    <p class="work-intro">SaaS products, client websites, 3D experiences and mobile apps, designed and built from first idea to launch.</p>
+    <p class="work-intro">Websites, online tools, interactive 3D pages, and mobile apps — designed and built from first idea to launch.</p>
   </div>
 
   <div class="rail" data-rail>
@@ -43,7 +43,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <li class="card card-more">
         <a href="/work/" class="card-more-link" data-cursor="All">
           <span class="mono">+{rest.length - featured.length} more</span>
-          <span class="card-more-title">See the full<br /><span class="serif">index</span> →</span>
+          <span class="card-more-title">See all<br /><span class="serif">projects</span> →</span>
         </a>
       </li>
     </ol>
@@ -51,8 +51,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <div class="wrap index" data-index>
     <div class="index-head">
-      <h3 class="index-title">Project index</h3>
-      <span class="mono index-count">{pad(rest.length)} entries</span>
+      <h3 class="index-title">All projects</h3>
+      <span class="mono index-count">{pad(rest.length)} projects</span>
     </div>
     <ul class="index-list">
       {rest.map((p, i) => {
