@@ -12,10 +12,27 @@ import Stack from '../components/home/Stack.astro';
 import Services from '../components/home/Services.astro';
 import Resources from '../components/home/Resources.astro';
 import Contact from '../components/home/Contact.astro';
-import { site } from '../data/site';
+import { site, services } from '../data/site';
+import { reachline } from '../data/reachline';
 import { projects } from '../data/projects';
 import { skills } from '../data/portfolioData.js';
 import { credentials } from '../data/career';
+
+const parseOfferPrice = (raw: string) => {
+  const num = raw.replace(/[^0-9]/g, '');
+  const isFrom = /^from\b/i.test(raw);
+  const isMonthly = /\/mo\b/i.test(raw);
+  if (!isFrom && !isMonthly) return { price: num, priceCurrency: 'USD' };
+  return {
+    priceCurrency: 'USD',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      minPrice: num,
+      priceCurrency: 'USD',
+      ...(isMonthly ? { billingDuration: 'P1M' } : {}),
+    },
+  };
+};
 
 const description =
   "Giorgi Kemoklidze builds websites, online stores, iPhone and Android apps, custom software, and AI helpers for businesses and founders — based in Tbilisi, Georgia.";
@@ -38,7 +55,7 @@ const jsonLd = [
     jobTitle: site.role,
     email: `mailto:${site.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
-    sameAs: [site.links.github, site.links.linkedin, site.links.upwork, site.links.x],
+    sameAs: [site.links.github, site.links.linkedin, site.links.upwork, site.links.x, site.links.telegram],
     knowsAbout: skills.map((s) => s.name),
     hasCredential: credentials.map((c) => ({
       '@type': 'EducationalOccupationalCredential',
@@ -60,7 +77,42 @@ const jsonLd = [
         url: 'https://www.resumeats.cv',
         applicationCategory: 'BusinessApplication',
       },
+      {
+        '@type': 'MobileApplication',
+        '@id': `${site.url}/reachline/#app`,
+        name: reachline.name,
+        url: `${site.url}${reachline.href}`,
+        installUrl: reachline.appStoreUrl,
+        operatingSystem: `iOS ${reachline.minIos} or later`,
+        applicationCategory: 'CommunicationApplication',
+      },
     ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${site.url}/#services`,
+    name: 'Giorgi Codes',
+    url: `${site.url}/#services`,
+    provider: { '@id': `${site.url}/#person` },
+    email: site.email,
+    telephone: site.phone,
+    areaServed: 'Worldwide',
+    address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Service packages',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        ...parseOfferPrice(s.price),
+        url: s.scopeHref ? `${site.url}${s.scopeHref}` : `${site.url}/#services`,
+        itemOffered: {
+          '@type': 'Service',
+          name: s.name,
+          description: s.description,
+        },
+      })),
+    },
   },
   {
     '@context': 'https://schema.org',

@@ -1,9 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { services } from '../../data/site';
+import { services, site } from '../../data/site';
 
 const pkg = services[0];
 const mail = 'mailto:contact@giorgi.codes?subject=Website%20Review%20%26%20Fix%20List%20inquiry';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: pkg.name,
+    description: pkg.description,
+    url: `${site.url}/offers/conversion-snapshot.html`,
+    provider: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+    areaServed: 'Worldwide',
+    offers: {
+      '@type': 'Offer',
+      price: '149',
+      priceCurrency: 'USD',
+      url: `${site.url}/offers/conversion-snapshot.html`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Giorgi Codes', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: pkg.name, item: `${site.url}/offers/conversion-snapshot.html` },
+    ],
+  },
+];
 ---
 
 <Base
@@ -13,6 +38,7 @@ const mail = 'mailto:contact@giorgi.codes?subject=Website%20Review%20%26%20Fix%2
   ogTitle="Website Review & Fix List ($149) — Giorgi Codes"
   ogDescription="Find out what confuses visitors on one page of your website and what to fix first."
   ogType="website"
+  jsonLd={jsonLd}
   headerCta={{ href: mail, label: 'Ask for a review' }}
 >
   <main id="main" class="cs">
