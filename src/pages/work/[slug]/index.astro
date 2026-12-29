@@ -170,15 +170,25 @@ const jsonLd = [
 )}
 
 <script>
+  import { track } from '../../../scripts/analytics';
   const film = document.querySelector<HTMLVideoElement>('.cs-film video');
   const play = document.querySelector<HTMLButtonElement>('.cs-film button');
   if (film && play) {
+    let trackedPlay = false;
+    const slug = location.pathname.replace(/\/$/, '').split('/').pop() || 'unknown';
+    const onPlay = () => {
+      if (trackedPlay) return;
+      trackedPlay = true;
+      track('project_video_play', { project_slug: slug });
+    };
+    film.addEventListener('play', onPlay);
     // The native controls also work when JavaScript is unavailable.
     film.controls = false;
     play.hidden = false;
     play.addEventListener('click', () => {
       play.hidden = true;
       film.controls = true;
+      onPlay();
       const box = film.getBoundingClientRect();
       if (box.top < 96 || box.bottom > innerHeight) film.scrollIntoView({ block: 'center' });
       film.focus({ preventScroll: true });

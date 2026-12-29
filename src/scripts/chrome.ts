@@ -1,5 +1,6 @@
 // Site-wide chrome: smooth scroll, header, theme, menu, clock, cursor, reveals.
 import Lenis from 'lenis';
+import { initGlobalTracking, track } from './analytics';
 
 declare global {
   interface Window {
@@ -108,6 +109,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn
       root.dataset.theme = next;
       try { localStorage.setItem('gk-theme', next); } catch { /* storage unavailable */ }
       window.dispatchEvent(new CustomEvent('gk:theme', { detail: next }));
+      track('theme_toggle', { theme: next });
     };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
     if (doc.startViewTransition && !reduced) doc.startViewTransition(apply);
@@ -131,7 +133,11 @@ const setMenu = (open: boolean) => {
     setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 800);
   }
 };
-menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+menuBtn?.addEventListener('click', () => {
+  const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+  setMenu(open);
+  if (open) track('menu_open', { page_path: location.pathname });
+});
 menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
@@ -145,10 +151,11 @@ if (clocks.length) {
 }
 
 // ---------- analytics hooks kept from the previous site ----------
+initGlobalTracking();
 document.addEventListener('click', (e) => {
   const hub = (e.target as HTMLElement).closest<HTMLElement>('[data-hub-placement]');
   if (hub?.dataset.hubPlacement) {
-    window.gtag?.('event', 'affiliate_hub_click', { placement: hub.dataset.hubPlacement, destination: '/affiliate/' });
+    track('affiliate_hub_click', { placement: hub.dataset.hubPlacement, destination: '/affiliate/' });
   }
 });
 

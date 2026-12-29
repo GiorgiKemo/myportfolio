@@ -37,12 +37,24 @@ if (lib) {
       active = b.dataset.filter || 'all';
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       apply();
+      window.trackAffiliateEvent?.('guide_filter_click', { topic: active });
       window.dispatchEvent(new CustomEvent('fg:topic', { detail: active }));
     });
     b.addEventListener('pointerenter', () => window.dispatchEvent(new CustomEvent('fg:topic', { detail: b.dataset.filter })));
     b.addEventListener('pointerleave', () => window.dispatchEvent(new CustomEvent('fg:topic', { detail: active })));
   });
-  input?.addEventListener('input', apply);
+  let searchTimer = 0;
+  input?.addEventListener('input', () => {
+    apply();
+    clearTimeout(searchTimer);
+    const q = (input.value || '').trim().toLowerCase();
+    if (q.length >= 2) {
+      searchTimer = window.setTimeout(() => {
+        const results = cards.filter((c) => !c.hidden).length;
+        window.trackAffiliateEvent?.('guide_search', { search_term: q.slice(0, 60), results_count: results });
+      }, 800);
+    }
+  });
   // "/" focuses search (unless typing somewhere already)
   addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;

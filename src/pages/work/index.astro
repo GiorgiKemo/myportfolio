@@ -61,6 +61,7 @@ const jsonLd = [
 </Base>
 
 <script>
+  import { track } from '../../scripts/analytics';
   const wrap = document.querySelector<HTMLElement>('[data-filters]');
   const items = [...document.querySelectorAll<HTMLElement>('[data-grid] .wk-item')];
   wrap?.addEventListener('click', (e) => {
@@ -68,6 +69,7 @@ const jsonLd = [
     if (!b) return;
     wrap.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const k = b.dataset.kind;
+    track('work_filter_click', { kind: k ?? 'All' });
     const apply = () => items.forEach((it) => { it.hidden = k !== 'All' && it.dataset.kind !== k; });
     const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
     if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(apply);

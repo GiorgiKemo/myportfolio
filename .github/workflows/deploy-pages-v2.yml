@@ -47,22 +47,29 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Tell Bing and other IndexNow search engines about the Reachline pages
-        # Bing's index is one of the sources AI assistants search. A failure here never blocks the site.
+      - name: Notify Bing and IndexNow search engines of every page in sitemap.xml
+        # Bing's index feeds AI assistants and other IndexNow partners. A failure never blocks the site.
         continue-on-error: true
         run: |
-          curl -sS --fail-with-body --max-time 30 -X POST https://api.indexnow.org/indexnow \
-            -H 'Content-Type: application/json; charset=utf-8' \
-            -d '{
-              "host": "giorgi.codes",
-              "key": "8a9853785529c692693dcf97b1c6328b",
-              "urlList": [
-                "https://giorgi.codes/reachline/",
-                "https://giorgi.codes/reachline/blog/",
-                "https://giorgi.codes/reachline/blog/cheaper-quo-alternative/",
-                "https://giorgi.codes/reachline/blog/call-us-from-abroad/",
-                "https://giorgi.codes/reachline/blog/second-phone-number-iphone-cost/",
-                "https://giorgi.codes/blog/how-i-built-reachline/",
-                "https://giorgi.codes/work/reachline-app/"
-              ]
-            }'
+          node --input-type=module -e '
+            const host = "giorgi.codes";
+            const key = "8a9853785529c692693dcf97b1c6328b";
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+            let xml = "";
+            for (let i = 0; i < 4; i++) {
+              await sleep(i === 0 ? 10000 : 8000);
+              const res = await fetch(`https://${host}/sitemap.xml`, { signal: AbortSignal.timeout(15000) });
+              if (res.ok) { xml = await res.text(); break; }
+            }
+            const urls = [...new Set([...xml.matchAll(/<loc>(https:\/\/giorgi\.codes\/[^<]+)<\/loc>/g)].map((m) => m[1]))];
+            if (!urls.length) throw new Error("No sitemap URLs found");
+            const payload = { host, key, urlList: urls };
+            const post = await fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify(payload),
+              signal: AbortSignal.timeout(30000),
+            });
+            console.log(`IndexNow submitted ${urls.length} URLs -> HTTP ${post.status}`);
+            if (!post.ok && post.status !== 202) throw new Error(await post.text());
+          '

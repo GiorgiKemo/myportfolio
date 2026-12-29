@@ -13,6 +13,8 @@ interface Props {
   path?: string;
   ogImage?: string;
   ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   ogType?: 'website' | 'article' | 'profile';
   ogTitle?: string;
   ogDescription?: string;
@@ -35,6 +37,8 @@ const {
   path = Astro.url.pathname,
   ogImage = '/og/giorgi-codes.png',
   ogImageAlt = 'Giorgi Kemoklidze — websites, mobile apps, and software',
+  ogImageWidth,
+  ogImageHeight,
   ogType = 'website',
   ogTitle = title,
   ogDescription = description,
@@ -55,6 +59,14 @@ const canonical = new URL(localizePath(enPath, lang), site.url).href;
 const hasTwins = !noindex && !englishOnly;
 const alternates = !hasTwins ? [] : langs.map((l) => ({ hreflang: languages[l].hreflang, href: new URL(localizePath(enPath, l), site.url).href }));
 const ogImageUrl = new URL(ogImage, site.url).href;
+const knownOgSizes: Record<string, [number, number]> = {
+  '/og/giorgi-codes.png': [1200, 630],
+  '/og/reachline.png': [1200, 630],
+  '/affiliate/assets/field-guide-still-life-cover.png': [1671, 941],
+};
+const ogKey = new URL(ogImageUrl).pathname;
+const imgW = ogImageWidth ?? knownOgSizes[ogKey]?.[0];
+const imgH = ogImageHeight ?? knownOgSizes[ogKey]?.[1];
 ---
 
 <!doctype html>
@@ -64,7 +76,7 @@ const ogImageUrl = new URL(ogImage, site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
@@ -85,12 +97,15 @@ const ogImageUrl = new URL(ogImage, site.url).href;
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:image" content={ogImageUrl} />
+    {imgW && imgH && <meta property="og:image:width" content={String(imgW)} />}
+    {imgW && imgH && <meta property="og:image:height" content={String(imgH)} />}
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@GiorgiKem" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="impact-site-verification" content="ec2b3fee-b850-4627-8605-68ad1f6846be" />
 
     <!-- Theme before paint: saved choice wins, otherwise dark. -->
@@ -108,7 +123,8 @@ const ogImageUrl = new URL(ogImage, site.url).href;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() { dataLayer.push(arguments); };
       gtag('js', new Date());
-      gtag('config', gaId);
+      gtag('set', 'user_properties', { site_language: document.documentElement.lang || 'en' });
+      gtag('config', gaId, { page_language: document.documentElement.lang || 'en' });
     </script>
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
