@@ -70,6 +70,15 @@ describe('portfolio project hierarchy', () => {
     assert.equal(projects.some((project) => project.slug === 'chatbot-demo'), false);
   });
 
+  it('opens the Lashes by Monika film on the portfolio and keeps its media available', () => {
+    const monika = projects.find((project) => project.slug === 'lashes-by-monika');
+    assert.ok(monika?.video);
+    assert.ok(!monika.redirectToLive);
+    for (const file of [monika.video.src, monika.video.poster]) {
+      assert.ok(existsSync(join(projectRoot, 'public', file)), file);
+    }
+  });
+
   it('keeps private GitHub repos off public portfolio links', () => {
     const privateProjectsWithGithubLinks = projects.filter(
       (project) => project.visibility === 'private' && project.githubLink,

@@ -35,7 +35,14 @@ export const projects = [
       'Bilingual Georgian and English website for a Tbilisi lash-extension studio: an animated eye preloader, watercolor flowers that sway in WebGL, macro video, services and a live-synced price list, a lightbox gallery, light and dark themes, a studio map, and local SEO.',
     tags: ['JavaScript', 'WebGL', 'HTML & CSS', 'Bilingual', 'Local SEO'],
     liveLink: 'https://lashesbymonika.ge',
-    redirectToLive: true,
+    liveLinkEn: 'https://lashesbymonika.ge/en',
+    video: {
+      duration: '0:50',
+      projectType: 'Website & app',
+      src: '/project-previews/lashes-by-monika.mp4',
+      poster: '/project-previews/lashes-by-monika-video.webp',
+      description: 'Clients choose a service and request a time on the website. Monika confirms bookings, manages her calendar and tracks client rewards in the studio app.',
+    },
     previewImage: '/project-previews/lashes-by-monika-2026-11.jpg',
     previewImageDimensions: { width: 1600, height: 1000 },
     galleryImages: [
