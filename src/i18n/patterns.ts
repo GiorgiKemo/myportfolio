@@ -3,7 +3,7 @@
 import type { Pattern } from './engine.ts';
 
 export const patterns: Pattern[] = [
-  { re: /^(.+) · Case study by Giorgi Kemoklidze$/, ka: '$1 · ქეისი — გიორგი კემოკლიძე', ru: '$1 · кейс Гиорги Кемоклидзе' },
+  { re: /^(.+) · Project by Giorgi Kemoklidze$/, ka: '$1 · პროექტი — გიორგი კემოკლიძე', ru: '$1 · проект Гиорги Кемоклидзе' },
   { re: /^(.+) website preview$/, ka: '$1 — საიტის გადახედვა', ru: '$1 — превью сайта' },
   { re: /^(.+) homepage screenshot$/, ka: '$1 — მთავარი გვერდის სკრინშოტი', ru: '$1 — скриншот главной страницы' },
   { re: /^(.+) preview$/, ka: '$1 — გადახედვა', ru: '$1 — превью' },
@@ -16,7 +16,8 @@ export const patterns: Pattern[] = [
   { re: /^(.+ Mobile App): (.+)$/, ka: '$1: $2', ru: '$1: $2' },
   { re: /^(\d+) entries$/, ka: '$1 ჩანაწერი', ru: '$1 записей' },
   { re: /^\+(\d+) more$/, ka: '+$1 სხვა', ru: '+$1 ещё' },
-  { re: /^Project index · (\d+)$/, ka: 'პროექტების სია · $1', ru: 'Список проектов · $1' },
+  { re: /^All projects · (\d+)$/, ka: 'ყველა პროექტი · $1', ru: 'Все проекты · $1' },
+  { re: /^(\d+) projects$/, ka: '$1 პროექტი', ru: 'Проектов: $1' },
   { re: /^Selected work · (\d+)$/, ka: 'შერჩეული ნამუშევრები · $1', ru: 'Избранные работы · $1' },
   { re: /^Browse all (\d+) guides ⟨0⟩↗⟨1⟩$/, ka: 'ყველა $1 გზამკვლევი ⟨0⟩↗⟨1⟩', ru: 'Все гиды ($1) ⟨0⟩↗⟨1⟩' },
   { re: /^Browse all (\d+) guides$/, ka: 'ყველა $1 გზამკვლევი', ru: 'Все гиды ($1)' },
