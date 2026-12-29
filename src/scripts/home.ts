@@ -1,4 +1,5 @@
 import { tr, inquiry } from '../i18n/client';
+import { track } from './analytics';
 // Home page motion + interactions.
 import './chrome';
 import { gsap } from 'gsap';
@@ -249,6 +250,13 @@ if (form) {
   const subject = form.querySelector<HTMLInputElement>('#cf-subject')!;
   const message = form.querySelector<HTMLTextAreaElement>('#cf-message')!;
 
+  let formStarted = false;
+  form.addEventListener('focusin', () => {
+    if (formStarted) return;
+    formStarted = true;
+    track('contact_form_start', { placement: 'home_contact' });
+  });
+
   document.querySelectorAll<HTMLElement>('[data-offer]').forEach((a) => a.addEventListener('click', () => {
     const offer = a.dataset.offer!;
     // The visible (possibly translated) offer name goes into the message; analytics keep the English id.
@@ -257,8 +265,17 @@ if (form) {
     const price = card?.querySelector('.offer-price')?.textContent?.trim();
     const isNotSure = offer === 'Not sure yet';
     ({ subject: subject.value, message: message.value } = inquiry(shown, isNotSure ? undefined : price, isNotSure));
-    window.gtag?.('event', 'service_offer_click', { offer, placement: 'services_section' });
+    track('service_offer_click', { offer, placement: 'services_section' });
   }));
+
+  // Track expanding package full details so popular packages are visible in GA4.
+  document.querySelectorAll<HTMLDetailsElement>('.offer details').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      const offer = d.closest('.offer')?.querySelector<HTMLElement>('[data-offer]')?.dataset.offer || 'unknown';
+      track('service_details_toggle', { offer });
+    });
+  });
 
   // Service package category filter tabs
   const svcFilters = document.querySelector<HTMLElement>('[data-svc-filters]');
@@ -270,6 +287,7 @@ if (form) {
       if (!b) return;
       const g = b.dataset.svcFilter ?? 'all';
       svcFilters.querySelectorAll('button[data-svc-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      track('service_filter_click', { filter: g });
       const apply = () => {
         svcGrid.classList.toggle('is-filtered', g !== 'all');
         cards.forEach((c) => { c.hidden = g !== 'all' && c.dataset.group !== g; });
@@ -291,6 +309,7 @@ if (form) {
     if (!valid) {
       status.className = 'form-status err';
       status.textContent = tr('Please fill in every field with a valid email.');
+      track('contact_form_error', { reason: 'validation', placement: 'home_contact' });
       return;
     }
     button.disabled = true;
@@ -307,12 +326,14 @@ if (form) {
         { publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || '02CPxeXz4EuwYVpqv' },
       );
       form.reset();
+      formStarted = false;
       status.className = 'form-status ok';
       status.textContent = tr('Thank you! Your message is on its way. I will get back to you soon.');
-      window.gtag?.('event', 'contact_form_submit', { placement: 'home_contact' });
+      track('contact_form_submit', { placement: 'home_contact' });
     } catch {
       status.className = 'form-status err';
       status.textContent = tr('Something went wrong. Please email contact@giorgi.codes directly.');
+      track('contact_form_error', { reason: 'send_failed', placement: 'home_contact' });
     } finally {
       button.disabled = false;
       label.textContent = tr('Send message');
