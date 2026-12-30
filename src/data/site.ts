@@ -13,7 +13,9 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/giorgi-kemoklidze-53383b263/',
     upwork: 'https://www.upwork.com/freelancers/giorgikemo',
     x: 'https://x.com/GiorgiKem',
-    telegram: 'https://t.me/CleanWebDevelopment',
+    telegram: 'https://t.me/giorgicodes',
+    facebook: 'https://www.facebook.com/61598214929328',
+    youtube: 'https://www.youtube.com/@GiorgiCodes',
     whatsapp: 'https://wa.me/18664192451',
   },
   // Kept identical to the previous site so analytics campaigns keep working.
