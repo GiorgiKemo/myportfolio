@@ -1,0 +1,35 @@
+---
+import Article from '../../../../layouts/ReachlineArticle.astro';
+import { reachline } from '../../../../data/reachline';
+---
+
+<Article slug="skype-alternative-us-calls">
+  <div class="answer"><h2>Short answer</h2>
+    <p>If you used Skype to call US landlines or mobile phones from abroad, check your Skype Credit first. You can still spend an active balance on calls. If you also need a US number for people to call you back, <a href={reachline.href}>Reachline</a> gives you a new one on iPhone for ${reachline.price} a month in the US App Store. Local prices vary.</p>
+  </div>
+
+  <h2>Can I still call a US number with Skype Credit?</h2>
+  <p>Yes. Microsoft <a href="https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know">retired Skype on 5 May 2025</a> and stopped selling credit. If you have some left, here’s how to use it.</p>
+  <ol>
+    <li>Sign in to Teams Free on your phone with the account you used for Skype. Tap your profile picture, then <strong>Skype Dial Pad</strong>. You can also use the <a href="https://calling.web.skype.com/">Skype Dial Pad in a browser</a>.</li>
+    <li>If the dial pad is missing, check your balance in Skype’s My Account. Credit goes inactive after 180 days without use. If you see <strong>Reactivate Credit</strong>, <a href="https://support.microsoft.com/en-us/skype/how-do-i-reactivate-skype-credit">select it and allow up to 15 minutes</a>.</li>
+    <li>Open the <a href="https://support.microsoft.com/en-us/skype/how-do-i-make-a-call-in-the-skype-dial-pad">dial pad</a>, enter the US number with +1 and the area code, then call.</li>
+  </ol>
+
+  <h2>Can people still reach me on my Skype Number?</h2>
+  <p>Microsoft says all Skype Number subscriptions ended in May 2026 and it no longer accepts requests to transfer those numbers. A remaining credit balance lets you place calls, but it won’t restore your old number.</p>
+  <p>If a clinic or client has that number on file, give them your new one when you call. Ask them to read it back, then update your email signature and any appointment forms that still list the old number.</p>
+
+  <h2>Is a monthly plan worth it for your calls?</h2>
+  <p>If you used Skype only to talk to friends who use Teams, call them in the app. For a one-off call to a US landline, check your mobile plan first.</p>
+  <p>Suppose your carrier charges 10 US cents per minute with no connection fee. A five-minute call costs 50 cents. A 50-minute call costs $5. Multiply your usual monthly minutes by the rate where you are and compare that with your local subscription price.</p>
+  <p>If you call regularly or want a US callback number, Reachline Monthly includes up to {reachline.minutes} minutes for US and Canadian calls. Incoming and outgoing calls count together. Under the <a href={reachline.termsUrl}>calling limits</a>, calls pause when you reach the allowance and resume on the first day of the next calendar month (UTC).</p>
+  <p>Choose another service if you need to call destinations outside the US and Canada or send texts. Reachline can receive texts. It can’t make emergency calls.</p>
+
+  <h2>How to make your first call with Reachline</h2>
+  <ol>
+    <li>Check <a href={reachline.appStoreUrl} data-store="skype-alternative-us-calls-steps">App Store availability and pricing</a> on an iPhone running iOS {reachline.minIos} or later. Create an account, open Settings and subscribe to Reachline Monthly.</li>
+    <li>Connect to Wi-Fi or mobile data and allow microphone access. For a US office listed as (212) 555-0142, enter <strong>2125550142</strong> in Reachline and tap the call button.</li>
+    <li>Give the office the <a href={reachline.supportUrl}>new US number shown at the top of the app</a>. Keep Reachline open and connected while you wait for the call. The office can use its regular phone.</li>
+  </ol>
+</Article>

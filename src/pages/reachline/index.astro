@@ -2,7 +2,6 @@
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import ReachlinePhone from '../../components/ReachlinePhone.astro';
 import Download from '../../components/ReachlineDownload.astro';
-import '../../styles/reachline-home.css';
 import Reachline from '../../layouts/Reachline.astro';
 import { site } from '../../data/site';
 import { reachline, articles, faqs } from '../../data/reachline';
@@ -58,7 +57,7 @@ const jsonLd = [
         <div class="intro">
           <h1 id="headline">
             <span class="eyebrow"><span class="signal" aria-hidden="true"><i/><i/><i/><i/></span> A second US phone number for iPhone</span>
-            <span class="headline-copy">Call the US<br/><em>from anywhere.</em></span>
+            <span class="headline-copy">{' '}Call the US <br/><em>from anywhere.</em></span>
           </h1>
           <p class="pitch">Get a US number with Reachline. Call the US and Canada over Wi‑Fi or mobile data for <a href="#pricing">${reachline.price}/month.</a></p>
           <div class="actions">

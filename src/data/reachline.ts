@@ -33,6 +33,15 @@ const article = (a: Omit<ReachlineArticle, 'href'>): ReachlineArticle => ({ ...a
 
 export const articles: ReachlineArticle[] = [
   article({
+    slug: 'skype-alternative-us-calls',
+    title: 'How to call US phones after Skype',
+    seoTitle: 'Skype Alternatives for Calling US Numbers From Abroad | Reachline',
+    description: 'Use any remaining Skype Credit, check what happened to your Skype Number and compare pay-per-minute calls with a monthly US number on iPhone.',
+    published: '2026-12-31',
+    updated: '2026-12-31',
+    readTime: '3 min read',
+  }),
+  article({
     slug: 'cheaper-quo-alternative',
     title: 'A cheaper Quo alternative if it’s only you',
     seoTitle: 'Cheaper Quo (OpenPhone) Alternative for One Person | Reachline',
