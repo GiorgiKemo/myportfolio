@@ -76,7 +76,9 @@ const jsonLd = [
         <div class="scene" id="call-demo">
           <div class="earth" aria-hidden="true">
             <!-- Orthographic land dots derived from public-domain Natural Earth data. -->
-            <img src="/reachline/atlas.webp" width="1600" height="1600" alt="" decoding="async" fetchpriority="low" />
+            <img src="/reachline/atlas.webp" srcset="/reachline/atlas-1000.webp 1000w, /reachline/atlas.webp 1600w"
+              sizes="(max-width: 740px) min(133vw, 665px), min(64vw, 880px)"
+              width="1600" height="1600" alt="" decoding="async" fetchpriority="high" />
             <svg viewBox="0 0 1000 1000" fill="none">
               {routes.map((d,i) => <g>
                 <path d={d} stroke="#87ffcf" stroke-opacity=".44" stroke-width="1.4"/>
