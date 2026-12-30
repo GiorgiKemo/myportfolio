@@ -1,12 +1,17 @@
 // Facts and articles for the public Reachline pages (/reachline/).
 // The numbers here must match the App Store listing and Reachline's Terms. Change them in this one place.
+const appStoreId = '6832631661';
+const listingUrl = `https://apps.apple.com/us/app/reachline/id${appStoreId}`;
+
 export const reachline = {
   name: 'Reachline',
   href: '/reachline/',
   updated: '2026-12-31',
   founderUpdated: '2026-12-31',
-  appStoreId: '6832631661',
-  appStoreUrl: 'https://apps.apple.com/us/app/reachline/id6832631661',
+  appStoreId,
+  listingUrl,
+  // Group website traffic for Apple's reporting thresholds. The site tracks each button separately.
+  appStoreUrl: `${listingUrl}?pt=129769595&ct=ReachlineWeb&mt=8`,
   price: '4.99',
   minutes: '1,000',
   minIos: '16.4',
