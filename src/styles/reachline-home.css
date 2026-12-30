@@ -45,8 +45,10 @@ body.reachline-home {
 .reachline-home h1 {
   color: var(--paper); font-size: clamp(56px,7.2vw,104px);
   line-height: 1.03; letter-spacing: -.059em; word-spacing: .055em; font-weight: 700;
-  margin: .22em 0 .32em -.045em; white-space: nowrap;
+  margin: 0 0 .32em;
 }
+.reachline-home h1 .eyebrow { word-spacing: normal; }
+.headline-copy { display: block; margin: .22em 0 0 -.045em; white-space: nowrap; }
 .reachline-home :is(h1,h2) em {
   font-family: 'Instrument Serif', Georgia, serif; color: #08725a;
   font-weight: 400; font-style: italic; letter-spacing: -.035em; font-size: 1.11em;
@@ -210,7 +212,8 @@ body.reachline-home {
   .intro { padding: 0; text-align: center; }
   .sky { background: radial-gradient(ellipse 86% 45% at 50% 76%,#087053 0%,#074b3d 44%,transparent 100%),var(--deep); }
   .reachline-home .sky .eyebrow { justify-content: center; font-size: clamp(9px,2.5vw,12px); gap: 9px; }
-  .reachline-home h1 { font-size: clamp(43px,13.8vw,84px); margin: .27em 0 .35em; }
+  .reachline-home h1 { font-size: clamp(43px,13.8vw,84px); margin-bottom: .35em; }
+  .headline-copy { margin: .27em 0 0; }
   .pitch { max-width: 23em; margin-inline: auto; font-size: clamp(16px,3.95vw,18px); line-height: 1.55; text-wrap: balance; }
   .actions { justify-content: center; margin-top: 25px; }
   .watch { font-size: 14px; }

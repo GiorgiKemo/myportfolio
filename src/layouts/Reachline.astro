@@ -2,6 +2,8 @@
 // Layout for the public Reachline pages. They have their own brand, so they don't use the portfolio chrome.
 // English only: no /ka/ or /ru/ twins exist, so no hreflang links are printed.
 import '@fontsource-variable/manrope';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import instrument from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 import '../styles/reachline.css';
 import { site } from '../data/site';
 import { reachline } from '../data/reachline';
@@ -25,6 +27,8 @@ const landing = path === reachline.href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" as="font" type="font/woff2" href={manrope} crossorigin="anonymous" />
+    {landing && <link rel="preload" as="font" type="font/woff2" href={instrument} crossorigin="anonymous" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />

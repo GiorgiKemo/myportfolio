@@ -31,10 +31,10 @@ export const GET: APIRoute = () => {
   // Reachline pages and the blog are English only, so they are listed once and without alternates.
   const newest = articles.map((a) => a.updated).sort().at(-1)!;
   const englishOnly = [
-    { loc: reachline.href, lastmod: newest, priority: 1.0 },
+    { loc: reachline.href, lastmod: reachline.updated, priority: 1.0 },
     { loc: '/reachline/blog/', lastmod: newest, priority: 0.7 },
     ...articles.map((a) => ({ loc: a.href, lastmod: a.updated, priority: 0.9 })),
-    { loc: '/blog/how-i-built-reachline/', lastmod: '2026-12-22', priority: 0.7 },
+    { loc: '/blog/how-i-built-reachline/', lastmod: reachline.founderUpdated, priority: 0.7 },
   ].map((u) => `  <url>\n    <loc>${SITE}${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority.toFixed(1)}</priority>\n  </url>`);
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

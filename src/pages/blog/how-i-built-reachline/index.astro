@@ -5,10 +5,11 @@ import { reachline } from '../../../data/reachline';
 
 const path = '/blog/how-i-built-reachline/';
 const title = 'How I built Reachline, a US phone number app for iPhone';
-const description = 'The story behind shipping my iPhone calling app: the tools I used, how calls ring when the app is closed, and the hardest bugs I had to solve.';
+const description = 'How I built Reachline for iPhone, connected US phone numbers to the app, handled incoming calls and fixed a bug that left callers with no sound.';
+const updated = new Date(reachline.founderUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tbilisi' });
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, url: `${site.url}${path}`, mainEntityOfPage: `${site.url}${path}`,
-  image: `${site.url}/og/reachline.png`, datePublished: '2026-12-22', dateModified: '2026-12-22', inLanguage: 'en',
+  image: `${site.url}/og/reachline.png`, datePublished: '2026-12-22', dateModified: reachline.founderUpdated, inLanguage: 'en',
   author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
   about: { '@type': 'MobileApplication', '@id': `${site.url}/reachline/#app`, name: 'Reachline', url: `${site.url}/reachline/` },
 }];
@@ -17,13 +18,13 @@ const jsonLd = [{
 <Base title={`${title} | Giorgi Codes`} description={description} path={path} ogType="article" ogImage="/og/reachline.png" ogImageAlt="Reachline. A second US phone number on your iPhone." jsonLd={jsonLd} englishOnly>
   <main id="main" class="wrap-narrow post">
     <h1>{title}</h1>
-    <p class="by">By {site.name}. <time datetime="2026-12-22">22 December 2026</time>. 4 min read.</p>
+    <p class="by">By {site.name}. Updated <time datetime={reachline.founderUpdated}>{updated}</time>. 4 min read.</p>
 
-    <p>Reachline went live on the App Store on 21 December 2026. It puts a second US phone number on your iPhone. You can call the US and Canada, people can call you back, and texts sent to your number show up in the app. It costs ${reachline.price} a month.</p>
+    <p><a href={reachline.href}>Reachline</a> went live on the App Store on 21 December 2026. It gives your iPhone a second US phone number. You can call the US and Canada over Wi-Fi or mobile data, receive calls while the app is open and read incoming texts. The US subscription costs ${reachline.price} a month.</p>
     <p>I make both the app and the server behind it. This is how they work and what went wrong on the way.</p>
 
     <h2>Why one person needs a smaller phone app</h2>
-    <p>Most business phone apps are priced for teams. Quo, which used to be OpenPhone, starts at $19 a month per person, or $15 if you pay for the year. That’s fair for a company that shares numbers and texts customers all day. It’s a lot if you only want one US number to call from.</p>
+    <p>Most business phone apps are priced for teams. Quo, formerly OpenPhone, charges $19 per person each month or $180 per person each year for its <a href="https://www.quo.com/pricing">Starter plan</a>. That’s fair for a company that shares numbers and texts customers all day. It’s a lot if you only want one US number to call from.</p>
     <p>So Reachline does less. One person, one number, calls and incoming texts. I wrote a <a href="/reachline/blog/cheaper-quo-alternative/">full comparison with Quo</a> that also covers when you should stay with them.</p>
 
     <h2>What it’s made of</h2>
@@ -36,10 +37,11 @@ const jsonLd = [{
 
     <h2>From payment to a working number</h2>
     <p>My first version asked people to sign up for their own calling account and paste in technical keys. It worked, but it was far too complicated for someone who just wants to make a call. I removed it.</p>
-    <p>Now you type an area code and subscribe. The app asks Telnyx for a free number in that area. If there isn’t one, it looks nearby, then anywhere in the US. It orders the number and links it to your account, usually in seconds. If you cancel, the number is held for 30 days in case you come back.</p>
+    <p>Now you can request an area code when you subscribe. The server asks Telnyx for an available number there. If there isn’t one, it looks nearby, then elsewhere in the US. It orders the number and links it to your account.</p>
+    <p>If your subscription ends, we <a href={reachline.termsUrl}>hold your number for 30 days</a> so you can come back. Deleting your account releases the number immediately.</p>
 
-    <h2>Ringing when the app is closed</h2>
-    <p>A phone app that only rings while it’s open isn’t much use. On iPhone, Apple offers a special wake-up alert for incoming calls, paired with Apple’s own call screen (CallKit). The alert wakes the app, the app tells your iPhone a call is coming, and the phone rings just like any regular call.</p>
+    <h2>How people call you back</h2>
+    <p>If you’re <a href="/reachline/blog/call-us-from-abroad/">calling the US from abroad</a>, the person on the other end can dial your US number from a regular phone. They don’t need to install Reachline. On your iPhone, keep Reachline open and connected to the internet while you wait for the call.</p>
 
     <h2>The bugs that took longest</h2>
     <h3>Calls with no sound</h3>
@@ -50,7 +52,7 @@ const jsonLd = [{
     <p>I had placed an invisible tap layer over the whole screen so tapping outside a text box would close the keyboard. It accidentally blocked swipes too. Removing that layer fixed scrolling right away.</p>
 
     <h2>What’s missing</h2>
-    <p>You can’t send texts from your number yet. US phone companies require every sender to register first, and that’s the next big step. There’s no Android app and no shared team inbox either. If you need those today, Reachline isn’t the right app for you.</p>
+    <p>You can read incoming texts in Reachline, but you can’t reply or send a new text from your number yet. There’s no Android app and no shared team inbox either. If you need those today, Reachline isn’t the right app for you.</p>
 
     <p class="end"><a class="btn btn-signal" href="/reachline/">See Reachline</a> <a class="btn btn-ghost" href={reachline.appStoreUrl}>Open the App Store</a></p>
   </main>

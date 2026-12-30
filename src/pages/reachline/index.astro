@@ -7,8 +7,9 @@ import Reachline from '../../layouts/Reachline.astro';
 import { site } from '../../data/site';
 import { reachline, articles, faqs } from '../../data/reachline';
 
-const url = `${site.url}/reachline/`;
-const description = 'Reachline gives your iPhone a second US phone number. Call the US and Canada, answer calls and receive texts for $4.99 a month. Works from abroad over Wi-Fi.';
+const url = `${site.url}${reachline.href}`;
+const title = `Reachline: Second US Phone Number for iPhone, $${reachline.price} a Month`;
+const description = `Get a second US number on your iPhone. Call the US and Canada from abroad over Wi-Fi or mobile data with Reachline for $${reachline.price}/month in the US.`;
 const tour = [
   {screen:'call', title:'Make and take calls', body:'Call US and Canadian numbers from your iPhone. People see your Reachline number and can call it back while the app is open.'},
   {screen:'inbox', title:'Read incoming texts', body:'Give out your US number and keep incoming messages in a separate inbox. Reachline can receive texts, but can’t send them yet.'},
@@ -24,32 +25,42 @@ const routes = [
 const cities = [[173,187],[753,300],[337,311],[889,340],[241,404],[816,669],[183,605],[214,231],[229,846],[932,418]];
 const jsonLd = [
   {
-    '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${url}#app`, name: 'Reachline', url, description,
-    operatingSystem: `iOS ${reachline.minIos} or later`, applicationCategory: 'CommunicationApplication',
-    installUrl: reachline.appStoreUrl, sameAs: [reachline.appStoreUrl, reachline.linkedinUrl], image: `${site.url}/og/reachline.png`,
-    featureList: ['Your own US phone number', 'Calls to the US and Canada', 'Incoming calls', 'Incoming texts', 'Contacts and recent calls'],
+    '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${url}#app`, name: reachline.name, url, description,
+    mainEntityOfPage: { '@id': `${url}#page` },
+    operatingSystem: `iOS ${reachline.minIos} or later`, applicationCategory: 'CommunicationApplication', availableOnDevice: 'iPhone',
+    installUrl: reachline.appStoreUrl, sameAs: [reachline.appStoreUrl, reachline.linkedinUrl], image: `${url}app-icon.png`,
+    screenshot: ['keypad', ...tour.map(t => t.screen)].map(screen => `${url}screens/${screen}.webp`),
+    featureList: ['Your own US phone number', 'Calls to the US and Canada over Wi-Fi or mobile data', 'Incoming calls while the app is open', 'Incoming texts', 'Contacts and recent calls'],
     offers: [
-      { '@type': 'Offer', name: 'Download', price: '0', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Free download, subscription required for service', price: '0', priceCurrency: 'USD', url: reachline.appStoreUrl },
       { '@type': 'Offer', name: 'Reachline Monthly', price: reachline.price, priceCurrency: 'USD', url: reachline.appStoreUrl,
         priceSpecification: { '@type': 'UnitPriceSpecification', price: reachline.price, priceCurrency: 'USD', billingDuration: 'P1M' } },
     ],
     author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
   },
   {
-    '@context': 'https://schema.org', '@type': 'FAQPage',
+    '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${url}#questions`, url: `${url}#questions`,
+    about: { '@id': `${url}#app` }, isPartOf: { '@id': `${url}#page` }, inLanguage: 'en',
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, url, name: title, description,
+    inLanguage: 'en', dateModified: reachline.updated, mainEntity: { '@id': `${url}#app` },
+    author: { '@id': `${site.url}/#person` }, image: `${site.url}/og/reachline.png`,
   },
 ];
 ---
 
-<Reachline title="Reachline: Second US Phone Number for iPhone, $4.99 a Month" description={description} path="/reachline/" jsonLd={jsonLd}>
+<Reachline title={title} description={description} path={reachline.href} jsonLd={jsonLd}>
   <main id="main">
     <section class="sky" aria-labelledby="headline">
       <div class="wrap skyline">
         <div class="intro">
-          <p class="eyebrow"><span class="signal" aria-hidden="true"><i/><i/><i/><i/></span> A second US number for iPhone</p>
-          <h1 id="headline">Call the US<br/><em>from anywhere.</em></h1>
-          <p class="pitch">Get your own US number and call the US and Canada over Wi-Fi or mobile data for <a href="#pricing">${reachline.price}/month.</a></p>
+          <h1 id="headline">
+            <span class="eyebrow"><span class="signal" aria-hidden="true"><i/><i/><i/><i/></span> A second US phone number for iPhone</span>
+            <span class="headline-copy">Call the US<br/><em>from anywhere.</em></span>
+          </h1>
+          <p class="pitch">Get a US number with Reachline. Call the US and Canada over Wi‑Fi or mobile data for <a href="#pricing">${reachline.price}/month.</a></p>
           <div class="actions">
             <Download placement="hero"/>
             <a class="watch" href="#how">See how it works
@@ -65,7 +76,7 @@ const jsonLd = [
         <div class="scene" id="call-demo">
           <div class="earth" aria-hidden="true">
             <!-- Orthographic land dots derived from public-domain Natural Earth data. -->
-            <img src="/reachline/atlas.webp" width="1600" height="1600" alt="" decoding="async" />
+            <img src="/reachline/atlas.webp" width="1600" height="1600" alt="" decoding="async" fetchpriority="low" />
             <svg viewBox="0 0 1000 1000" fill="none">
               {routes.map((d,i) => <g>
                 <path d={d} stroke="#87ffcf" stroke-opacity=".44" stroke-width="1.4"/>
@@ -117,7 +128,7 @@ const jsonLd = [
         <div>
           <p class="eyebrow">Reachline Monthly</p>
           <h2 id="plan"><span>${reachline.price}</span> <em>/ month</em></h2>
-          <p>US App Store price. Apple shows your local price before you subscribe.</p>
+          <p>US App Store price. Apple shows your local price before you subscribe. Renews monthly until you cancel.</p>
           <Download placement="pricing"/>
         </div>
         <div class="plan-info">

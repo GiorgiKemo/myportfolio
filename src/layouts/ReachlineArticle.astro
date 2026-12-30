@@ -11,6 +11,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title, description: a.description, url,
     mainEntityOfPage: url, image: `${site.url}/og/reachline.png`, datePublished: a.published, dateModified: a.updated, inLanguage: 'en',
+    about: { '@type': 'MobileApplication', '@id': `${site.url}${reachline.href}#app`, name: reachline.name, url: `${site.url}${reachline.href}` },
     author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
     publisher: { '@type': 'Organization', name: 'Reachline', url: `${site.url}/reachline/`, sameAs: [reachline.linkedinUrl] },
   },
@@ -32,7 +33,7 @@ const jsonLd = [
     <p class="by">By <a href="/">{site.name}</a>, who makes Reachline. Updated <time datetime={a.updated}>{day(a.updated)}</time>. {a.readTime}.</p>
     <slot />
     <aside class="cta">
-      <div><h2>Get your own US number</h2><p>Free to download. ${reachline.price} a month for the number and calls. Cancel any time in your iPhone’s Settings.</p></div>
+      <div><h2>Get your own US number</h2><p>Free to download. Your number and calls cost ${reachline.price} a month in the US App Store. Local prices vary. Cancel any time in your iPhone’s Settings.</p></div>
       <a class="btn" href={reachline.appStoreUrl} data-store={a.slug}>Get Reachline on the App Store</a>
     </aside>
     <section class="more"><h2>More guides</h2>
