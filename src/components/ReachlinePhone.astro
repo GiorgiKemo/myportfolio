@@ -1,0 +1,97 @@
+---
+interface Props {
+  screen: 'keypad' | 'call' | 'inbox' | 'recents';
+  priority?: boolean;
+}
+
+const { screen, priority = false } = Astro.props;
+const descriptions = {
+  keypad: 'Reachline keypad with a US number ready to call.',
+  call: 'A Reachline call with Maya Chen showing mute, keypad and speaker controls.',
+  inbox: 'Reachline inbox showing received text messages.',
+  recents: 'Reachline call history with outgoing, incoming and missed calls.',
+};
+---
+
+<div class="rl-phone">
+  <span class="key action" aria-hidden="true"></span>
+  <span class="key up" aria-hidden="true"></span>
+  <span class="key down" aria-hidden="true"></span>
+  <span class="key power" aria-hidden="true"></span>
+  <div class="rim">
+    <img
+      src={`/reachline/screens/${screen}.webp`}
+      alt={descriptions[screen]}
+      width="1000"
+      height="2173"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  .rl-phone {
+    display: block;
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+  }
+
+  .rim {
+    position: relative;
+    padding: 2.83019%;
+    border-radius: 16.5cqw;
+    background: linear-gradient(116deg, #202126, #949799 9%, #434447 14%, #18191b 38%, #606266 68%, #202124 89%, #77797c);
+    box-shadow:
+      inset 0 0 0 .23cqw #1c1d1f,
+      inset 0 0 0 .44cqw #ffffff47,
+      0 1cqw 2.6cqw -.8cqw #09141542,
+      0 5cqw 10cqw -4cqw #071b1b38;
+  }
+
+  .rim img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 13.67cqw;
+    box-shadow: 0 0 0 1.86cqw #09090b, 0 0 0 2cqw #ffffff26;
+  }
+
+  /* The demo captures reserve blank space in the status bar and below the tabs. */
+  .rim::before, .rim::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10cqw;
+    pointer-events: none;
+  }
+  .rim::before {
+    top: 5.25cqw;
+    width: 27cqw;
+    height: 7.75cqw;
+    background: radial-gradient(circle at 85% 50%, #222937, #0d1018 1.4cqw, #000 1.95cqw);
+  }
+  .rim::after {
+    bottom: 4.65cqw;
+    width: 31cqw;
+    height: 1cqw;
+    background: #101113;
+  }
+
+  .key {
+    position: absolute;
+    left: -.72cqw;
+    width: 1.4cqw;
+    height: 7.2%;
+    border-radius: .65cqw;
+    background: linear-gradient(#242527, #939699 5%, #55575a 10%, #2c2d30 90%, #717477 96%, #161718);
+    box-shadow: inset .22cqw 0 .25cqw #0008;
+  }
+  .action { top: 17.6%; height: 3.9%; }
+  .up { top: 25%; }
+  .down { top: 34%; }
+  .power { top: 29.5%; height: 11%; left: auto; right: -.72cqw; transform: scaleX(-1); }
+</style>

@@ -1,10 +1,27 @@
 ---
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import ReachlinePhone from '../../components/ReachlinePhone.astro';
+import Download from '../../components/ReachlineDownload.astro';
+import '../../styles/reachline-home.css';
 import Reachline from '../../layouts/Reachline.astro';
 import { site } from '../../data/site';
 import { reachline, articles, faqs } from '../../data/reachline';
 
 const url = `${site.url}/reachline/`;
 const description = 'Reachline gives your iPhone a second US phone number. Call the US and Canada, answer calls and receive texts for $4.99 a month. Works from abroad over Wi-Fi.';
+const tour = [
+  {screen:'call', title:'Make and take calls', body:'Call US and Canadian numbers from your iPhone. People see your Reachline number and can call it back while the app is open.'},
+  {screen:'inbox', title:'Read incoming texts', body:'Give out your US number and keep incoming messages in a separate inbox. Reachline can receive texts, but can’t send them yet.'},
+  {screen:'recents', title:'Pick up where you left off', body:'Find incoming, outgoing and missed calls in Recents. Tap a contact to call them back using your US line.'},
+] as const;
+const routes = [
+  'M173 187 Q485 -40 753 300',
+  'M337 311 Q673 96 889 340',
+  'M241 404 Q728 207 816 669',
+  'M183 605 Q81 321 214 231',
+  'M229 846 Q625 516 932 418',
+];
+const cities = [[173,187],[753,300],[337,311],[889,340],[241,404],[816,669],[183,605],[214,231],[229,846],[932,418]];
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${url}#app`, name: 'Reachline', url, description,
@@ -27,61 +44,174 @@ const jsonLd = [
 
 <Reachline title="Reachline: Second US Phone Number for iPhone, $4.99 a Month" description={description} path="/reachline/" jsonLd={jsonLd}>
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
+    <section class="sky" aria-labelledby="headline">
+      <div class="wrap skyline">
+        <div class="intro">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"><i/><i/><i/><i/></span> A second US number for iPhone</p>
+          <h1 id="headline">Call the US<br/><em>from anywhere.</em></h1>
+          <p class="pitch">Get your own US number and call the US and Canada over Wi-Fi or mobile data for <a href="#pricing">${reachline.price}/month.</a></p>
+          <div class="actions">
+            <Download placement="hero"/>
+            <a class="watch" href="#how">See how it works
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+            </a>
+            <button class="watch" type="button" hidden aria-controls="call-demo">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M10 7.8 16.4 12 10 16.2Z"/></svg>
+              <span>Play call demo</span>
+            </button>
+          </div>
+          <p class="smallprint">US price. Local prices vary. Requires iOS {reachline.minIos} or later.</p>
+        </div>
+        <div class="scene" id="call-demo">
+          <div class="earth" aria-hidden="true">
+            <!-- Orthographic land dots derived from public-domain Natural Earth data. -->
+            <img src="/reachline/atlas.webp" width="1600" height="1600" alt="" decoding="async" />
+            <svg viewBox="0 0 1000 1000" fill="none">
+              {routes.map((d,i) => <g>
+                <path d={d} stroke="#87ffcf" stroke-opacity=".44" stroke-width="1.4"/>
+                <path class="trace" d={d} pathLength="100" stroke="#b3ffde" stroke-width="3" stroke-linecap="round" style={`animation-delay:${-i*.96}s`}/>
+              </g>)}
+              {cities.map(([x,y],i) => <g transform={`translate(${x} ${y})`} fill="#9bffdc">
+                <circle class="beacon" r="17" style={`animation-delay:${-i*.42}s`}/><circle r="5.3" stroke="#d6ffed" stroke-width="1.4"/>
+              </g>)}
+            </svg>
+          </div>
+          <div class="handset"><ReachlinePhone screen="keypad" priority/></div>
+          <div class="number-tag" aria-hidden="true">
+            <svg viewBox="0 0 50 50" width="42" height="42">
+              <defs><clipPath id="flag"><circle cx="25" cy="25" r="25"/></clipPath></defs>
+              <g clip-path="url(#flag)"><path fill="#fff" d="M0 0h50v50H0z"/>
+                {Array.from({length:7},(_,i)=><rect width="50" height="3.87" y={i*100/13} fill="#df4658"/>)}
+                <path d="M0 0h25v27H0z" fill="#284887"/>
+                {Array.from({length:30},(_,i)=><circle cx={2+4.6*(i%5)+(i%10<5?1.9:0)} cy={2.5+4.3*Math.floor(i/5)} r="1" fill="white"/>)}
+              </g>
+            </svg>
+            <span>Your US number<b>+1 (415) 555-0101</b></span>
+          </div>
+          <div class="audio-note" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a16.5 16.5 0 0 0 6.6 6.6l2.2-2.2a1.4 1.4 0 0 1 1.5-.3c1.4.5 2.6.8 4 .9a1.4 1.4 0 0 1 1.3 1.4v3.6c0 .8-.7 1.4-1.5 1.4A20 20 0 0 1 1.8 3.3c0-.8.6-1.5 1.4-1.5h3.6c.7 0 1.3.6 1.4 1.3.1 1.4.4 2.6.9 4a1.4 1.4 0 0 1-.3 1.5Z"/></svg>
+            <span>{[7,15,26,12,20,31,18,9,16,22,12,6].map((h,i)=><i style={`height:${h/16}em;animation-delay:${-.17*i}s`}/>)}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tour wrap" id="how" aria-labelledby="tour-heading">
+      <div class="tour-copy">
+        <p class="eyebrow">Inside the app</p>
+        <h2 id="tour-heading">One iPhone.<br/><em>Two numbers.</em></h2>
+        <p>Sign in, request an area code and subscribe. Reachline assigns an available US number. Your existing SIM stays right where it is.</p>
+        <div class="choices">
+          {tour.map(({title,body,screen},i)=><details name="tour" data-screen={screen} open={i===0}>
+            <summary><span>0{i+1}</span>{title}<i aria-hidden="true"/></summary>
+            <p>{body}</p>
+          </details>)}
+        </div>
+      </div>
+      <div class="demo">
+        <div class="rings" aria-hidden="true">{Array.from({length:12},(_,i)=><i style={`--r:${42+i*8}%`}/>)}</div>
+        {tour.map(({screen},i)=><div class="display" data-demo={screen} aria-hidden={i!==0}><ReachlinePhone screen={screen}/></div>)}
+      </div>
+    </section>
+    <section id="pricing" aria-labelledby="plan">
+      <div class="wrap plan">
         <div>
-          <h1>A second US phone number on your iPhone</h1>
-          <p class="lede">Call anyone in the US and Canada, answer when they call back, and get texts on your own US number. It works wherever you have Wi-Fi or mobile data.</p>
-          <a class="btn" href={reachline.appStoreUrl} data-store="hero">Get Reachline on the App Store</a>
-          <small>Free to download. ${reachline.price} a month for your number and calls.</small>
+          <p class="eyebrow">Reachline Monthly</p>
+          <h2 id="plan"><span>${reachline.price}</span> <em>/ month</em></h2>
+          <p>US App Store price. Apple shows your local price before you subscribe.</p>
+          <Download placement="pricing"/>
         </div>
-        <div class="line-card">
-          <p>Example number</p>
-          <p class="num">(415) 555 0134</p>
-          <ul>
-            <li><span>Calls to US and Canada</span><b>Included</b></li>
-            <li><span>Incoming calls</span><b>Included</b></li>
-            <li><span>Incoming texts</span><b>Included</b></li>
-            <li><span>Minutes each month</span><b>Up to {reachline.minutes}</b></li>
-          </ul>
+        <div class="plan-info">
+          <ul>{['Your own US phone number', `Up to ${reachline.minutes} calling minutes a month`, 'Calls to the US and Canada', 'Incoming texts'].map(line=><li>
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>{line}
+          </li>)}</ul>
+          <p>Incoming and outgoing calls share the monthly allowance. Keep Reachline open to receive calls. Emergency calls aren’t supported.</p>
         </div>
       </div>
     </section>
-
-    <section class="sec wrap">
-      <h2>Set up in three steps</h2>
-      <ol class="three">
-        <li><h3>Make an account</h3><p>Use your email address or Sign in with Apple. There are no business forms to fill in.</p></li>
-        <li><h3>Choose an area code</h3><p>Type the area code you want and subscribe. If nothing is free there, you get a number nearby or elsewhere in the US.</p></li>
-        <li><h3>Start calling</h3><p>Your number shows up in the app, usually within seconds. People you call see that number, and they can call it back.</p></li>
-      </ol>
-    </section>
-
-    <section class="sec wrap">
-      <h2>Check that it fits before you pay</h2>
-      <div class="fit">
-        <div><h3>Good for</h3><ul>
-          <li>Calling US and Canadian numbers from another country</li>
-          <li>Keeping your personal number off listings, forms and client calls</li>
-          <li>One person who wants a US number and not a full office phone system</li>
-        </ul></div>
-        <div><h3>Not the right app if you need</h3><ul>
-          <li>To send texts today. Your number can only receive them for now</li>
-          <li>A shared team inbox, call recording or an Android app</li>
-          <li>Calls to countries other than the US and Canada</li>
-          <li>911 or any other emergency number</li>
-        </ul></div>
+    <section class="questions wrap" id="questions" aria-labelledby="faq-head">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-head">Before you <em>call.</em></h2>
+        <a class="more-link" href={reachline.supportUrl}>Contact support ↗</a>
       </div>
+      <div>{faqs.map(f=><details><summary>{f.q}<i aria-hidden="true"/></summary><p>{f.a}</p></details>)}</div>
     </section>
-
-    <section class="sec wrap">
-      <h2>Questions people ask</h2>
-      <div class="faq">{faqs.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
-    </section>
-
-    <section class="sec wrap">
-      <h2>Guides</h2>
-      <ul class="posts">{articles.map((a) => <li><a href={a.href}><h3>{a.title}</h3><p>{a.description}</p></a></li>)}</ul>
+    <section class="reading wrap" aria-labelledby="guides">
+      <h2 id="guides">Reachline <em>guides.</em></h2>
+      {articles.map(a=><a href={a.href}><strong>{a.title}</strong><span>{a.readTime}</span><b aria-hidden="true">↗</b></a>)}
     </section>
   </main>
+<script>
+  // A local simulation with the app's own demo screens. No calling or audio APIs.
+  const demo = document.querySelector<HTMLButtonElement>('button.watch')!;
+  const scene = document.querySelector<HTMLElement>('#call-demo')!;
+  const screen = scene.querySelector<HTMLImageElement>('.handset img')!;
+  const label = demo.querySelector('span')!;
+  const icon = demo.querySelector('path')!;
+  const playIcon = icon.getAttribute('d')!;
+  const idle = { src: screen.src, alt: screen.alt };
+  const frames = ['call-calling','call-ringing','call-00','call-01','call-02','call','call-ended'];
+  const captions = ['Calling Maya Chen','Ringing','Connected','Connected','Connected','Connected','Call ended'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let playback: AbortController | undefined;
+  let timer: number;
+  const stop = () => {
+    playback?.abort();
+    playback = undefined;
+    clearTimeout(timer);
+    Object.assign(screen, idle);
+    icon.setAttribute('d', playIcon);
+    label.textContent = 'Play call demo';
+    scene.classList.remove('playing');
+  };
+  demo.addEventListener('click', async () => {
+    if (playback) return stop();
+    playback = new AbortController();
+    const { signal } = playback;
+    label.textContent = 'Stop demo';
+    icon.setAttribute('d','M8.5 8.5h7v7h-7z');
+    const images = frames.map(name => {
+      const img = new Image();
+      img.src = '/reachline/screens/' + name + '.webp';
+      return img;
+    });
+    const bounds = scene.getBoundingClientRect();
+    if (bounds.bottom > innerHeight || bounds.top < 0) {
+      scene.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'instant' : 'smooth' });
+    }
+    try {
+      await Promise.all(images.map(img => img.decode()));
+    } catch {
+      if (!signal.aborted) {
+        stop();
+        document.getElementById('how')?.scrollIntoView();
+      }
+      return;
+    }
+    if (signal.aborted) return;
+    scene.classList.add('playing');
+    const show = (i: number) => {
+      if (i === images.length) return stop();
+      screen.src = images[i].src;
+      screen.alt = 'Reachline demo. ' + captions[i];
+      timer = window.setTimeout(() => show(i+1), 1000);
+    };
+    show(0);
+  });
+  window.addEventListener('pagehide', stop);
+  document.querySelector<HTMLAnchorElement>('a.watch')!.hidden = true;
+  demo.hidden = false;
+
+  const choices = document.querySelectorAll<HTMLDetailsElement>('.choices details');
+  const slides = document.querySelectorAll<HTMLElement>('[data-demo]');
+  choices.forEach(choice => {
+    choice.addEventListener('toggle', () => {
+      if (!choice.open) return;
+      choices.forEach(other => { if (other !== choice) other.open = false; });
+      slides.forEach(slide => {
+        slide.setAttribute('aria-hidden', String(slide.dataset.demo !== choice.dataset.screen));
+      });
+    });
+  });
+</script>
 </Reachline>

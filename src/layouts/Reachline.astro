@@ -17,6 +17,7 @@ const { title, description, path, ogType = 'website', jsonLd = [] } = Astro.prop
 const canonical = new URL(path, site.url).href;
 const ogImage = `${site.url}/og/reachline.png`;
 const year = new Date().getFullYear();
+const landing = path === reachline.href;
 ---
 
 <!doctype html>
@@ -29,9 +30,10 @@ const year = new Date().getFullYear();
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="apple-itunes-app" content={`app-id=${reachline.appStoreId}`} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/reachline/icon.svg" />
+    <link rel="icon" type="image/png" href="/reachline/app-icon.png" />
+    <link rel="apple-touch-icon" href="/reachline/app-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta name="theme-color" content="#0e4a3b" />
+    <meta name="theme-color" content={landing ? '#062f2a' : '#0e4a3b'} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Reachline" />
     <meta property="og:url" content={canonical} />
@@ -100,16 +102,22 @@ const year = new Date().getFullYear();
     </script>
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
-  <body>
+  <body class:list={[{ 'reachline-home': landing }]}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="/reachline/">Reachline<i>.</i></a>
+        <a class="brand" href="/reachline/">{landing ? 'reachline' : 'Reachline'}<i>.</i></a>
         <nav aria-label="Reachline">
+          {landing && <a href="#how">How it works</a>}
+          {landing && <a href="#pricing">Pricing</a>}
+          {landing && <a href="#questions">FAQ</a>}
           <a href="/reachline/blog/">Guides</a>
-          <a href={reachline.supportUrl}>Support</a>
-          <a class="get" href={reachline.appStoreUrl} data-store="header">Get the app</a>
+          {!landing && <a href={reachline.supportUrl}>Support</a>}
+          {!landing && <a class="get" href={reachline.appStoreUrl} data-store="header">Get the app</a>}
         </nav>
+        {landing && <a class="get" href={reachline.appStoreUrl} data-store="header">Get the app
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </a>}
       </div>
     </header>
     <slot />
